@@ -1,0 +1,2624 @@
+{
+  "metadata": {
+    "description": "FBS head coaching changes from the end of the 2021 season through the 2025-26 offseason (incoming coaches for seasons 2022-2026).",
+    "window_start": "2021-09-01",
+    "window_end": "2026-01-15",
+    "departure_initiator_definitions": {
+      "voluntary": "School initiated the change (fired, dismissed, or similar).",
+      "involuntary": "Coach initiated the change (resigned, retired, or left for another job)."
+    },
+    "classification_rules": [
+      "Default labels follow Sporting News / ESPN reporting.",
+      "hired_away and retired are involuntary (coach-initiated).",
+      "fired, dismissed, and contract_violation are voluntary (school-initiated).",
+      "Death or medical: departure_reported other, departure_initiator null."
+    ],
+    "exported_at": "2026-11-28T17:08:58.916262+00:00",
+    "sources": [
+      "http://espn.com/college-football/story/_/id/46615017/2025-college-football-coaching-carousel-firings-hirings",
+      "https://hotseatreport.com/college-football-coaching-carousel-2025-26/",
+      "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/",
+      "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/",
+      "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh",
+      "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d",
+      "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3",
+      "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+    ]
+  },
+  "changes": [
+    {
+      "carousel_cycle": 2022,
+      "team_id": "30",
+      "team_name": "USC Trojans",
+      "conference": "Big Ten",
+      "outgoing_coach": "Clay Helton",
+      "incoming_coach": "Lincoln Riley",
+      "announcement_date": "2021-09-13",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "290",
+      "team_name": "Georgia Southern Eagles",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Chad Lunsford",
+      "incoming_coach": "Clay Helton",
+      "announcement_date": "2021-09-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "99",
+      "team_name": "LSU Tigers",
+      "conference": "SEC",
+      "outgoing_coach": "Ed Orgeron",
+      "incoming_coach": "Brian Kelly",
+      "announcement_date": "2021-10-17",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": "Orgeron coached final 2021 season after announcement"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2628",
+      "team_name": "TCU Horned Frogs",
+      "conference": "Big 12",
+      "outgoing_coach": "Gary Patterson",
+      "incoming_coach": "Sonny Dykes",
+      "announcement_date": "2021-10-31",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2006",
+      "team_name": "Akron Zips",
+      "conference": "MAC",
+      "outgoing_coach": "Tom Arth",
+      "incoming_coach": "Joe Moorhead",
+      "announcement_date": "2021-11-04",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2641",
+      "team_name": "Texas Tech Red Raiders",
+      "conference": "Big 12",
+      "outgoing_coach": "Matt Wells",
+      "incoming_coach": "Joey McGuire",
+      "announcement_date": "2021-11-08",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "41",
+      "team_name": "UConn Huskies",
+      "conference": "FBS Indep.",
+      "outgoing_coach": "Randy Edsall",
+      "incoming_coach": "Jim Mora",
+      "announcement_date": "2021-11-11",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "264",
+      "team_name": "Washington Huskies",
+      "conference": "Big Ten",
+      "outgoing_coach": "Jimmy Lake",
+      "incoming_coach": "Kalen DeBoer",
+      "announcement_date": "2021-11-14",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "259",
+      "team_name": "Virginia Tech Hokies",
+      "conference": "ACC",
+      "outgoing_coach": "Justin Fuente",
+      "incoming_coach": "Brent Pry",
+      "announcement_date": "2021-11-16",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "62",
+      "team_name": "Hawai'i Rainbow Warriors",
+      "conference": "Mountain West",
+      "outgoing_coach": "Todd Graham",
+      "incoming_coach": "Timmy Chang",
+      "announcement_date": "2021-11-20",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": "Chang promoted from offensive staff"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "57",
+      "team_name": "Florida Gators",
+      "conference": "SEC",
+      "outgoing_coach": "Dan Mullen",
+      "incoming_coach": "Billy Napier",
+      "announcement_date": "2021-11-21",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "113",
+      "team_name": "Massachusetts Minutemen",
+      "conference": "MAC",
+      "outgoing_coach": "Walt Bell",
+      "incoming_coach": "Don Brown",
+      "announcement_date": "2021-11-22",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "265",
+      "team_name": "Washington State Cougars",
+      "conference": "Pac-12",
+      "outgoing_coach": "Nick Rolovich",
+      "incoming_coach": "Jake Dickert",
+      "announcement_date": "2021-11-27",
+      "departure_reported": "dismissed",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": "Rolovich terminated for vaccine mandate compliance"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "150",
+      "team_name": "Duke Blue Devils",
+      "conference": "ACC",
+      "outgoing_coach": "David Cutcliffe",
+      "incoming_coach": "Mike Elko",
+      "announcement_date": "2021-11-28",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "201",
+      "team_name": "Oklahoma Sooners",
+      "conference": "SEC",
+      "outgoing_coach": "Lincoln Riley",
+      "incoming_coach": "Brent Venables",
+      "announcement_date": "2021-11-28",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "USC",
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "278",
+      "team_name": "Fresno State Bulldogs",
+      "conference": "Pac-12",
+      "outgoing_coach": "Kalen DeBoer",
+      "incoming_coach": "Jeff Tedford",
+      "announcement_date": "2021-11-29",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Washington",
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "87",
+      "team_name": "Notre Dame Fighting Irish",
+      "conference": "FBS Indep.",
+      "outgoing_coach": "Brian Kelly",
+      "incoming_coach": "Marcus Freeman",
+      "announcement_date": "2021-11-29",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "LSU",
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": "Freeman promoted from defensive coordinator"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2348",
+      "team_name": "Louisiana Tech Bulldogs",
+      "conference": "CUSA",
+      "outgoing_coach": "Skip Holtz",
+      "incoming_coach": "Sonny Cumbie",
+      "announcement_date": "2021-11-30",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2567",
+      "team_name": "SMU Mustangs",
+      "conference": "ACC",
+      "outgoing_coach": "Sonny Dykes",
+      "incoming_coach": "Rhett Lashlee",
+      "announcement_date": "2021-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "TCU",
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2653",
+      "team_name": "Troy Trojans",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Chip Lindsey",
+      "incoming_coach": "Jon Sumrall",
+      "announcement_date": "2021-12-02",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "medium",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "309",
+      "team_name": "Louisiana Ragin' Cajuns",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Billy Napier",
+      "incoming_coach": "Michael Desormeaux",
+      "announcement_date": "2021-12-05",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Florida",
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": "Internal promotion after Napier left for Florida"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2390",
+      "team_name": "Miami Hurricanes",
+      "conference": "ACC",
+      "outgoing_coach": "Manny Diaz",
+      "incoming_coach": "Mario Cristobal",
+      "announcement_date": "2021-12-06",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2229",
+      "team_name": "Florida International Panthers",
+      "conference": "CUSA",
+      "outgoing_coach": "Butch Davis",
+      "incoming_coach": "Mike MacIntyre",
+      "announcement_date": "2021-12-07",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "36",
+      "team_name": "Colorado State Rams",
+      "conference": "Pac-12",
+      "outgoing_coach": "Steve Addazio",
+      "incoming_coach": "Jay Norvell",
+      "announcement_date": "2021-12-09",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2440",
+      "team_name": "Nevada Wolf Pack",
+      "conference": "Mountain West",
+      "outgoing_coach": "Jay Norvell",
+      "incoming_coach": "Ken Wilson",
+      "announcement_date": "2021-12-09",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Colorado State",
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "258",
+      "team_name": "Virginia Cavaliers",
+      "conference": "ACC",
+      "outgoing_coach": "Bronco Mendenhall",
+      "incoming_coach": "Tony Elliott",
+      "announcement_date": "2021-12-10",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": "Stepped down after 2021 season"
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "2483",
+      "team_name": "Oregon Ducks",
+      "conference": "Big Ten",
+      "outgoing_coach": "Mario Cristobal",
+      "incoming_coach": "Dan Lanning",
+      "announcement_date": "2021-12-11",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Miami",
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "166",
+      "team_name": "New Mexico State Aggies",
+      "conference": "CUSA",
+      "outgoing_coach": "Doug Martin",
+      "incoming_coach": "Jerry Kill",
+      "announcement_date": "2021-12-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.nytimes.com/athletic/2201022/2021/03/28/college-football-coaching-changes/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2022,
+      "team_id": "218",
+      "team_name": "Temple Owls",
+      "conference": "American",
+      "outgoing_coach": "Rod Carey",
+      "incoming_coach": "Stan Drayton",
+      "announcement_date": "2021-12-14",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.cbssports.com/college-football/news/college-football-coaching-carousel-tracker-grades-analysis-on-all-coach-changes-2021-22-hires/"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "5",
+      "team_name": "UAB Blazers",
+      "conference": "American",
+      "outgoing_coach": "Bill Clark",
+      "incoming_coach": "Trent Dilfer",
+      "announcement_date": "2022-06-24",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "158",
+      "team_name": "Nebraska Cornhuskers",
+      "conference": "Big Ten",
+      "outgoing_coach": "Scott Frost",
+      "incoming_coach": "Matt Rhule",
+      "announcement_date": "2022-09-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "9",
+      "team_name": "Arizona State Sun Devils",
+      "conference": "Big 12",
+      "outgoing_coach": "Herm Edwards",
+      "incoming_coach": "Kenny Dillingham",
+      "announcement_date": "2022-09-19",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "59",
+      "team_name": "Georgia Tech Yellow Jackets",
+      "conference": "ACC",
+      "outgoing_coach": "Geoff Collins",
+      "incoming_coach": "Brent Key",
+      "announcement_date": "2022-09-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": "Key promoted from assistant head coach"
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "38",
+      "team_name": "Colorado Buffaloes",
+      "conference": "Big 12",
+      "outgoing_coach": "Karl Dorrell",
+      "incoming_coach": "Deion Sanders",
+      "announcement_date": "2022-10-02",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "275",
+      "team_name": "Wisconsin Badgers",
+      "conference": "Big Ten",
+      "outgoing_coach": "Paul Chryst",
+      "incoming_coach": "Luke Fickell",
+      "announcement_date": "2022-10-02",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": "Fickell hired from Cincinnati"
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2429",
+      "team_name": "Charlotte 49ers",
+      "conference": "American",
+      "outgoing_coach": "Will Healy",
+      "incoming_coach": "Biff Poggi",
+      "announcement_date": "2022-10-23",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2",
+      "team_name": "Auburn Tigers",
+      "conference": "SEC",
+      "outgoing_coach": "Bryan Harsin",
+      "incoming_coach": "Hugh Freeze",
+      "announcement_date": "2022-10-31",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "58",
+      "team_name": "South Florida Bulls",
+      "conference": "American",
+      "outgoing_coach": "Jeff Scott",
+      "incoming_coach": "Alex Golesh",
+      "announcement_date": "2022-11-06",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2226",
+      "team_name": "Florida Atlantic Owls",
+      "conference": "American",
+      "outgoing_coach": "Willie Taggart",
+      "incoming_coach": "Tom Herman",
+      "announcement_date": "2022-11-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2132",
+      "team_name": "Cincinnati Bearcats",
+      "conference": "Big 12",
+      "outgoing_coach": "Luke Fickell",
+      "incoming_coach": "Scott Satterfield",
+      "announcement_date": "2022-11-27",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Wisconsin",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "24",
+      "team_name": "Stanford Cardinal",
+      "conference": "ACC",
+      "outgoing_coach": "David Shaw",
+      "incoming_coach": "Troy Taylor",
+      "announcement_date": "2022-11-27",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "326",
+      "team_name": "Texas State Bobcats",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jake Spavital",
+      "incoming_coach": "G.J. Kinne",
+      "announcement_date": "2022-11-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "202",
+      "team_name": "Tulsa Golden Hurricane",
+      "conference": "American",
+      "outgoing_coach": "Philip Montgomery",
+      "incoming_coach": "Kevin Wilson",
+      "announcement_date": "2022-11-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2711",
+      "team_name": "Western Michigan Broncos",
+      "conference": "MAC",
+      "outgoing_coach": "Tim Lester",
+      "incoming_coach": "Lance Taylor",
+      "announcement_date": "2022-11-28",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2335",
+      "team_name": "Liberty Flames",
+      "conference": "CUSA",
+      "outgoing_coach": "Hugh Freeze",
+      "incoming_coach": "Jamey Chadwell",
+      "announcement_date": "2022-11-29",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Auburn",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2439",
+      "team_name": "UNLV Rebels",
+      "conference": "Mountain West",
+      "outgoing_coach": "Marcus Arroyo",
+      "incoming_coach": "Barry Odom",
+      "announcement_date": "2022-11-29",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "324",
+      "team_name": "Coastal Carolina Chanticleers",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Jamey Chadwell",
+      "incoming_coach": "Tim Beck",
+      "announcement_date": "2022-12-04",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Liberty",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "249",
+      "team_name": "North Texas Mean Green",
+      "conference": "American",
+      "outgoing_coach": "Seth Littrell",
+      "incoming_coach": "Eric Morris",
+      "announcement_date": "2022-12-04",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2309",
+      "team_name": "Kent State Golden Flashes",
+      "conference": "MAC",
+      "outgoing_coach": "Sean Lewis",
+      "incoming_coach": "Kenni Burns",
+      "announcement_date": "2022-12-05",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Colorado",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": "Left for Colorado OC job"
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "97",
+      "team_name": "Louisville Cardinals",
+      "conference": "ACC",
+      "outgoing_coach": "Scott Satterfield",
+      "incoming_coach": "Jeff Brohm",
+      "announcement_date": "2022-12-05",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Cincinnati",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2509",
+      "team_name": "Purdue Boilermakers",
+      "conference": "Big Ten",
+      "outgoing_coach": "Jeff Brohm",
+      "incoming_coach": "Ryan Walters",
+      "announcement_date": "2022-12-07",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Louisville",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "2426",
+      "team_name": "Navy Midshipmen",
+      "conference": "American",
+      "outgoing_coach": "Ken Niumatalolo",
+      "incoming_coach": "Brian Newberry",
+      "announcement_date": "2022-12-11",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": "Newberry promoted from assistant"
+    },
+    {
+      "carousel_cycle": 2023,
+      "team_id": "344",
+      "team_name": "Mississippi State Bulldogs",
+      "conference": "SEC",
+      "outgoing_coach": "Mike Leach",
+      "incoming_coach": "Zach Arnett",
+      "announcement_date": "2022-12-12",
+      "departure_reported": "other",
+      "departure_initiator": null,
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-2022-fbs-change/fd0wac9eerrnsastycesfaxh"
+      ],
+      "notes": "Leach died; Arnett elevated from DC"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "77",
+      "team_name": "Northwestern Wildcats",
+      "conference": "Big Ten",
+      "outgoing_coach": "Pat Fitzgerald",
+      "incoming_coach": "David Braun",
+      "announcement_date": "2023-07-10",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Braun promoted after Fitzgerald firing"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "127",
+      "team_name": "Michigan State Spartans",
+      "conference": "Big Ten",
+      "outgoing_coach": "Mel Tucker",
+      "incoming_coach": "Jonathan Smith",
+      "announcement_date": "2023-09-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Terminated for cause"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "68",
+      "team_name": "Boise State Broncos",
+      "conference": "Pac-12",
+      "outgoing_coach": "Andy Avalos",
+      "incoming_coach": "Spencer Danielson",
+      "announcement_date": "2023-11-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Danielson promoted from DC"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "245",
+      "team_name": "Texas A&M Aggies",
+      "conference": "SEC",
+      "outgoing_coach": "Jimbo Fisher",
+      "incoming_coach": "Mike Elko",
+      "announcement_date": "2023-11-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "344",
+      "team_name": "Mississippi State Bulldogs",
+      "conference": "SEC",
+      "outgoing_coach": "Zach Arnett",
+      "incoming_coach": "Jeff Lebby",
+      "announcement_date": "2023-11-13",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "21",
+      "team_name": "San Diego State Aztecs",
+      "conference": "Pac-12",
+      "outgoing_coach": "Brady Hoke",
+      "incoming_coach": "Sean Lewis",
+      "announcement_date": "2023-11-13",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "183",
+      "team_name": "Syracuse Orange",
+      "conference": "ACC",
+      "outgoing_coach": "Dino Babers",
+      "incoming_coach": "Fran Brown",
+      "announcement_date": "2023-11-19",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "167",
+      "team_name": "New Mexico Lobos",
+      "conference": "Mountain West",
+      "outgoing_coach": "Danny Gonzales",
+      "incoming_coach": "Bronco Mendenhall",
+      "announcement_date": "2023-11-25",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "204",
+      "team_name": "Oregon State Beavers",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jonathan Smith",
+      "incoming_coach": "Trent Bray",
+      "announcement_date": "2023-11-25",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Michigan State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "248",
+      "team_name": "Houston Cougars",
+      "conference": "Big 12",
+      "outgoing_coach": "Dana Holgorsen",
+      "incoming_coach": "Willie Fritz",
+      "announcement_date": "2023-11-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "84",
+      "team_name": "Indiana Hoosiers",
+      "conference": "Big Ten",
+      "outgoing_coach": "Tom Allen",
+      "incoming_coach": "Curt Cignetti",
+      "announcement_date": "2023-11-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2433",
+      "team_name": "UL Monroe Warhawks",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Terry Bowden",
+      "incoming_coach": "Bryant Vincent",
+      "announcement_date": "2023-11-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2638",
+      "team_name": "UTEP Miners",
+      "conference": "Mountain West",
+      "outgoing_coach": "Dana Dimel",
+      "incoming_coach": "Scotty Walden",
+      "announcement_date": "2023-11-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "150",
+      "team_name": "Duke Blue Devils",
+      "conference": "ACC",
+      "outgoing_coach": "Mike Elko",
+      "incoming_coach": "Manny Diaz",
+      "announcement_date": "2023-11-27",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Texas A&M",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2393",
+      "team_name": "Middle Tennessee Blue Raiders",
+      "conference": "CUSA",
+      "outgoing_coach": "Rick Stockstill",
+      "incoming_coach": "Derek Mason",
+      "announcement_date": "2023-11-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "256",
+      "team_name": "James Madison Dukes",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Curt Cignetti",
+      "incoming_coach": "Bob Chesney",
+      "announcement_date": "2023-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Indiana",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2440",
+      "team_name": "Nevada Wolf Pack",
+      "conference": "Mountain West",
+      "outgoing_coach": "Ken Wilson",
+      "incoming_coach": "Jeff Choate",
+      "announcement_date": "2023-12-01",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2655",
+      "team_name": "Tulane Green Wave",
+      "conference": "American",
+      "outgoing_coach": "Willie Fritz",
+      "incoming_coach": "Jon Sumrall",
+      "announcement_date": "2023-12-03",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Houston",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2751",
+      "team_name": "Wyoming Cowboys",
+      "conference": "Mountain West",
+      "outgoing_coach": "Craig Bohl",
+      "incoming_coach": "Jay Sawvel",
+      "announcement_date": "2023-12-06",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Sawvel promoted from defensive coordinator"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2653",
+      "team_name": "Troy Trojans",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Jon Sumrall",
+      "incoming_coach": "Gerad Parker",
+      "announcement_date": "2023-12-08",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Tulane",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "166",
+      "team_name": "New Mexico State Aggies",
+      "conference": "CUSA",
+      "outgoing_coach": "Jerry Kill",
+      "incoming_coach": "Tony Sanchez",
+      "announcement_date": "2023-12-23",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "333",
+      "team_name": "Alabama Crimson Tide",
+      "conference": "SEC",
+      "outgoing_coach": "Nick Saban",
+      "incoming_coach": "Kalen DeBoer",
+      "announcement_date": "2024-01-10",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "264",
+      "team_name": "Washington Huskies",
+      "conference": "Big Ten",
+      "outgoing_coach": "Kalen DeBoer",
+      "incoming_coach": "Jedd Fisch",
+      "announcement_date": "2024-01-12",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Alabama",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "12",
+      "team_name": "Arizona Wildcats",
+      "conference": "Big 12",
+      "outgoing_coach": "Jedd Fisch",
+      "incoming_coach": "Brent Brennan",
+      "announcement_date": "2024-01-14",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Washington",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2084",
+      "team_name": "Buffalo Bulls",
+      "conference": "MAC",
+      "outgoing_coach": "Maurice Linguist",
+      "incoming_coach": "Pete Lembo",
+      "announcement_date": "2024-01-16",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Alabama",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for Alabama assistant role"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "23",
+      "team_name": "San Jos\u00e9 State Spartans",
+      "conference": "Mountain West",
+      "outgoing_coach": "Brent Brennan",
+      "incoming_coach": "Ken Niumatalolo",
+      "announcement_date": "2024-01-16",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Arizona",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "6",
+      "team_name": "South Alabama Jaguars",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Kane Wommack",
+      "incoming_coach": "Major Applewhite",
+      "announcement_date": "2024-01-16",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Alabama",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for Alabama defensive coordinator role"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "130",
+      "team_name": "Michigan Wolverines",
+      "conference": "Big Ten",
+      "outgoing_coach": "Jim Harbaugh",
+      "incoming_coach": "Sherrone Moore",
+      "announcement_date": "2024-01-24",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Los Angeles Chargers",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for NFL; Moore promoted"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "103",
+      "team_name": "Boston College Eagles",
+      "conference": "ACC",
+      "outgoing_coach": "Jeff Hafley",
+      "incoming_coach": "Bill O'Brien",
+      "announcement_date": "2024-01-31",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Green Bay Packers",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for NFL defensive coordinator"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "26",
+      "team_name": "UCLA Bruins",
+      "conference": "Big Ten",
+      "outgoing_coach": "Chip Kelly",
+      "incoming_coach": "DeShaun Foster",
+      "announcement_date": "2024-02-09",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Ohio State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for Ohio State OC; Foster promoted"
+    },
+    {
+      "carousel_cycle": 2024,
+      "team_id": "2247",
+      "team_name": "Georgia State Panthers",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Shawn Elliott",
+      "incoming_coach": "Dell McGee",
+      "announcement_date": "2024-02-15",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "South Carolina",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2023/633f6969655f742b5026c2f3"
+      ],
+      "notes": "Left for South Carolina assistant role"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "278",
+      "team_name": "Fresno State Bulldogs",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jeff Tedford",
+      "incoming_coach": "Matt Entz",
+      "announcement_date": "2024-07-15",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "Health-related resignation"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "328",
+      "team_name": "Utah State Aggies",
+      "conference": "Pac-12",
+      "outgoing_coach": "Blake Anderson",
+      "incoming_coach": "Bronco Mendenhall",
+      "announcement_date": "2024-07-20",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "151",
+      "team_name": "East Carolina Pirates",
+      "conference": "American",
+      "outgoing_coach": "Mike Houston",
+      "incoming_coach": "Blake Harrell",
+      "announcement_date": "2024-10-20",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "Harrell interim then permanent"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2572",
+      "team_name": "Southern Miss Golden Eagles",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Will Hall",
+      "incoming_coach": "Charles Huff",
+      "announcement_date": "2024-10-20",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "242",
+      "team_name": "Rice Owls",
+      "conference": "American",
+      "outgoing_coach": "Mike Bloomgren",
+      "incoming_coach": "Scott Abell",
+      "announcement_date": "2024-10-27",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "338",
+      "team_name": "Kennesaw State Owls",
+      "conference": "CUSA",
+      "outgoing_coach": "Brian Bohannon",
+      "incoming_coach": "Jerry Mack",
+      "announcement_date": "2024-11-11",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "medium",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "School announced fired; coach said resigned"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2050",
+      "team_name": "Ball State Cardinals",
+      "conference": "MAC",
+      "outgoing_coach": "Mike Neu",
+      "incoming_coach": "Mike Uremovich",
+      "announcement_date": "2024-11-16",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "218",
+      "team_name": "Temple Owls",
+      "conference": "American",
+      "outgoing_coach": "Stan Drayton",
+      "incoming_coach": "K.C. Keeler",
+      "announcement_date": "2024-11-17",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2429",
+      "team_name": "Charlotte 49ers",
+      "conference": "American",
+      "outgoing_coach": "Biff Poggi",
+      "incoming_coach": "Tim Albin",
+      "announcement_date": "2024-11-18",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2226",
+      "team_name": "Florida Atlantic Owls",
+      "conference": "American",
+      "outgoing_coach": "Tom Herman",
+      "incoming_coach": "Zach Kittley",
+      "announcement_date": "2024-11-18",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "113",
+      "team_name": "Massachusetts Minutemen",
+      "conference": "MAC",
+      "outgoing_coach": "Don Brown",
+      "incoming_coach": "Joe Harasymiak",
+      "announcement_date": "2024-11-18",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2117",
+      "team_name": "Central Michigan Chippewas",
+      "conference": "MAC",
+      "outgoing_coach": "Jim McElwain",
+      "incoming_coach": "Matt Drinkall",
+      "announcement_date": "2024-11-20",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "202",
+      "team_name": "Tulsa Golden Hurricane",
+      "conference": "American",
+      "outgoing_coach": "Kevin Wilson",
+      "incoming_coach": "Tre Lamb",
+      "announcement_date": "2024-11-24",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "153",
+      "team_name": "North Carolina Tar Heels",
+      "conference": "ACC",
+      "outgoing_coach": "Mack Brown",
+      "incoming_coach": "Bill Belichick",
+      "announcement_date": "2024-11-26",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "School announced Brown would not return"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2116",
+      "team_name": "UCF Knights",
+      "conference": "Big 12",
+      "outgoing_coach": "Gus Malzahn",
+      "incoming_coach": "Scott Frost",
+      "announcement_date": "2024-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Florida State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "Left for Florida State offensive coordinator"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2229",
+      "team_name": "Florida International Panthers",
+      "conference": "CUSA",
+      "outgoing_coach": "Mike MacIntyre",
+      "incoming_coach": "Willie Simmons",
+      "announcement_date": "2024-12-01",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2509",
+      "team_name": "Purdue Boilermakers",
+      "conference": "Big Ten",
+      "outgoing_coach": "Ryan Walters",
+      "incoming_coach": "Barry Odom",
+      "announcement_date": "2024-12-01",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2534",
+      "team_name": "Sam Houston Bearkats",
+      "conference": "CUSA",
+      "outgoing_coach": "K.C. Keeler",
+      "incoming_coach": "Phil Longo",
+      "announcement_date": "2024-12-01",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Temple",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "277",
+      "team_name": "West Virginia Mountaineers",
+      "conference": "Big 12",
+      "outgoing_coach": "Neal Brown",
+      "incoming_coach": "Rich Rodriguez",
+      "announcement_date": "2024-12-01",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2026",
+      "team_name": "App State Mountaineers",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Shawn Clark",
+      "incoming_coach": "Dowell Loggains",
+      "announcement_date": "2024-12-02",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "167",
+      "team_name": "New Mexico Lobos",
+      "conference": "Mountain West",
+      "outgoing_coach": "Bronco Mendenhall",
+      "incoming_coach": "Jason Eck",
+      "announcement_date": "2024-12-06",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Utah State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "276",
+      "team_name": "Marshall Thundering Herd",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Charles Huff",
+      "incoming_coach": "Tony Gibson",
+      "announcement_date": "2024-12-08",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Southern Miss",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "195",
+      "team_name": "Ohio Bobcats",
+      "conference": "MAC",
+      "outgoing_coach": "Tim Albin",
+      "incoming_coach": "Brian Smith",
+      "announcement_date": "2024-12-08",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Charlotte",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "2439",
+      "team_name": "UNLV Rebels",
+      "conference": "Mountain West",
+      "outgoing_coach": "Barry Odom",
+      "incoming_coach": "Dan Mullen",
+      "announcement_date": "2024-12-08",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Purdue",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "55",
+      "team_name": "Jacksonville State Gamecocks",
+      "conference": "CUSA",
+      "outgoing_coach": "Rich Rodriguez",
+      "incoming_coach": "Charles Kelly",
+      "announcement_date": "2024-12-11",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "West Virginia",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "154",
+      "team_name": "Wake Forest Demon Deacons",
+      "conference": "ACC",
+      "outgoing_coach": "Dave Clawson",
+      "incoming_coach": "Jake Dickert",
+      "announcement_date": "2024-12-16",
+      "departure_reported": "resigned",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "Stepped down; took advisory role at Wake Forest"
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "265",
+      "team_name": "Washington State Cougars",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jake Dickert",
+      "incoming_coach": "Jimmy Rogers",
+      "announcement_date": "2024-12-19",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Wake Forest",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2025,
+      "team_id": "189",
+      "team_name": "Bowling Green Falcons",
+      "conference": "MAC",
+      "outgoing_coach": "Scott Loeffler",
+      "incoming_coach": "Eddie George",
+      "announcement_date": "2025-02-28",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Philadelphia Eagles",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coaching-carousel-tracker-fbs-change-2024/a9e10c9b9a5e398c4001a379"
+      ],
+      "notes": "Left for NFL assistant role"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "24",
+      "team_name": "Stanford Cardinal",
+      "conference": "ACC",
+      "outgoing_coach": "Troy Taylor",
+      "incoming_coach": "Tavita Pritchard",
+      "announcement_date": "2025-03-25",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Frank Reich served as interim between Taylor and Pritchard"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2309",
+      "team_name": "Kent State Golden Flashes",
+      "conference": "MAC",
+      "outgoing_coach": "Kenni Burns",
+      "incoming_coach": "Mark Carney",
+      "announcement_date": "2025-04-24",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Contract violation"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "26",
+      "team_name": "UCLA Bruins",
+      "conference": "Big Ten",
+      "outgoing_coach": "DeShaun Foster",
+      "incoming_coach": "Bob Chesney",
+      "announcement_date": "2025-09-17",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "259",
+      "team_name": "Virginia Tech Hokies",
+      "conference": "ACC",
+      "outgoing_coach": "Brent Pry",
+      "incoming_coach": "James Franklin",
+      "announcement_date": "2025-09-17",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "197",
+      "team_name": "Oklahoma State Cowboys",
+      "conference": "Big 12",
+      "outgoing_coach": "Mike Gundy",
+      "incoming_coach": "Eric Morris",
+      "announcement_date": "2025-09-23",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "8",
+      "team_name": "Arkansas Razorbacks",
+      "conference": "SEC",
+      "outgoing_coach": "Sam Pittman",
+      "incoming_coach": "Ryan Silverfield",
+      "announcement_date": "2025-09-28",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "204",
+      "team_name": "Oregon State Beavers",
+      "conference": "Pac-12",
+      "outgoing_coach": "Trent Bray",
+      "incoming_coach": "JaMarcus Shephard",
+      "announcement_date": "2025-10-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "213",
+      "team_name": "Penn State Nittany Lions",
+      "conference": "Big Ten",
+      "outgoing_coach": "James Franklin",
+      "incoming_coach": "Matt Campbell",
+      "announcement_date": "2025-10-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "5",
+      "team_name": "UAB Blazers",
+      "conference": "American",
+      "outgoing_coach": "Trent Dilfer",
+      "incoming_coach": "Alex Mortensen",
+      "announcement_date": "2025-10-12",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Mortensen promoted from interim"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "36",
+      "team_name": "Colorado State Rams",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jay Norvell",
+      "incoming_coach": "Jim Mora",
+      "announcement_date": "2025-10-19",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "57",
+      "team_name": "Florida Gators",
+      "conference": "SEC",
+      "outgoing_coach": "Billy Napier",
+      "incoming_coach": "Jon Sumrall",
+      "announcement_date": "2025-10-19",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "99",
+      "team_name": "LSU Tigers",
+      "conference": "SEC",
+      "outgoing_coach": "Brian Kelly",
+      "incoming_coach": "Lane Kiffin",
+      "announcement_date": "2025-10-26",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2",
+      "team_name": "Auburn Tigers",
+      "conference": "SEC",
+      "outgoing_coach": "Hugh Freeze",
+      "incoming_coach": "Alex Golesh",
+      "announcement_date": "2025-11-02",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "25",
+      "team_name": "California Golden Bears",
+      "conference": "ACC",
+      "outgoing_coach": "Justin Wilcox",
+      "incoming_coach": "Tosh Lupoi",
+      "announcement_date": "2025-11-23",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "249",
+      "team_name": "North Texas Mean Green",
+      "conference": "American",
+      "outgoing_coach": "Eric Morris",
+      "incoming_coach": "Neal Brown",
+      "announcement_date": "2025-11-25",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Oklahoma State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "41",
+      "team_name": "UConn Huskies",
+      "conference": "FBS Indep.",
+      "outgoing_coach": "Jim Mora",
+      "incoming_coach": "Jason Candle",
+      "announcement_date": "2025-11-26",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Colorado State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "324",
+      "team_name": "Coastal Carolina Chanticleers",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Tim Beck",
+      "incoming_coach": "Ryan Beard",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d",
+        "http://espn.com/college-football/story/_/id/46615017/2025-college-football-coaching-carousel-firings-hirings"
+      ],
+      "notes": "SN reported resignation; school announced fired"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "235",
+      "team_name": "Memphis Tigers",
+      "conference": "American",
+      "outgoing_coach": "Ryan Silverfield",
+      "incoming_coach": "Charles Huff",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Arkansas",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "127",
+      "team_name": "Michigan State Spartans",
+      "conference": "Big Ten",
+      "outgoing_coach": "Jonathan Smith",
+      "incoming_coach": "Pat Fitzgerald",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "145",
+      "team_name": "Ole Miss Rebels",
+      "conference": "SEC",
+      "outgoing_coach": "Lane Kiffin",
+      "incoming_coach": "Pete Golding",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "LSU",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Golding promoted from defensive coordinator"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "58",
+      "team_name": "South Florida Bulls",
+      "conference": "American",
+      "outgoing_coach": "Alex Golesh",
+      "incoming_coach": "Brian Hartline",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Auburn",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2655",
+      "team_name": "Tulane Green Wave",
+      "conference": "American",
+      "outgoing_coach": "Jon Sumrall",
+      "incoming_coach": "Will Hall",
+      "announcement_date": "2025-11-30",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Florida",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Hall promoted from assistant"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "256",
+      "team_name": "James Madison Dukes",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Bob Chesney",
+      "incoming_coach": "Billy Napier",
+      "announcement_date": "2025-12-01",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "UCLA",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "96",
+      "team_name": "Kentucky Wildcats",
+      "conference": "SEC",
+      "outgoing_coach": "Mark Stoops",
+      "incoming_coach": "Will Stein",
+      "announcement_date": "2025-12-01",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2306",
+      "team_name": "Kansas State Wildcats",
+      "conference": "Big 12",
+      "outgoing_coach": "Chris Klieman",
+      "incoming_coach": "Collin Klein",
+      "announcement_date": "2025-12-03",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Collin Klein promoted after Klieman retirement"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "66",
+      "team_name": "Iowa State Cyclones",
+      "conference": "Big 12",
+      "outgoing_coach": "Matt Campbell",
+      "incoming_coach": "Jimmy Rogers",
+      "announcement_date": "2025-12-05",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Penn State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2572",
+      "team_name": "Southern Miss Golden Eagles",
+      "conference": "Sun Belt",
+      "outgoing_coach": "Charles Huff",
+      "incoming_coach": "Blake Anderson",
+      "announcement_date": "2025-12-06",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Memphis",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Anderson promoted from OC"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "2649",
+      "team_name": "Toledo Rockets",
+      "conference": "MAC",
+      "outgoing_coach": "Jason Candle",
+      "incoming_coach": "Mike Jacobs",
+      "announcement_date": "2025-12-06",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "UConn",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "265",
+      "team_name": "Washington State Cougars",
+      "conference": "Pac-12",
+      "outgoing_coach": "Jimmy Rogers",
+      "incoming_coach": "Kirby Moore",
+      "announcement_date": "2025-12-06",
+      "departure_reported": "hired_away",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": "Iowa State",
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": null
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "130",
+      "team_name": "Michigan Wolverines",
+      "conference": "Big Ten",
+      "outgoing_coach": "Sherrone Moore",
+      "incoming_coach": "Kyle Whittingham",
+      "announcement_date": "2025-12-10",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "external",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Terminated for cause per university investigation"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "254",
+      "team_name": "Utah Utes",
+      "conference": "Big 12",
+      "outgoing_coach": "Kyle Whittingham",
+      "incoming_coach": "Morgan Scalley",
+      "announcement_date": "2025-12-12",
+      "departure_reported": "retired",
+      "departure_initiator": "involuntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": "Michigan",
+      "sources": [
+        "https://hotseatreport.com/college-football-coaching-carousel-2025-26/",
+        "http://espn.com/college-football/story/_/id/46615017/2025-college-football-coaching-carousel-firings-hirings"
+      ],
+      "notes": "Whittingham later named Michigan coach; Scalley promoted at Utah"
+    },
+    {
+      "carousel_cycle": 2026,
+      "team_id": "195",
+      "team_name": "Ohio Bobcats",
+      "conference": "MAC",
+      "outgoing_coach": "Brian Smith",
+      "incoming_coach": "John Hauser",
+      "announcement_date": "2025-12-17",
+      "departure_reported": "fired",
+      "departure_initiator": "voluntary",
+      "confidence": "high",
+      "incoming_hire_type": "promoted",
+      "destination_school": null,
+      "sources": [
+        "https://www.sportingnews.com/us/ncaa-football/news/college-football-coach-carousel-tracker-fbs-change-2025/cd8968b664089f73728cc69d"
+      ],
+      "notes": "Hauser promoted from defensive coordinator"
+    }
+  ]
+}
