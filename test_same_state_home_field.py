@@ -66,7 +66,7 @@ class SameStateHomeFieldTests(unittest.TestCase):
         states.FBS_TEAM_US_STATE["2"] = "TX"
         states.FBS_TEAM_US_STATE["3"] = "CA"
         try:
-            rows = mod.build_game_table(games, overall)
+            rows = mod.build_game_table(games, overall, season=2025)
             self.assertEqual(len(rows), 1)
             g = rows[0]
             self.assertEqual(g.actual_margin, 8.0)

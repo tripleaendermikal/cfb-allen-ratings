@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2025 FBS regular-season in-state home-field residual analysis."""
+"""FBS regular-season in-state home-field residual analysis (multi-season)."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import math
 import random
 import statistics
 import sys
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,6 +26,7 @@ MAX_REG_WEEK = 14
 
 @dataclass(frozen=True)
 class GameResidual:
+    season: int
     game_id: str
     week: int
     home_team_id: str
@@ -39,11 +41,14 @@ class GameResidual:
     same_state: bool
 
 
-def load_overall_final_2025() -> dict[str, tuple[str, float]]:
+def load_overall_final(season: int) -> dict[str, tuple[str, float]]:
     path = ROOT / "data" / "previous_years.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    season = data["seasons"]["2025"]
-    week_rows = season["by_week"].get(str(season["final_week"]), [])
+    key = str(season)
+    if key not in data.get("seasons", {}):
+        raise KeyError(f"Season {season} not in previous_years.json")
+    season_obj = data["seasons"][key]
+    week_rows = season_obj["by_week"].get(str(season_obj["final_week"]), [])
     out: dict[str, tuple[str, float]] = {}
     for row in week_rows:
         tid = str(row["team_id"]).strip()
@@ -77,6 +82,8 @@ def parse_score(raw: str) -> float | None:
 def build_game_table(
     games: list[dict],
     overall: dict[str, tuple[str, float]],
+    *,
+    season: int,
 ) -> list[GameResidual]:
     rows: list[GameResidual] = []
     for g in games:
@@ -104,6 +111,7 @@ def build_game_table(
         residual = actual - neutral_expected
         rows.append(
             GameResidual(
+                season=season,
                 game_id=str(g.get("game_id") or ""),
                 week=week,
                 home_team_id=home_id,
@@ -173,7 +181,6 @@ def welch_t_pvalue(a: list[float], b: list[float]) -> float:
     if se == 0:
         return float("nan")
     t = (ma - mb) / se
-    # two-sided normal approximation
     from math import erf
 
     z = abs(t)
@@ -181,7 +188,28 @@ def welch_t_pvalue(a: list[float], b: list[float]) -> float:
     return p
 
 
-def print_report(rows: list[GameResidual]) -> dict:
+def premium_stats(same: list[float], diff: list[float]) -> dict:
+    same_s = summarize(same)
+    diff_s = summarize(diff)
+    out: dict = {}
+    if not same_s or not diff_s:
+        return out
+    premium = same_s.mean - diff_s.mean
+    _, lo, hi = bootstrap_mean_diff(same, diff)
+    pval = welch_t_pvalue(same, diff)
+    out = {
+        "n_same_state": same_s.n,
+        "n_different_state": diff_s.n,
+        "same_state_mean_residual": same_s.mean,
+        "different_state_mean_residual": diff_s.mean,
+        "in_state_premium": premium,
+        "premium_bootstrap_ci": [lo, hi],
+        "premium_p_approx": pval,
+    }
+    return out
+
+
+def print_report(rows: list[GameResidual], *, label: str) -> dict:
     all_res = [r.residual for r in rows]
     same = [r.residual for r in rows if r.same_state]
     diff = [r.residual for r in rows if not r.same_state]
@@ -189,16 +217,9 @@ def print_report(rows: list[GameResidual]) -> dict:
     all_s = summarize(all_res)
     same_s = summarize(same)
     diff_s = summarize(diff)
+    prem = premium_stats(same, diff)
 
-    premium = float("nan")
-    boot_mid = boot_lo = boot_hi = float("nan")
-    pval = float("nan")
-    if same_s and diff_s:
-        premium = same_s.mean - diff_s.mean
-        boot_mid, boot_lo, boot_hi = bootstrap_mean_diff(same, diff)
-        pval = welch_t_pvalue(same, diff)
-
-    print("=== 2025 FBS regular-season home games (weeks 1–14, non-neutral) ===")
+    print(f"=== {label} ===")
     print(f"Games analyzed: {len(rows)}")
     print(f"Same-state matchups: {len(same)}")
     print(f"Different-state matchups: {len(diff)}")
@@ -218,62 +239,83 @@ def print_report(rows: list[GameResidual]) -> dict:
             f"Different-state — mean residual: {diff_s.mean:+.2f} "
             f"(median {diff_s.median:+.1f}, n={diff_s.n}, SE {diff_s.stderr:.2f})"
         )
-    if same_s and diff_s:
+    if prem:
         print(
-            f"\nIn-state premium (same − different mean residual): {premium:+.2f} pts"
+            f"\nIn-state premium (same − different mean residual): {prem['in_state_premium']:+.2f} pts"
         )
-        print(
-            f"  Bootstrap 95% CI for premium: [{boot_lo:+.2f}, {boot_hi:+.2f}]"
-        )
-        print(f"  Welch-style p (normal approx): {pval:.4f}")
+        lo, hi = prem["premium_bootstrap_ci"]
+        print(f"  Bootstrap 95% CI for premium: [{lo:+.2f}, {hi:+.2f}]")
+        print(f"  Welch-style p (normal approx): {prem['premium_p_approx']:.4f}")
 
-    same_rows = sorted([r for r in rows if r.same_state], key=lambda r: r.residual, reverse=True)
-    if same_rows:
-        print("\nTop 5 same-state games (residual):")
-        for r in same_rows[:5]:
-            print(
-                f"  w{r.week} {r.home_team} vs {r.away_team} ({r.home_state}): "
-                f"actual {r.actual_margin:+.0f}, neutral exp {r.neutral_expected:+.1f}, "
-                f"residual {r.residual:+.1f}"
-            )
-        print("Bottom 5 same-state games (residual):")
-        for r in same_rows[-5:]:
-            print(
-                f"  w{r.week} {r.home_team} vs {r.away_team} ({r.home_state}): "
-                f"actual {r.actual_margin:+.0f}, neutral exp {r.neutral_expected:+.1f}, "
-                f"residual {r.residual:+.1f}"
-            )
-
-    return {
+    stats = {
         "n_games": len(rows),
-        "n_same_state": len(same),
-        "n_different_state": len(diff),
         "all_mean_residual": all_s.mean if all_s else None,
-        "same_state_mean_residual": same_s.mean if same_s else None,
-        "different_state_mean_residual": diff_s.mean if diff_s else None,
-        "in_state_premium": premium,
-        "premium_bootstrap_ci": [boot_lo, boot_hi],
-        "premium_p_approx": pval,
+        **prem,
     }
+    return stats
+
+
+def load_season_rows(season: int) -> list[GameResidual]:
+    games_path = data_root() / f"cfb_{season}_espn_games.csv"
+    if not games_path.is_file():
+        raise FileNotFoundError(games_path)
+    overall = load_overall_final(season)
+    return build_game_table(load_games(games_path), overall, season=season)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--season",
+        type=int,
+        action="append",
+        help="Season year (repeatable). Default: 2021–2025",
+    )
+    parser.add_argument(
         "--games",
         type=Path,
         default=None,
-        help="Default: cfb_2025_espn_games.csv under CFB_DATA_ROOT",
+        help="Single-season override: one games CSV (use with one --season)",
     )
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args()
-    games_path = args.games or (data_root() / "cfb_2025_espn_games.csv")
-    if not games_path.is_file():
-        raise SystemExit(f"Games file not found: {games_path}")
+    seasons = args.season or list(range(2021, 2026))
 
-    overall = load_overall_final_2025()
-    rows = build_game_table(load_games(games_path), overall)
-    stats = print_report(rows)
+    if args.games is not None:
+        if len(seasons) != 1:
+            raise SystemExit("--games requires exactly one --season")
+        overall = load_overall_final(seasons[0])
+        rows = build_game_table(load_games(args.games), overall, season=seasons[0])
+    else:
+        rows = []
+        for year in seasons:
+            try:
+                rows.extend(load_season_rows(year))
+            except (FileNotFoundError, KeyError) as exc:
+                print(f"warn: skip {year}: {exc}", file=sys.stderr)
+
+    if not rows:
+        raise SystemExit("No games loaded")
+
+    ymin, ymax = min(seasons), max(seasons)
+    label = (
+        f"FBS regular-season home games {ymin}–{ymax} (weeks 1–14, non-neutral)"
+        if len(seasons) > 1
+        else f"{ymin} FBS regular-season home games (weeks 1–14, non-neutral)"
+    )
+    stats = print_report(rows, label=label)
+
+    if len(seasons) > 1:
+        by_year: dict[int, list[GameResidual]] = defaultdict(list)
+        for r in rows:
+            by_year[r.season].append(r)
+        print("\n--- Per-season in-state premium ---")
+        year_stats: dict[str, dict] = {}
+        for year in sorted(by_year):
+            ys = print_report(by_year[year], label=f"{year}")
+            year_stats[str(year)] = ys
+        stats["by_season"] = year_stats
+
     if args.json_out:
         args.json_out.write_text(json.dumps(stats, indent=2), encoding="utf-8")
         print(f"\nWrote summary JSON -> {args.json_out}")
