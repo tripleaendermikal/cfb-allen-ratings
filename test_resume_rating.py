@@ -51,6 +51,18 @@ class TestResumeRating(unittest.TestCase):
         games = [_game("1", "2", 28, 14), _game("3", "1", 21, 24)]
         self.assertEqual(team_record_from_games(games, "1"), (2, 2))
 
+    def test_expected_win_pct_matches_team_win_probability(self):
+        games = [_game("194", "213", 35, 14, neutral=False)]
+        overall = {"194": 10.0, "213": 0.0}
+        resume = 12.0
+        fast = expected_win_pct("194", resume, overall, games)
+        home_r = resume
+        away_r = overall["213"]
+        slow = team_win_probability(
+            "194", "194", "213", home_r, away_r, neutral_site=False
+        )
+        self.assertAlmostEqual(fast, slow, places=12)
+
     def test_higher_resume_raises_expected_win_pct(self):
         games = [_game("1", "2", 0, 0)]  # unused scores; only structure matters
         games[0] = _game("1", "2", 35, 10)

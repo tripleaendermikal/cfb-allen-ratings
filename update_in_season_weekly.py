@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from cfb_paths import REPO_ROOT, data_root
@@ -20,8 +21,11 @@ IN_SEASON_FPI = DATA / "cfb_2026_in_season_fbs_games_with_fpi.csv"
 
 def run_step(label: str, cmd: list[str], *, cwd: Path | None = None) -> None:
     print(f"\n==> {label}")
-    print("    " + " ".join(str(part) for part in cmd))
+    print("    " + " ".join(str(part) for part in cmd), flush=True)
+    started = time.perf_counter()
     subprocess.run(cmd, cwd=cwd or REPO_ROOT, check=True)
+    elapsed = time.perf_counter() - started
+    print(f"    [{label}] {elapsed:.1f}s", flush=True)
 
 
 def build_parser() -> argparse.ArgumentParser:

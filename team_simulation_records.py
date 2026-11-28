@@ -101,8 +101,12 @@ def main() -> int:
         out_path = inp.with_name(inp.stem + "_team_records" + inp.suffix)
 
     with inp.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        fieldnames = list(reader.fieldnames or [])
+        reader = csv.reader(f)
+        try:
+            fieldnames = next(reader)
+        except StopIteration:
+            print("Empty simulated games CSV", file=sys.stderr)
+            return 1
         sim_cols = find_sim_columns(fieldnames)
         if not sim_cols:
             print("No sim_XXX columns found in input CSV", file=sys.stderr)
@@ -110,6 +114,14 @@ def main() -> int:
 
         wins: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
         team_name: dict[str, str] = {}
+        index = {name: i for i, name in enumerate(fieldnames)}
+        sim_idx = [index[c] for c in sim_cols]
+        tid_i = index.get("team_id")
+        name_i = index.get("team_name")
+        gid_i = index.get("game_id")
+        if tid_i is None:
+            print("No team_id column in input CSV", file=sys.stderr)
+            return 1
 
         conf_path = args.conferences
         if conf_path is None:
@@ -125,19 +137,32 @@ def main() -> int:
         if conf_path.is_file() and fpi_path.is_file():
             conf_by_id, _, _ = load_ccg_conference_lookup(conf_path)
             scheduled_ccg = load_scheduled_ccg_by_conference(fpi_path, conf_by_id)
+        skip_gids = {
+            (sched.game_id or "").strip()
+            for sched in scheduled_ccg.values()
+            if not sched.resolved
+        }
 
         for row in reader:
-            tid = (row.get("team_id") or "").strip()
+            if tid_i >= len(row):
+                continue
+            tid = (row[tid_i] or "").strip()
             if not tid:
                 continue
-            if tid not in team_name and row.get("team_name"):
-                team_name[tid] = row["team_name"]
-            if is_partial_scheduled_ccg_row(row, scheduled_ccg):
-                continue
+            if tid not in team_name and name_i is not None and name_i < len(row) and row[name_i]:
+                team_name[tid] = row[name_i]
+            if skip_gids and gid_i is not None and gid_i < len(row):
+                if (row[gid_i] or "").strip() in skip_gids:
+                    continue
+            elif scheduled_ccg:
+                slim = {
+                    "game_id": row[gid_i] if gid_i is not None and gid_i < len(row) else ""
+                }
+                if is_partial_scheduled_ccg_row(slim, scheduled_ccg):
+                    continue
 
-            for sc in sim_cols:
-                v = (row.get(sc) or "").strip()
-                if v == "1":
+            for sc, j in zip(sim_cols, sim_idx):
+                if j < len(row) and (row[j] or "").strip() == "1":
                     wins[tid][sc] += 1
 
     if conf_path.is_file() and fpi_path.is_file():

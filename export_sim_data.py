@@ -563,7 +563,11 @@ from cfb_playoff_resume_elig import (
     seed_playoff_indices_resume_col,
 )
 from cfb_rating.season_data import load_fbs_team_ids as load_fbs_teams_by_id
-from cfb_rating.sim_resume import compute_sim_resume_margins, overall_margins_for_sim_col
+from cfb_rating.sim_resume import (
+    compute_sim_resume_margins,
+    load_or_compute_resume_margins_by_sim_col,
+    overall_margins_for_sim_col,
+)
 from cfb_playoff_odds import championship_odds_exact
 from cfb_playoff_odds_calc import load_sim_fpi_by_team
 
@@ -599,9 +603,9 @@ def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
 
 def write_json(path: Path, data: object) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, separators=(",", ":"))
-    path.write_text(text, encoding="utf-8")
-    return len(text.encode("utf-8"))
+    raw = json.dumps(data, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(raw)
+    return len(raw)
 
 
 def _optional_float(value: str | None) -> float | None:
@@ -1682,6 +1686,25 @@ def build_brackets(
         if game_rows
         else {}
     )
+    resume_by_col: dict[str, dict[str, float]] = {}
+    if game_rows and any(is_resume_eligibility_col(c) for c in sim_cols):
+        games_sim_path = SOURCES.get("games_sim")
+        games_fpi_path = SOURCES.get("games_fpi")
+        if (
+            games_sim_path
+            and games_fpi_path
+            and Path(games_sim_path).is_file()
+            and Path(games_fpi_path).is_file()
+        ):
+            resume_by_col = load_or_compute_resume_margins_by_sim_col(
+                Path(games_sim_path),
+                Path(games_fpi_path),
+                game_rows,
+                game_sim_cols,
+                sim_fpi_by_team_id,
+                team_ids,
+                fbs_team_ids=fbs_ids,
+            )
 
     for sim_idx, col in enumerate(sim_cols):
         field_ids = fields[sim_idx] if sim_idx < len(fields) else []
@@ -1689,16 +1712,19 @@ def build_brackets(
         fpi_by_name = sim_fpi_by_col.get(record_col, {})
         elig_by_team = elig_by_team_id_for_col(elig_rows, col)
         if is_resume_eligibility_col(col) and game_rows:
-            overall = overall_margins_for_sim_col(
-                sim_fpi_by_team_id, record_col, team_ids
-            )
-            margins = compute_sim_resume_margins(
-                game_rows,
-                record_col,
-                team_ids,
-                overall,
-                fbs_team_ids=fbs_ids,
-            )
+            if record_col in resume_by_col:
+                margins = resume_by_col[record_col]
+            else:
+                overall = overall_margins_for_sim_col(
+                    sim_fpi_by_team_id, record_col, team_ids
+                )
+                margins = compute_sim_resume_margins(
+                    game_rows,
+                    record_col,
+                    team_ids,
+                    overall,
+                    fbs_team_ids=fbs_ids,
+                )
             seed_indices = seed_playoff_indices_resume_col(
                 records_rows,
                 elig_by_team,
@@ -1807,10 +1833,12 @@ def write_sim_files(
     sim_col_names: list[str] | None = None,
 ) -> int:
     """Write per-sim JSON files; return total bytes written."""
+    from concurrent.futures import ThreadPoolExecutor
+
     sim_dir = data_dir / "sim"
     sim_dir.mkdir(parents=True, exist_ok=True)
-    total = 0
-    for sim_idx in range(sim_count):
+
+    def _one(sim_idx: int) -> int:
         col_name = (
             sim_col_names[sim_idx]
             if sim_col_names and sim_idx < len(sim_col_names)
@@ -1831,7 +1859,14 @@ def write_sim_files(
             match = re.match(r"sim_(\d+)$", paired_game_sim_col(col_name))
             if match:
                 payload["paired_game_sim_index"] = int(match.group(1))
-        total += write_json(sim_dir / f"{sim_idx + 1:04d}.json", payload)
+        return write_json(sim_dir / f"{sim_idx + 1:04d}.json", payload)
+
+    workers = min(8, max(1, sim_count))
+    if sim_count <= 1:
+        total = _one(0) if sim_count else 0
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            total = sum(pool.map(_one, range(sim_count)))
 
     for path in sim_dir.glob("*.json"):
         try:

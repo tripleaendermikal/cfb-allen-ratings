@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from collections import defaultdict
 from typing import Mapping, Sequence
 
 from cfb_rating.clopper_pearson import (
@@ -9,7 +11,7 @@ from cfb_rating.clopper_pearson import (
     clopper_pearson_midpoint,
 )
 from cfb_rating.rating_algorithm import GameRecord
-from cfb_rating.win_prob import team_win_probability
+from cfb_rating.site_hfa import SAME_STATE_SITE_HFA, same_state_home_game
 
 RESUME_STEP = 0.01
 MAX_RESUME_ITERATIONS = 1000
@@ -61,6 +63,30 @@ def team_record_from_games(
     return wins, games_played
 
 
+def _games_by_team(
+    games: Sequence[GameRecord],
+) -> dict[str, list[GameRecord]]:
+    by_team: dict[str, list[GameRecord]] = defaultdict(list)
+    for game in games:
+        by_team[game.home_team_id].append(game)
+        by_team[game.away_team_id].append(game)
+    return by_team
+
+
+def _home_logit_addend(game: GameRecord) -> float:
+    """Additive term so logistic(0.175 * margin_home + addend) matches site HFA."""
+    if game.neutral_site:
+        return 0.0
+    if same_state_home_game(game.home_team_id, game.away_team_id):
+        return 0.175 * SAME_STATE_SITE_HFA
+    return 0.475
+
+
+def _logistic_p_home(margin_home: float, addend: float) -> float:
+    x = 0.175 * margin_home + addend
+    return math.exp(x) / (1.0 + math.exp(x))
+
+
 def _rating_for_side(
     team_id: str,
     subject_id: str,
@@ -88,19 +114,34 @@ def expected_win_pct(
         away_r = _rating_for_side(
             game.away_team_id, team_id, resume_rating, overall_by_team
         )
-        probs.append(
-            team_win_probability(
-                team_id,
-                game.home_team_id,
-                game.away_team_id,
-                home_r,
-                away_r,
-                neutral_site=game.neutral_site,
-            )
+        p_home = _logistic_p_home(
+            home_r - away_r, _home_logit_addend(game)
         )
+        if team_id == game.home_team_id:
+            probs.append(p_home)
+        else:
+            probs.append(1.0 - p_home)
     if not probs:
         return 0.0
     return sum(probs) / len(probs)
+
+
+def _expected_from_sides(
+    resume: float,
+    sides: Sequence[tuple[bool, float, float]],
+) -> float:
+    """sides: (is_home, opponent_overall, home_logit_addend)."""
+    if not sides:
+        return 0.0
+    total = 0.0
+    for is_home, opp, addend in sides:
+        if is_home:
+            p_home = _logistic_p_home(resume - opp, addend)
+            total += p_home
+        else:
+            p_home = _logistic_p_home(opp - resume, addend)
+            total += 1.0 - p_home
+    return total / len(sides)
 
 
 def calibrate_resume_to_target(
@@ -116,9 +157,10 @@ def calibrate_resume_to_target(
     if not team_games:
         return overall_margin
 
+    sides = _sides_for_team(team_id, team_games, overall_by_team)
     resume = overall_margin
     for _ in range(MAX_RESUME_ITERATIONS):
-        expected = expected_win_pct(team_id, resume, overall_by_team, team_games)
+        expected = _expected_from_sides(resume, sides)
         if abs(expected - target_win_pct) <= WIN_PCT_TOLERANCE:
             break
         if expected > target_win_pct:
@@ -127,6 +169,24 @@ def calibrate_resume_to_target(
             resume += RESUME_STEP
 
     return resume
+
+
+def _sides_for_team(
+    team_id: str,
+    team_games: Sequence[GameRecord],
+    overall_by_team: Mapping[str, float],
+) -> list[tuple[bool, float, float]]:
+    sides: list[tuple[bool, float, float]] = []
+    addend_by_game = {id(game): _home_logit_addend(game) for game in team_games}
+    for game in team_games:
+        addend = addend_by_game[id(game)]
+        if team_id == game.home_team_id:
+            opp = overall_by_team.get(game.away_team_id, 0.0)
+            sides.append((True, opp, addend))
+        elif team_id == game.away_team_id:
+            opp = overall_by_team.get(game.home_team_id, 0.0)
+            sides.append((False, opp, addend))
+    return sides
 
 
 def calibrate_resume_rating(
@@ -155,16 +215,25 @@ def compute_resume_margins(
     week_games: Sequence[GameRecord],
     overall_by_team: Mapping[str, float],
 ) -> dict[str, float]:
+    by_team = _games_by_team(week_games)
     out: dict[str, float] = {}
     for team_id in team_ids:
-        wins, gp = team_record_from_games(week_games, team_id)
+        team_games = by_team.get(team_id, [])
+        wins, gp = team_record_from_games(team_games, team_id)
         overall = overall_by_team[team_id]
-        out[team_id] = calibrate_resume_rating(
-            team_id,
-            overall,
-            wins,
-            gp,
-            overall_by_team,
-            week_games,
-        )
+        if gp <= 0:
+            out[team_id] = overall
+            continue
+        target = bayesian_win_pct(wins, gp)
+        sides = _sides_for_team(team_id, team_games, overall_by_team)
+        resume = overall
+        for _ in range(MAX_RESUME_ITERATIONS):
+            expected = _expected_from_sides(resume, sides)
+            if abs(expected - target) <= WIN_PCT_TOLERANCE:
+                break
+            if expected > target:
+                resume -= RESUME_STEP
+            else:
+                resume += RESUME_STEP
+        out[team_id] = resume
     return out

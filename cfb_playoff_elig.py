@@ -231,14 +231,15 @@ def build_season_h2h_by_sim(
         oid = (row.get("opponent_id") or "").strip()
         if not tid or not oid:
             continue
+        pair = frozenset((tid, oid))
+        directed = (tid, oid)
         for col in sim_cols:
             result = (row.get(col) or "").strip()
             if result not in ("0", "1"):
                 continue
-            pair = frozenset((tid, oid))
             h2h_games[col][pair] += 1
             if result == "1":
-                h2h_wins[col][(tid, oid)] += 1
+                h2h_wins[col][directed] += 1
     return h2h_wins, h2h_games
 
 
