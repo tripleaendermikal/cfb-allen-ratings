@@ -22,8 +22,7 @@ from cfb_playoff_resume_elig import (
 )
 from cfb_rating.season_data import load_fbs_team_ids
 from cfb_rating.sim_resume import (
-    compute_sim_resume_margins,
-    overall_margins_for_sim_col,
+    load_or_compute_resume_margins_by_sim_col,
 )
 from export_sim_data import build_sim_records_by_team_col
 
@@ -77,6 +76,15 @@ def append_resume_columns(
         for row in source_rows
         if (row.get("team_id") or "").strip()
     )
+    resume_by_col = load_or_compute_resume_margins_by_sim_col(
+        games_sim_path,
+        games_fpi_path,
+        game_rows,
+        game_sim_cols,
+        sim_fpi_by_team_id,
+        team_ids,
+        fbs_team_ids=fbs_ids,
+    )
 
     new_cols: list[str] = []
     for game_col in game_sim_cols:
@@ -91,14 +99,7 @@ def append_resume_columns(
     failed = 0
     for game_col in game_sim_cols:
         resume_col = paired_resume_elig_col(game_col)
-        overall = overall_margins_for_sim_col(sim_fpi_by_team_id, game_col, team_ids)
-        margins = compute_sim_resume_margins(
-            game_rows,
-            game_col,
-            team_ids,
-            overall,
-            fbs_team_ids=fbs_ids,
-        )
+        margins = resume_by_col.get(game_col) or {}
         losses_by_team_id = {
             tid: wl[1]
             for tid, wl in (

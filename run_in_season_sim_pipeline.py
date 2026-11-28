@@ -7,6 +7,7 @@ import argparse
 import csv
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from cfb_in_season_sim import IN_SEASON_PREFIX, count_completed_fbs_game_pairs
@@ -29,8 +30,11 @@ BUILD_PS1 = REPO_ROOT / "build_cfb_fpi_games.ps1"
 
 def run_step(label: str, cmd: list[str]) -> None:
     print(f"\n==> {label}")
-    print("    " + " ".join(str(part) for part in cmd))
+    print("    " + " ".join(str(part) for part in cmd), flush=True)
+    started = time.perf_counter()
     subprocess.run(cmd, cwd=REPO_ROOT, check=True)
+    elapsed = time.perf_counter() - started
+    print(f"    [{label}] {elapsed:.1f}s", flush=True)
 
 
 def print_title_odds_preview(path: Path, limit: int = 10) -> None:

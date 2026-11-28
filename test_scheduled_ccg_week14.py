@@ -139,8 +139,14 @@ class TestScheduledCcgWeek14(unittest.TestCase):
                 writer.writerows(rows)
 
             results = compute_conf_results_by_sim(sim, games_fpi, conf)
+            cached = compute_conf_results_by_sim(sim, games_fpi, conf)
             self.assertIn("TestConf", results["scheduled_ccg_resolved_confs"])
             self.assertEqual(results["champions"]["sim_0001"]["TestConf"], "2")
+            self.assertEqual(cached["champions"], results["champions"])
+            self.assertEqual(
+                cached["scheduled_ccg_resolved_confs"],
+                results["scheduled_ccg_resolved_confs"],
+            )
 
 
 if __name__ == "__main__":

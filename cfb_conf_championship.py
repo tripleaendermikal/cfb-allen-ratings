@@ -21,6 +21,8 @@ from cfb_conf_tiebreakers import select_ccg_participants
 from cfb_playoff_odds import matchup_win_prob
 from pac12_week13 import apply_flex_conf_stats_for_cols, is_flex_row
 from cfb_conference_corrections import apply_conference_lookup_overrides
+from cfb_rating.pipeline_cache import file_stamp, load_pickle, save_pickle
+from cfb_rating.sim_resume import load_or_compute_resume_margins_by_sim_col
 
 SIM_COL_PATTERN = re.compile(r"^sim_\d+$")
 FBS_INDEP = "FBS Indep."
@@ -174,12 +176,19 @@ def champion_from_scheduled_ccg_sim(
     sched: ScheduledCcg,
     game_rows: list[dict[str, str]],
     col: str,
+    *,
+    rows_by_game_id: dict[str, list[dict[str, str]]] | None = None,
 ) -> str | None:
     """Read CCG winner for one sim column from simulated schedule rows."""
     home_row = None
     away_row = None
-    for row in game_rows:
-        if (row.get("game_id") or "").strip() != sched.game_id:
+    candidates = (
+        rows_by_game_id.get(sched.game_id, [])
+        if rows_by_game_id is not None
+        else game_rows
+    )
+    for row in candidates:
+        if rows_by_game_id is None and (row.get("game_id") or "").strip() != sched.game_id:
             continue
         tid = (row.get("team_id") or "").strip()
         if tid == sched.home_team_id:
@@ -230,15 +239,15 @@ def load_conference_lookup(
 def load_sim_fpi_by_team_id(path: Path, sim_cols: list[str]) -> dict[str, dict[str, float]]:
     """Per-sim FPI keyed by team_id."""
     sim_fpi: dict[str, dict[str, float]] = {col: {} for col in sim_cols}
+    seen: set[str] = set()
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             tid = (row.get("team_id") or "").strip()
-            if not tid or tid == "TBD":
+            if not tid or tid == "TBD" or tid in seen:
                 continue
+            seen.add(tid)
             for col in sim_cols:
-                if tid in sim_fpi[col]:
-                    continue
                 raw = (row.get(col) or "").strip()
                 if not raw:
                     continue
@@ -343,13 +352,14 @@ def _build_conf_game_stats(
         oconf = conf_by_id.get(oid, "")
         if not tconf or tconf != oconf or tconf == FBS_INDEP:
             continue
+        pair = frozenset((tid, oid))
+        directed = (tid, oid)
         for col in sim_cols:
             conf_games[col][tid] += 1
-            pair = frozenset((tid, oid))
             h2h_games[col][pair] += 1
             if row.get(col) == "1":
                 conf_wins[col][tid] += 1
-                h2h_wins[col][(tid, oid)] += 1
+                h2h_wins[col][directed] += 1
 
     return conf_games, conf_wins, h2h_wins, h2h_games
 
@@ -372,6 +382,19 @@ def compute_conf_results_by_sim(
     scheduled_ccg = load_scheduled_ccg_by_conference(games_fpi_path, conf_by_id)
     exclude_ccg_ids = scheduled_ccg_game_ids(scheduled_ccg)
     resolved_ccg_confs = scheduled_ccg_resolved_conferences(scheduled_ccg)
+
+    cache_key = {
+        "games_sim": file_stamp(games_sim_path),
+        "games_fpi": file_stamp(games_fpi_path),
+        "conf": file_stamp(conf_path),
+        "main_seed": main_seed,
+    }
+    cache_path = games_sim_path.with_name(
+        games_sim_path.name + ".conf_results.pickle"
+    )
+    cached = load_pickle(cache_path, cache_key)
+    if isinstance(cached, dict) and cached.get("champions"):
+        return cached
 
     with games_sim_path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -418,6 +441,22 @@ def compute_conf_results_by_sim(
     game_win_prob_sum: dict[str, float] = defaultdict(float)
 
     sorted_confs = sorted(conf_teams.keys())
+    rows_by_game_id: dict[str, list[dict[str, str]]] = {}
+    for row in game_rows:
+        gid = (row.get("game_id") or "").strip()
+        if gid:
+            rows_by_game_id.setdefault(gid, []).append(row)
+
+    all_fbs = sorted(fbs_team_ids, key=lambda t: int(t) if t.isdigit() else t)
+    resume_by_col = load_or_compute_resume_margins_by_sim_col(
+        games_sim_path,
+        games_fpi_path,
+        game_rows,
+        sim_cols,
+        sim_fpi_by_team_id,
+        all_fbs,
+        fbs_team_ids=fbs_team_ids,
+    )
 
     for col in sim_cols:
         fpi = sim_fpi_by_col[col]
@@ -435,6 +474,7 @@ def compute_conf_results_by_sim(
             sim_fpi_by_team_id=sim_fpi_by_team_id,
             fbs_team_ids=fbs_team_ids,
             sun_belt_div=sun_belt_div,
+            resume_margins=resume_by_col.get(col),
         )
         for conf in sorted_confs:
             sched = scheduled_ccg.get(conf)
@@ -445,7 +485,12 @@ def compute_conf_results_by_sim(
                 a, b = pair[0], pair[1]
                 fpi_a = fpi.get(a)
                 fpi_b = fpi.get(b)
-                champion = champion_from_scheduled_ccg_sim(sched, game_rows, col)
+                champion = champion_from_scheduled_ccg_sim(
+                    sched,
+                    game_rows,
+                    col,
+                    rows_by_game_id=rows_by_game_id,
+                )
                 if champion is None or fpi_a is None or fpi_b is None:
                     continue
                 p_a = matchup_win_prob(fpi_a, fpi_b)
@@ -496,7 +541,7 @@ def compute_conf_results_by_sim(
             game_win_prob_sum[a] += p_a
             game_win_prob_sum[b] += 1.0 - p_a
 
-    return {
+    results = {
         "sim_cols": sim_cols,
         "champions": champions,
         "finalists": finalists,
@@ -506,6 +551,8 @@ def compute_conf_results_by_sim(
         "conf_by_id": conf_by_id,
         "scheduled_ccg_resolved_confs": resolved_ccg_confs,
     }
+    save_pickle(cache_path, cache_key, results)
+    return results
 
 
 def ccg_participants_by_col(

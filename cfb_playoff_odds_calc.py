@@ -40,7 +40,7 @@ from cfb_playoff_resume_elig import (
     seed_playoff_field_resume_col,
 )
 from cfb_rating.season_data import load_fbs_team_ids
-from cfb_rating.sim_resume import compute_sim_resume_margins, overall_margins_for_sim_col
+from cfb_rating.sim_resume import load_or_compute_resume_margins_by_sim_col
 
 DEFAULT_ELIG_PATH = data_root() / "cfb_2026_FBS_playoff_elig_v2.csv"
 DEFAULT_GAMES_FPI_PATH = data_root() / "cfb_2026_fbs_games_with_fpi.csv"
@@ -73,13 +73,13 @@ def load_sim_fpi_by_team(path: Path) -> dict[str, dict[str, float]]:
         for col in sim_cols:
             sim_fpi[col] = {}
 
+        seen: set[str] = set()
         for row in reader:
             name = row.get("team_name", "").strip()
-            if not name or name == "TBD":
+            if not name or name == "TBD" or name in seen:
                 continue
+            seen.add(name)
             for col in sim_cols:
-                if name in sim_fpi[col]:
-                    continue
                 raw = (row.get(col) or "").strip()
                 if not raw:
                     continue
@@ -130,6 +130,7 @@ def _aggregate_title_odds(
     sim_fpi_by_team_id: dict,
     team_ids: list[str],
     fbs_ids: frozenset[str],
+    resume_by_col: dict[str, dict[str, float]] | None = None,
 ) -> tuple[dict[str, dict], int]:
     totals: dict[str, float] = {}
     appearances: dict[str, int] = {}
@@ -146,16 +147,24 @@ def _aggregate_title_odds(
             fpi_map = sim_fpi_by_col.get(game_col)
             if not fpi_map:
                 continue
-            overall = overall_margins_for_sim_col(
-                sim_fpi_by_team_id, game_col, team_ids
-            )
-            margins = compute_sim_resume_margins(
-                game_rows,
-                game_col,
-                team_ids,
-                overall,
-                fbs_team_ids=fbs_ids,
-            )
+            if resume_by_col is not None and game_col in resume_by_col:
+                margins = resume_by_col[game_col]
+            else:
+                from cfb_rating.sim_resume import (
+                    compute_sim_resume_margins,
+                    overall_margins_for_sim_col,
+                )
+
+                overall = overall_margins_for_sim_col(
+                    sim_fpi_by_team_id, game_col, team_ids
+                )
+                margins = compute_sim_resume_margins(
+                    game_rows,
+                    game_col,
+                    team_ids,
+                    overall,
+                    fbs_team_ids=fbs_ids,
+                )
             seeded = seed_playoff_field_resume_col(
                 records_rows,
                 elig_by_team,
@@ -253,6 +262,24 @@ def run_from_data(
     if not trad_cols:
         raise RuntimeError("No traditional eligibility sim columns found")
 
+    resume_by_col: dict[str, dict[str, float]] | None = None
+    if resume_cols and game_rows:
+        game_cols = sorted(
+            {
+                paired_game_sim_col(col)
+                for col in resume_cols
+            }
+        )
+        resume_by_col = load_or_compute_resume_margins_by_sim_col(
+            games_sim_path,
+            games_fpi_path,
+            game_rows,
+            game_cols,
+            sim_fpi_by_team_id,
+            team_ids,
+            fbs_team_ids=fbs_ids,
+        )
+
     trad_stats, used_trad = _aggregate_title_odds(
         trad_cols,
         elig_rows,
@@ -266,6 +293,7 @@ def run_from_data(
         sim_fpi_by_team_id,
         team_ids,
         fbs_ids,
+        resume_by_col,
     )
     resume_stats, used_resume = _aggregate_title_odds(
         resume_cols,
@@ -280,6 +308,7 @@ def run_from_data(
         sim_fpi_by_team_id,
         team_ids,
         fbs_ids,
+        resume_by_col,
     )
 
     if used_trad == 0:

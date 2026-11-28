@@ -115,6 +115,7 @@ def build_sim_col_standings(
     sim_fpi_by_team_id: dict[str, dict[str, float]],
     fbs_team_ids: frozenset[str],
     sun_belt_div: dict[str, str],
+    resume_margins: dict[str, float] | None = None,
 ) -> SimColStandings:
     conferences = {
         conf: ConferenceStandings(conference=conf) for conf in conf_teams
@@ -128,8 +129,8 @@ def build_sim_col_standings(
             cs.conf_games[tid] = conf_games.get(tid, 0)
             cs.conf_wins[tid] = conf_wins.get(tid, 0)
             cs.conf_opponents[tid] = set()
-        cs.h2h_wins = dict(h2h_wins)
-        cs.h2h_games = dict(h2h_games)
+        cs.h2h_wins = h2h_wins
+        cs.h2h_games = h2h_games
         for pair in h2h_games:
             ids = list(pair)
             if len(ids) != 2:
@@ -200,13 +201,16 @@ def build_sim_col_standings(
 
     all_fbs = sorted(fbs_team_ids, key=lambda t: int(t) if t.isdigit() else t)
     overall = overall_margins_for_sim_col(sim_fpi_by_team_id, col, all_fbs)
-    resume = compute_sim_resume_margins(
-        game_rows,
-        col,
-        all_fbs,
-        overall,
-        fbs_team_ids=fbs_team_ids,
-    )
+    if resume_margins is None:
+        resume = compute_sim_resume_margins(
+            game_rows,
+            col,
+            all_fbs,
+            overall,
+            fbs_team_ids=fbs_team_ids,
+        )
+    else:
+        resume = resume_margins
 
     for conf, cs in conferences.items():
         for tid in conf_teams.get(conf, []):

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+from cfb_rating.site_hfa import win_probability_home
+
 
 def site_home_flag(neutral_site: bool, home_away: str) -> float:
     if neutral_site:
@@ -39,8 +41,6 @@ def team_win_probability(
 ) -> float:
     """P(team_id wins) given home/away ratings on the game."""
     margin_home = home_rating - away_rating
-    from cfb_rating.site_hfa import win_probability_home
-
     p_home = win_probability_home(
         margin_home,
         neutral_site=neutral_site,
