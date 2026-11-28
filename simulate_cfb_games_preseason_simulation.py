@@ -79,6 +79,21 @@ def win_probability(margin: float, home_flag_val: float) -> float:
     return math.exp(x) / (1.0 + math.exp(x))
 
 
+def win_probability_for_game(
+    margin: float,
+    home_row: dict[str, str],
+    away_row: dict[str, str],
+) -> float:
+    from cfb_rating.site_hfa import win_probability_home
+
+    return win_probability_home(
+        margin,
+        neutral_site=home_row.get("neutral_site", ""),
+        home_team_id=home_row.get("team_id", ""),
+        away_team_id=away_row.get("team_id", ""),
+    )
+
+
 def clamp_fpi(x: float) -> float:
     return max(FPI_MIN, min(FPI_MAX, x))
 
@@ -273,8 +288,7 @@ def simulate_from_margins(
                         margin = -margin
                 if margin is None:
                     continue
-                hf = resolve_home_row_flag(home)
-                p_home = win_probability(margin, hf)
+                p_home = win_probability_for_game(margin, home, away)
             home_wins = rng.random() < p_home
 
             win_by_team[(game_id, home["team_id"])][wc] = "1" if home_wins else "0"
@@ -359,8 +373,7 @@ def simulate_from_variable_fpi(
             else:
                 fh, fa = adj[hid], adj[aid]
                 margin_home = fh - fa
-                hf = resolve_home_row_flag(home)
-                p_home = win_probability(margin_home, hf)
+                p_home = win_probability_for_game(margin_home, home, away)
             home_wins = rng.random() < p_home
 
             win_by_team[(game_id, hid)][sim_i] = "1" if home_wins else "0"

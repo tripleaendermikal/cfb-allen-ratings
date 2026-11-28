@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
+from cfb_rating.site_hfa import home_field_points as home_field_adjustment
 from pac12_week13 import (
     FLEX_FLAG_COL,
     FLEX_FLAG_VALUE,
@@ -959,17 +960,6 @@ def build_field_analysis(
     }
 
 
-def home_field_adjustment(neutral_site: str, home_away: str) -> float:
-    n = str(neutral_site or "").strip().lower()
-    if n in ("true", "1", "yes"):
-        return 0.0
-    if home_away == "home":
-        return 3.0
-    if home_away == "away":
-        return -3.0
-    return 0.0
-
-
 def build_team_sos(
     full_schedule: list[dict],
     team_ratings: dict[str, float] | None = None,
@@ -1046,12 +1036,21 @@ def build_schedule(
         tid = row.get("team_id", "")
         wins = sum(1 for c in sim_cols if row.get(c) == "1")
         win_pct = round(wins / n * 100, 2) if n else 0
+        opp_id = row.get("opponent_id", "")
         margin = margin_by_game_team.get((gid, tid))
         if margin is not None:
+            if row.get("home_away", "") == "home":
+                home_id, away_id = tid, opp_id
+            elif row.get("home_away", "") == "away":
+                home_id, away_id = opp_id, tid
+            else:
+                home_id, away_id = tid, opp_id
             margin += home_field_adjustment(
-                row.get("neutral_site", ""), row.get("home_away", "")
+                row.get("neutral_site", ""),
+                row.get("home_away", ""),
+                home_id,
+                away_id,
             )
-        opp_id = row.get("opponent_id", "")
         opp_name = row.get("opponent_name", "")
         if is_pac12_flex_schedule_row(row):
             opp_name = flex_opponent_display_name(opp_id, opp_name)
@@ -1509,7 +1508,9 @@ def build_games(
             home_margins = [-m for m in team_margins]
         elif not home_margins and away_id == PAC12_FLEX_OPPONENT_ID:
             home_margins = margin_lists.get((gid, home_id), [])
-        hfa = home_field_adjustment("true" if is_neutral else "", "home")
+        hfa = home_field_adjustment(
+            "true" if is_neutral else "", "home", home_id, away_id
+        )
         adjusted_home_margins = [m + hfa for m in home_margins]
         by_id[gid] = {
             "game_id": gid,

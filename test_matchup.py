@@ -74,6 +74,18 @@ def test_project_from_ratings_home_field_adds_three_to_margin():
     assert proj["home_win_pct"] == round(p_home * 100, 2)
 
 
+def test_project_from_ratings_same_state_uses_reduced_hfa():
+    """Texas vs Texas Tech (both TX) uses 1.56 pt site margin on projections."""
+    proj = project_from_ratings(
+        10.0,
+        10.0,
+        neutral=False,
+        home_team_id="251",
+        away_team_id="2641",
+    )
+    assert proj["avg_margin"] == 1.56
+
+
 def test_home_advantage_roughly_three_point_win_pct_swing():
     """Equal ratings: home ~5–6 pts better than away in win % (logistic + 3pt margin display)."""
     home = project_from_ratings(15.0, 15.0, neutral=False)
