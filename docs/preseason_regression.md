@@ -1,0 +1,72 @@
+# Preseason overall-rating regression
+
+## Model B (deployed forward)
+
+Predict season **T** overall margin from the prior four seasons' `overall_margin` (final week when archived; latest in-season week for the season immediately before **T** when still in progress):
+
+\[
+\hat{r}_T = \sum_{i=0}^{3} \beta_i \cdot r_{T-4+i} + \alpha_{g(\text{conference})}
+\]
+
+Fixed coefficients in `scripts/preseason_regression.py` (fit on 2021–2024 → 2025 holdout):
+
+| Lag (T−4 … T−1) | \(\beta\) |
+|-----------------|----------:|
+| oldest | 0.027752 |
+| | 0.132481 |
+| | 0.038620 |
+| newest | 0.443463 |
+
+**Group intercepts \(\alpha_g\)**
+
+| Group | Conference rule | \(\alpha\) |
+|------:|-----------------|----------:|
+| 1 | SEC, Big Ten, Notre Dame (`team_id` 87) | +2.6515 |
+| 2 | ACC, Big 12 | +2.1851 |
+| 3 | Pac-12, Mountain West, American, Sun Belt | −3.2675 |
+| 4 | MAC, CUSA, other FBS Indep. | −8.3003 |
+
+**Data:** `data/previous_years.json`; in-season latest week from `cfb_data/cfb_2026_in_season_weekly_rankings.csv` or `data/rankings.json`.
+
+**Regenerate 2027 projection:**
+
+```bash
+python3 scripts/preseason_regression.py --predict-2027-only
+```
+
+Output: `data/preseason_2027_predicted_rankings.csv` (includes `base_predicted_margin` and `coaching_adjustment` columns).
+
+Refit holdout models (2021–2024 → 2025):
+
+```bash
+python3 scripts/preseason_regression.py
+```
+
+---
+
+## Coaching-change adjustment (forward projection only)
+
+When projecting season **T**, if `data/coaching_changes.json` has a row for that team with `carousel_cycle == T` (first season of the incoming head coach), add a fixed bump based on how the **outgoing** coach left. Classification is school-initiated (**voluntary**) vs coach-initiated (**involuntary**, including death).
+
+| `departure_initiator` | Δ margin (Y1 vs prior year end, FBS 2022–2025 carousels) | Applied shift |
+|-----------------------|----------------------------------------------------------|--------------:|
+| `voluntary` | mean +4.17 | **+4.17** |
+| `involuntary` | mean −5.91 | **−5.91** |
+
+Implemented in `cfb_rating/coaching_adjustment.py`; constants `COACHING_ADJ_VOLUNTARY` / `COACHING_ADJ_INVOLUNTARY`.
+
+\[
+\hat{r}_T^{\text{adj}} = \hat{r}_T + \text{coaching\_adjustment}
+\]
+
+**Notes**
+
+- Adjustment applies only to **future** season **T** matching `carousel_cycle`, not to historical refit.
+- Empirical means come from comparing final overall margin in the incoming coach's first season vs the outgoing coach's last full season (`previous_years.json`). Expect selection bias (fired coaches' teams often underperformed in Y0).
+- Disable with `python3 scripts/preseason_regression.py --predict-2027-only --no-coaching-adjustment`.
+
+**Other target seasons:**
+
+```bash
+python3 scripts/preseason_regression.py --predict-season 2028 --output data/preseason_2028_predicted_rankings.csv
+```

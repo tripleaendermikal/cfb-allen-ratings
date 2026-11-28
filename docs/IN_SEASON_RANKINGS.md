@@ -116,6 +116,8 @@ python build_coaching_changes.py
 
 Optional: re-bootstrap the seed from `scripts/bootstrap_coaching_changes_seed.py` (overwrites the CSV). Run `python test_coaching_changes.py` before commit.
 
+Forward **Model B** preseason projections (`docs/preseason_regression.md`) add optional margin bumps when `carousel_cycle` matches the projected season (`cfb_rating/coaching_adjustment.py`). Regenerate with `python3 scripts/preseason_regression.py --predict-2027-only`.
+
 ## Pipeline scripts (in this repo)
 
 | Script | Role |
@@ -133,5 +135,6 @@ Optional: re-bootstrap the seed from `scripts/bootstrap_coaching_changes_seed.py
 | `cfb_playoff_odds_calc.py` | National title odds |
 | `export_in_season_data.py` | Viewer JSON export |
 | `build_coaching_changes.py` | `coaching_changes_seed.csv` → `coaching_changes.json` |
+| `scripts/preseason_regression.py` | Model B forward rankings + coaching adjustment |
 
 Shared libraries: `cfb_playoff_elig.py`, `cfb_playoff_odds.py`, `cfb_conf_championship.py`, `cfb_g6_playoff_points.py`, `cfb_espn_summary.py`, `cfb_game_corrections.py`, `cfb_rating/`.
