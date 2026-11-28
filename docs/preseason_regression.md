@@ -70,3 +70,13 @@ Implemented in `cfb_rating/coaching_adjustment.py`; constants `COACHING_ADJ_VOLU
 ```bash
 python3 scripts/preseason_regression.py --predict-season 2028 --output data/preseason_2028_predicted_rankings.csv
 ```
+
+### Back-calculate a prior preseason (final lag years only)
+
+Uses archived **final** `overall_margin` for all four lag seasons (e.g. 2022–2025 when projecting **2026**). Writes one row per team with ranks and margins **with vs without** coaching bumps:
+
+```bash
+python3 scripts/backcalc_preseason_projection.py --season 2026
+```
+
+Output: `data/preseason_2026_backcalc_with_without_coaching.csv`

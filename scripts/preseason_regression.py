@@ -9,9 +9,6 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import lsq_linear, nnls
-
 from cfb_paths import REPO_ROOT, data_root
 from cfb_rating.coaching_adjustment import (
     COACHING_ADJ_INVOLUNTARY,
@@ -121,8 +118,15 @@ def predict_season_rankings(
     write_csv: Path | None = None,
     apply_coaching: bool = True,
     coaching_changes: list[dict] | None = None,
+    lag_margin_source: str = "auto",
 ) -> list[dict]:
-    """Model B forward projection for ``target_season`` using prior four lag years."""
+    """Model B forward projection for ``target_season`` using prior four lag years.
+
+    ``lag_margin_source``:
+    - ``auto``: final weeks for archived seasons; use in-season only for the lag
+      year immediately before ``target_season`` when that year is still in progress.
+    - ``final``: preseason backtest — all four lags from archived final weeks.
+  """
     lag_years = tuple(range(target_season - 4, target_season))
     if lag_years[-1] >= target_season:
         raise ValueError("target_season too early for four-year lag")
@@ -133,16 +137,20 @@ def predict_season_rankings(
     data: dict[int, dict[str, float]] = {}
     meta: dict[int, dict[str, tuple[str, str]]] = {}
     latest_week: int | None = None
-    for year in lag_years[:-1]:
-        data[year], meta[year] = final_season_table(year)
     latest_lag = lag_years[-1]
-    use_in_season = target_season == latest_lag + 1 and str(latest_lag) in archived
-    if use_in_season:
-        data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
-    elif str(latest_lag) in archived:
-        data[latest_lag], meta[latest_lag] = final_season_table(latest_lag)
+    if lag_margin_source == "final":
+        for year in lag_years:
+            data[year], meta[year] = final_season_table(year)
     else:
-        data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
+        for year in lag_years[:-1]:
+            data[year], meta[year] = final_season_table(year)
+        use_in_season = target_season == latest_lag + 1 and str(latest_lag) in archived
+        if use_in_season:
+            data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
+        elif str(latest_lag) in archived:
+            data[latest_lag], meta[latest_lag] = final_season_table(latest_lag)
+        else:
+            data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
 
     anchor_meta = meta.get(lag_years[-1]) or meta.get(lag_years[-2], {})
     team_ids = sorted(anchor_meta.keys(), key=lambda tid: anchor_meta.get(tid, ("", ""))[0])
