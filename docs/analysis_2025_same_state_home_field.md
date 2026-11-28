@@ -1,6 +1,6 @@
-# 2025 in-state “honey field” analysis
+# In-state “honey field” analysis
 
-**Question:** Among 2025 FBS regular-season games where the home and visiting teams are from the **same US state**, how much does the **actual scoring margin** exceed what you would expect from **end-of-season Overall ratings on a neutral field**?
+**Question:** Among FBS regular-season games where the home and visiting teams are from the **same US state**, how much does the **actual scoring margin** exceed what you would expect from **end-of-season Overall ratings on a neutral field**?
 
 **Sample:** FBS vs FBS, weeks **1–14**, **non-neutral** sites, completed games with scores. Ratings are **week-16 Overall** from [`data/previous_years.json`](../data/previous_years.json) (retrospective; mild look-ahead). States are campus home states in [`cfb_data/team_us_states.csv`](../cfb_data/team_us_states.csv).
 
@@ -16,7 +16,35 @@ Neutral expectation is **rating difference only** (no built-in +3 display HFA). 
 
 **In-state premium** = mean residual (same-state games) − mean residual (different-state home games).
 
-## Results (2025)
+## Results (2021–2025 pooled)
+
+| Group | Games (n) | Mean residual |
+|-------|-----------|---------------|
+| All home | 3,627 | **+2.32** |
+| Same-state | 441 | **+1.05** |
+| Different-state | 3,186 | **+2.50** |
+
+| In-state premium (same − different) | Value |
+|-------------------------------------|--------|
+| Point estimate | **−1.44** pts |
+| Bootstrap 95% CI | **−2.75** to **−0.10** |
+| Welch-style p (normal approx.) | **0.032** |
+
+With five seasons pooled, same-state home games show a **small but statistically significant deficit** relative to other home games: hosts in in-state matchups beat neutral expectations by about **1.4 fewer points** than typical home games. That is the opposite of a positive “honey field” boost; if anything, in-state visitors hold closer to (or beat) strength more often than road visitors from other states.
+
+**Per-season premium (same − different):**
+
+| Season | Same-state n | Premium | p (approx.) |
+|--------|--------------|---------|-------------|
+| 2021 | 89 | +0.33 | 0.84 |
+| 2022 | 89 | −3.51 | 0.011 |
+| 2023 | 91 | −0.39 | 0.80 |
+| 2024 | 83 | −2.89 | 0.049 |
+| 2025 | 89 | −0.77 | 0.61 |
+
+Years are noisy individually; the pooled signal is driven mostly by 2022 and 2024.
+
+## Results (2025 only)
 
 | Group | Games (n) | Mean residual | Median | SE (mean) |
 |-------|-----------|---------------|--------|-----------|
@@ -61,7 +89,8 @@ Many large residuals are **expected mismatches** (power vs in-state G5) where en
 ```bash
 export CFB_DATA_ROOT=/workspace/cfb_data   # or parent data directory
 python3 scripts/fetch_team_us_states.py
-python3 scripts/analyze_same_state_home_field_2025.py
+python3 scripts/analyze_same_state_home_field_2025.py              # default 2021–2025
+python3 scripts/analyze_same_state_home_field_2025.py --season 2025  # one year
 ```
 
 Inputs:
