@@ -11,9 +11,9 @@
       "Default labels follow Sporting News / ESPN reporting.",
       "hired_away and retired are involuntary (coach-initiated).",
       "fired, dismissed, and contract_violation are voluntary (school-initiated).",
-      "Death or medical: departure_reported other, departure_initiator null."
+      "Death or medical: departure_reported other, departure_initiator involuntary."
     ],
-    "exported_at": "2026-11-28T17:08:58.916262+00:00",
+    "exported_at": "2026-11-28T17:11:41.566065+00:00",
     "sources": [
       "http://espn.com/college-football/story/_/id/46615017/2025-college-football-coaching-carousel-firings-hirings",
       "https://hotseatreport.com/college-football-coaching-carousel-2025-26/",
@@ -971,7 +971,7 @@
       "incoming_coach": "Zach Arnett",
       "announcement_date": "2022-12-12",
       "departure_reported": "other",
-      "departure_initiator": null,
+      "departure_initiator": "involuntary",
       "confidence": "high",
       "incoming_hire_type": "promoted",
       "destination_school": null,

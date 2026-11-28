@@ -45,7 +45,7 @@ class CoachingChangesTests(unittest.TestCase):
             reported = row["departure_reported"]
             initiator = row["departure_initiator"]
             if reported == "other":
-                self.assertIsNone(initiator)
+                self.assertEqual(initiator, "involuntary")
             elif reported in ("fired", "dismissed", "contract_violation"):
                 self.assertEqual(initiator, "voluntary")
             elif reported in ("resigned", "retired", "hired_away"):

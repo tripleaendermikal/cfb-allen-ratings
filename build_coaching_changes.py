@@ -204,7 +204,7 @@ def initiator_from_row(reported: str, explicit: str) -> str | None:
     if reported in ("resigned", "retired", "hired_away"):
         return "involuntary"
     if reported == "other":
-        return None
+        return explicit if explicit else "involuntary"
     if reported == "mutual":
         return "voluntary"
     return None
@@ -285,7 +285,7 @@ def build() -> dict:
                 "Default labels follow Sporting News / ESPN reporting.",
                 "hired_away and retired are involuntary (coach-initiated).",
                 "fired, dismissed, and contract_violation are voluntary (school-initiated).",
-                "Death or medical: departure_reported other, departure_initiator null.",
+                "Death or medical: departure_reported other, departure_initiator involuntary.",
             ],
             "exported_at": datetime.now(timezone.utc).isoformat(),
             "sources": sorted(sources_seen),
