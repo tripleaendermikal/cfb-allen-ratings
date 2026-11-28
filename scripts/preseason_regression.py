@@ -211,6 +211,9 @@ def predict_2027_rankings(**kwargs) -> list[dict]:
 
 
 def main() -> None:
+    import numpy as np
+    from scipy.optimize import lsq_linear, nnls
+
     years = [2021, 2022, 2023, 2024, 2025]
     data: dict[int, dict[str, float]] = {}
     meta: dict[int, dict[str, tuple[str, str]]] = {}
