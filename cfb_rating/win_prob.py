@@ -39,8 +39,14 @@ def team_win_probability(
 ) -> float:
     """P(team_id wins) given home/away ratings on the game."""
     margin_home = home_rating - away_rating
-    hf = site_home_flag(neutral_site, "home")
-    p_home = win_probability_from_margin(margin_home, hf)
+    from cfb_rating.site_hfa import win_probability_home
+
+    p_home = win_probability_home(
+        margin_home,
+        neutral_site=neutral_site,
+        home_team_id=home_team_id,
+        away_team_id=away_team_id,
+    )
     if team_id == home_team_id:
         return p_home
     if team_id == away_team_id:

@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from export_sim_data import home_field_adjustment
-from simulate_cfb_games_preseason_simulation import win_probability
+from cfb_rating.site_hfa import home_field_points, win_probability_home
 
 
 def find_scheduled_games(
@@ -78,15 +77,20 @@ def project_from_ratings(
     away_overall: float,
     *,
     neutral: bool,
+    home_team_id: str = "",
+    away_team_id: str = "",
 ) -> dict:
     """Project margin and win % from Overall ratings (hypothetical matchup)."""
     internal_margin = float(home_overall) - float(away_overall)
-    home_flag = 0.0 if neutral else 1.0
-    p_home = win_probability(internal_margin, home_flag)
-    if neutral:
-        hfa = 0.0
-    else:
-        hfa = home_field_adjustment("", "home")
+    p_home = win_probability_home(
+        internal_margin,
+        neutral_site=neutral,
+        home_team_id=home_team_id,
+        away_team_id=away_team_id,
+    )
+    hfa = home_field_points(
+        neutral, "home", home_team_id, away_team_id
+    )
     avg_margin = round(internal_margin + hfa, 3)
     return {
         "home_win_pct": round(p_home * 100, 2),

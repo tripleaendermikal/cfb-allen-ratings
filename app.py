@@ -1467,6 +1467,8 @@ def create_app() -> Flask:
                                 home_overall,
                                 away_overall,
                                 neutral=neutral,
+                                home_team_id=home_id,
+                                away_team_id=away_id,
                             )
                             matchup_data = {
                                 "home_team_id": home_id,
