@@ -1,0 +1,646 @@
+{
+  "season_year": 2020,
+  "metric": "espn_fpi",
+  "label": "ESPN FPI (pre-season proxy for 2020 overall_margin lag)",
+  "fetched_at": "2026-11-29T05:01:29.312270+00:00",
+  "team_count": 127,
+  "by_team_id": {
+    "333": 35.907,
+    "194": 27.563,
+    "228": 26.935,
+    "201": 24.338,
+    "61": 22.215,
+    "251": 19.519,
+    "87": 19.341,
+    "245": 18.161,
+    "275": 18.121,
+    "66": 17.925,
+    "57": 17.399,
+    "2294": 17.048,
+    "252": 16.208,
+    "2132": 14.78,
+    "197": 14.378,
+    "84": 14.319,
+    "2483": 14.319,
+    "30": 14.267,
+    "2": 13.276,
+    "77": 12.793,
+    "2628": 12.231,
+    "2116": 12.027,
+    "9": 11.954,
+    "213": 11.928,
+    "2390": 10.171,
+    "153": 10.158,
+    "254": 9.98,
+    "99": 9.165,
+    "26": 8.457,
+    "324": 7.516,
+    "277": 7.429,
+    "259": 7.346,
+    "264": 7.332,
+    "24": 6.808,
+    "145": 6.539,
+    "309": 6.427,
+    "202": 6.357,
+    "97": 6.151,
+    "2026": 6.017,
+    "2084": 5.744,
+    "221": 5.476,
+    "135": 5.443,
+    "154": 5.004,
+    "158": 4.861,
+    "96": 4.791,
+    "68": 4.772,
+    "239": 4.653,
+    "130": 4.543,
+    "142": 3.78,
+    "2509": 3.755,
+    "25": 3.505,
+    "344": 3.146,
+    "2633": 3.026,
+    "103": 2.879,
+    "2306": 2.859,
+    "8": 2.836,
+    "258": 2.554,
+    "276": 2.036,
+    "38": 1.768,
+    "21": 1.748,
+    "5": 1.511,
+    "152": 1.457,
+    "2655": 1.283,
+    "204": 1.221,
+    "248": 1.12,
+    "2050": 0.894,
+    "2567": 0.885,
+    "265": 0.754,
+    "235": 0.566,
+    "2641": 0.357,
+    "23": -0.249,
+    "164": -0.326,
+    "2751": -0.529,
+    "2005": -1.03,
+    "2440": -1.074,
+    "2335": -1.234,
+    "349": -1.526,
+    "120": -1.642,
+    "2579": -1.709,
+    "2649": -2.178,
+    "356": -2.251,
+    "2711": -2.32,
+    "127": -2.903,
+    "195": -3.395,
+    "2117": -3.502,
+    "290": -3.792,
+    "2309": -3.797,
+    "52": -3.833,
+    "193": -4.418,
+    "59": -4.726,
+    "2247": -4.741,
+    "2653": -4.783,
+    "151": -5.59,
+    "62": -6.421,
+    "278": -6.546,
+    "242": -6.685,
+    "2226": -7.118,
+    "12": -7.146,
+    "150": -7.343,
+    "36": -8.012,
+    "2032": -8.051,
+    "2636": -8.4,
+    "2199": -8.471,
+    "183": -8.548,
+    "2426": -9.06,
+    "98": -10.017,
+    "167": -11.262,
+    "2348": -11.491,
+    "58": -11.673,
+    "2459": -12.032,
+    "2429": -12.58,
+    "238": -12.73,
+    "218": -13.031,
+    "6": -13.168,
+    "326": -14.074,
+    "2572": -14.79,
+    "2305": -15.173,
+    "328": -17.237,
+    "2393": -17.91,
+    "249": -18.106,
+    "2439": -18.499,
+    "2229": -18.915,
+    "2638": -22.75,
+    "2433": -25.252,
+    "2006": -25.449,
+    "189": -31.058,
+    "113": -33.112
+  },
+  "meta_by_team_id": {
+    "333": {
+      "team_name": "Alabama Crimson Tide",
+      "conference": "SEC"
+    },
+    "194": {
+      "team_name": "Ohio State Buckeyes",
+      "conference": "Big Ten"
+    },
+    "228": {
+      "team_name": "Clemson Tigers",
+      "conference": "ACC"
+    },
+    "201": {
+      "team_name": "Oklahoma Sooners",
+      "conference": "SEC"
+    },
+    "61": {
+      "team_name": "Georgia Bulldogs",
+      "conference": "SEC"
+    },
+    "251": {
+      "team_name": "Texas Longhorns",
+      "conference": "SEC"
+    },
+    "87": {
+      "team_name": "Notre Dame Fighting Irish",
+      "conference": "FBS Indep."
+    },
+    "245": {
+      "team_name": "Texas A&M Aggies",
+      "conference": "SEC"
+    },
+    "275": {
+      "team_name": "Wisconsin Badgers",
+      "conference": "Big Ten"
+    },
+    "66": {
+      "team_name": "Iowa State Cyclones",
+      "conference": "Big 12"
+    },
+    "57": {
+      "team_name": "Florida Gators",
+      "conference": "SEC"
+    },
+    "2294": {
+      "team_name": "Iowa Hawkeyes",
+      "conference": "Big Ten"
+    },
+    "252": {
+      "team_name": "BYU Cougars",
+      "conference": "Big 12"
+    },
+    "2132": {
+      "team_name": "Cincinnati Bearcats",
+      "conference": "Big 12"
+    },
+    "197": {
+      "team_name": "Oklahoma State Cowboys",
+      "conference": "Big 12"
+    },
+    "84": {
+      "team_name": "Indiana Hoosiers",
+      "conference": "Big Ten"
+    },
+    "2483": {
+      "team_name": "Oregon Ducks",
+      "conference": "Big Ten"
+    },
+    "30": {
+      "team_name": "USC Trojans",
+      "conference": "Big Ten"
+    },
+    "2": {
+      "team_name": "Auburn Tigers",
+      "conference": "SEC"
+    },
+    "77": {
+      "team_name": "Northwestern Wildcats",
+      "conference": "Big Ten"
+    },
+    "2628": {
+      "team_name": "TCU Horned Frogs",
+      "conference": "Big 12"
+    },
+    "2116": {
+      "team_name": "UCF Knights",
+      "conference": "Big 12"
+    },
+    "9": {
+      "team_name": "Arizona State Sun Devils",
+      "conference": "Big 12"
+    },
+    "213": {
+      "team_name": "Penn State Nittany Lions",
+      "conference": "Big Ten"
+    },
+    "2390": {
+      "team_name": "Miami Hurricanes",
+      "conference": "ACC"
+    },
+    "153": {
+      "team_name": "North Carolina Tar Heels",
+      "conference": "ACC"
+    },
+    "254": {
+      "team_name": "Utah Utes",
+      "conference": "Big 12"
+    },
+    "99": {
+      "team_name": "LSU Tigers",
+      "conference": "SEC"
+    },
+    "26": {
+      "team_name": "UCLA Bruins",
+      "conference": "Big Ten"
+    },
+    "324": {
+      "team_name": "Coastal Carolina Chanticleers",
+      "conference": "Sun Belt"
+    },
+    "277": {
+      "team_name": "West Virginia Mountaineers",
+      "conference": "Big 12"
+    },
+    "259": {
+      "team_name": "Virginia Tech Hokies",
+      "conference": "ACC"
+    },
+    "264": {
+      "team_name": "Washington Huskies",
+      "conference": "Big Ten"
+    },
+    "24": {
+      "team_name": "Stanford Cardinal",
+      "conference": "ACC"
+    },
+    "145": {
+      "team_name": "Ole Miss Rebels",
+      "conference": "SEC"
+    },
+    "309": {
+      "team_name": "Louisiana Ragin' Cajuns",
+      "conference": "Sun Belt"
+    },
+    "202": {
+      "team_name": "Tulsa Golden Hurricane",
+      "conference": "American"
+    },
+    "97": {
+      "team_name": "Louisville Cardinals",
+      "conference": "ACC"
+    },
+    "2026": {
+      "team_name": "App State Mountaineers",
+      "conference": "Sun Belt"
+    },
+    "2084": {
+      "team_name": "Buffalo Bulls",
+      "conference": "MAC"
+    },
+    "221": {
+      "team_name": "Pittsburgh Panthers",
+      "conference": "ACC"
+    },
+    "135": {
+      "team_name": "Minnesota Golden Gophers",
+      "conference": "Big Ten"
+    },
+    "154": {
+      "team_name": "Wake Forest Demon Deacons",
+      "conference": "ACC"
+    },
+    "158": {
+      "team_name": "Nebraska Cornhuskers",
+      "conference": "Big Ten"
+    },
+    "96": {
+      "team_name": "Kentucky Wildcats",
+      "conference": "SEC"
+    },
+    "68": {
+      "team_name": "Boise State Broncos",
+      "conference": "Pac-12"
+    },
+    "239": {
+      "team_name": "Baylor Bears",
+      "conference": "Big 12"
+    },
+    "130": {
+      "team_name": "Michigan Wolverines",
+      "conference": "Big Ten"
+    },
+    "142": {
+      "team_name": "Missouri Tigers",
+      "conference": "SEC"
+    },
+    "2509": {
+      "team_name": "Purdue Boilermakers",
+      "conference": "Big Ten"
+    },
+    "25": {
+      "team_name": "California Golden Bears",
+      "conference": "ACC"
+    },
+    "344": {
+      "team_name": "Mississippi State Bulldogs",
+      "conference": "SEC"
+    },
+    "2633": {
+      "team_name": "Tennessee Volunteers",
+      "conference": "SEC"
+    },
+    "103": {
+      "team_name": "Boston College Eagles",
+      "conference": "ACC"
+    },
+    "2306": {
+      "team_name": "Kansas State Wildcats",
+      "conference": "Big 12"
+    },
+    "8": {
+      "team_name": "Arkansas Razorbacks",
+      "conference": "SEC"
+    },
+    "258": {
+      "team_name": "Virginia Cavaliers",
+      "conference": "ACC"
+    },
+    "276": {
+      "team_name": "Marshall Thundering Herd",
+      "conference": "Sun Belt"
+    },
+    "38": {
+      "team_name": "Colorado Buffaloes",
+      "conference": "Big 12"
+    },
+    "21": {
+      "team_name": "San Diego State Aztecs",
+      "conference": "Pac-12"
+    },
+    "5": {
+      "team_name": "UAB Blazers",
+      "conference": "American"
+    },
+    "152": {
+      "team_name": "NC State Wolfpack",
+      "conference": "ACC"
+    },
+    "2655": {
+      "team_name": "Tulane Green Wave",
+      "conference": "American"
+    },
+    "204": {
+      "team_name": "Oregon State Beavers",
+      "conference": "Pac-12"
+    },
+    "248": {
+      "team_name": "Houston Cougars",
+      "conference": "Big 12"
+    },
+    "2050": {
+      "team_name": "Ball State Cardinals",
+      "conference": "MAC"
+    },
+    "2567": {
+      "team_name": "SMU Mustangs",
+      "conference": "ACC"
+    },
+    "265": {
+      "team_name": "Washington State Cougars",
+      "conference": "Pac-12"
+    },
+    "235": {
+      "team_name": "Memphis Tigers",
+      "conference": "American"
+    },
+    "2641": {
+      "team_name": "Texas Tech Red Raiders",
+      "conference": "Big 12"
+    },
+    "23": {
+      "team_name": "San Jos\u00e9 State Spartans",
+      "conference": "Mountain West"
+    },
+    "164": {
+      "team_name": "Rutgers Scarlet Knights",
+      "conference": "Big Ten"
+    },
+    "2751": {
+      "team_name": "Wyoming Cowboys",
+      "conference": "Mountain West"
+    },
+    "2005": {
+      "team_name": "Air Force Falcons",
+      "conference": "Mountain West"
+    },
+    "2440": {
+      "team_name": "Nevada Wolf Pack",
+      "conference": "Mountain West"
+    },
+    "2335": {
+      "team_name": "Liberty Flames",
+      "conference": "CUSA"
+    },
+    "349": {
+      "team_name": "Army Black Knights",
+      "conference": "American"
+    },
+    "120": {
+      "team_name": "Maryland Terrapins",
+      "conference": "Big Ten"
+    },
+    "2579": {
+      "team_name": "South Carolina Gamecocks",
+      "conference": "SEC"
+    },
+    "2649": {
+      "team_name": "Toledo Rockets",
+      "conference": "MAC"
+    },
+    "356": {
+      "team_name": "Illinois Fighting Illini",
+      "conference": "Big Ten"
+    },
+    "2711": {
+      "team_name": "Western Michigan Broncos",
+      "conference": "MAC"
+    },
+    "127": {
+      "team_name": "Michigan State Spartans",
+      "conference": "Big Ten"
+    },
+    "195": {
+      "team_name": "Ohio Bobcats",
+      "conference": "MAC"
+    },
+    "2117": {
+      "team_name": "Central Michigan Chippewas",
+      "conference": "MAC"
+    },
+    "290": {
+      "team_name": "Georgia Southern Eagles",
+      "conference": "Sun Belt"
+    },
+    "2309": {
+      "team_name": "Kent State Golden Flashes",
+      "conference": "MAC"
+    },
+    "52": {
+      "team_name": "Florida State Seminoles",
+      "conference": "ACC"
+    },
+    "193": {
+      "team_name": "Miami (OH) RedHawks",
+      "conference": "MAC"
+    },
+    "59": {
+      "team_name": "Georgia Tech Yellow Jackets",
+      "conference": "ACC"
+    },
+    "2247": {
+      "team_name": "Georgia State Panthers",
+      "conference": "Sun Belt"
+    },
+    "2653": {
+      "team_name": "Troy Trojans",
+      "conference": "Sun Belt"
+    },
+    "151": {
+      "team_name": "East Carolina Pirates",
+      "conference": "American"
+    },
+    "62": {
+      "team_name": "Hawai'i Rainbow Warriors",
+      "conference": "Mountain West"
+    },
+    "278": {
+      "team_name": "Fresno State Bulldogs",
+      "conference": "Pac-12"
+    },
+    "242": {
+      "team_name": "Rice Owls",
+      "conference": "American"
+    },
+    "2226": {
+      "team_name": "Florida Atlantic Owls",
+      "conference": "American"
+    },
+    "12": {
+      "team_name": "Arizona Wildcats",
+      "conference": "Big 12"
+    },
+    "150": {
+      "team_name": "Duke Blue Devils",
+      "conference": "ACC"
+    },
+    "36": {
+      "team_name": "Colorado State Rams",
+      "conference": "Pac-12"
+    },
+    "2032": {
+      "team_name": "Arkansas State Red Wolves",
+      "conference": "Sun Belt"
+    },
+    "2636": {
+      "team_name": "UTSA Roadrunners",
+      "conference": "American"
+    },
+    "2199": {
+      "team_name": "Eastern Michigan Eagles",
+      "conference": "MAC"
+    },
+    "183": {
+      "team_name": "Syracuse Orange",
+      "conference": "ACC"
+    },
+    "2426": {
+      "team_name": "Navy Midshipmen",
+      "conference": "American"
+    },
+    "98": {
+      "team_name": "Western Kentucky Hilltoppers",
+      "conference": "CUSA"
+    },
+    "167": {
+      "team_name": "New Mexico Lobos",
+      "conference": "Mountain West"
+    },
+    "2348": {
+      "team_name": "Louisiana Tech Bulldogs",
+      "conference": "Sun Belt"
+    },
+    "58": {
+      "team_name": "South Florida Bulls",
+      "conference": "American"
+    },
+    "2459": {
+      "team_name": "Northern Illinois Huskies",
+      "conference": "Mountain West"
+    },
+    "2429": {
+      "team_name": "Charlotte 49ers",
+      "conference": "American"
+    },
+    "238": {
+      "team_name": "Vanderbilt Commodores",
+      "conference": "SEC"
+    },
+    "218": {
+      "team_name": "Temple Owls",
+      "conference": "American"
+    },
+    "6": {
+      "team_name": "South Alabama Jaguars",
+      "conference": "Sun Belt"
+    },
+    "326": {
+      "team_name": "Texas State Bobcats",
+      "conference": "Pac-12"
+    },
+    "2572": {
+      "team_name": "Southern Miss Golden Eagles",
+      "conference": "Sun Belt"
+    },
+    "2305": {
+      "team_name": "Kansas Jayhawks",
+      "conference": "Big 12"
+    },
+    "328": {
+      "team_name": "Utah State Aggies",
+      "conference": "Pac-12"
+    },
+    "2393": {
+      "team_name": "Middle Tennessee Blue Raiders",
+      "conference": "CUSA"
+    },
+    "249": {
+      "team_name": "North Texas Mean Green",
+      "conference": "American"
+    },
+    "2439": {
+      "team_name": "UNLV Rebels",
+      "conference": "Mountain West"
+    },
+    "2229": {
+      "team_name": "Florida International Panthers",
+      "conference": "CUSA"
+    },
+    "2638": {
+      "team_name": "UTEP Miners",
+      "conference": "Mountain West"
+    },
+    "2433": {
+      "team_name": "UL Monroe Warhawks",
+      "conference": "Sun Belt"
+    },
+    "2006": {
+      "team_name": "Akron Zips",
+      "conference": "MAC"
+    },
+    "189": {
+      "team_name": "Bowling Green Falcons",
+      "conference": "MAC"
+    },
+    "113": {
+      "team_name": "Massachusetts Minutemen",
+      "conference": "MAC"
+    }
+  }
+}

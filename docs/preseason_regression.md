@@ -93,4 +93,4 @@ Compare each HC change year **T** to what Model B would have expected **without*
 python3 scripts/analyze_coaching_vs_preseason_model.py
 ```
 
-Output: `data/coaching_change_vs_preseason_model.csv`. Requires four archived lag seasons (no **2020** in `previous_years.json`, so cycles **2025–2026** in practice for the full four-lag model).
+Output: `data/coaching_change_vs_preseason_model.csv`. The **2020** lag uses ESPN pre-season **FPI** from `data/espn_fpi_2020_by_team_id.json` (refresh: `python3 scripts/build_espn_fpi_2020_proxy.py`).

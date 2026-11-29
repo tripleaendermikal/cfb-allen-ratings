@@ -17,6 +17,7 @@ from cfb_rating.coaching_adjustment import (
     load_coaching_changes,
     margin_adjustment_for_change,
 )
+from cfb_rating.espn_fpi_proxy import load_fpi_2020_tables
 
 PREVIOUS_YEARS = REPO_ROOT / "data" / "previous_years.json"
 RANKINGS_JSON = REPO_ROOT / "data" / "rankings.json"
@@ -99,6 +100,15 @@ def in_season_margins(season_year: int) -> tuple[dict[str, float], dict[str, tup
     return margins, meta, week
 
 
+def lag_season_table(
+    year: int,
+    archived: dict[str, object],
+) -> tuple[dict[str, float], dict[str, tuple[str, str]]]:
+    if year == 2020 and str(year) not in archived:
+        return load_fpi_2020_tables()
+    return final_season_table(year)
+
+
 def model_b_base_margin(
     team_id: str,
     conf: str,
@@ -140,15 +150,15 @@ def predict_season_rankings(
     latest_lag = lag_years[-1]
     if lag_margin_source == "final":
         for year in lag_years:
-            data[year], meta[year] = final_season_table(year)
+            data[year], meta[year] = lag_season_table(year, archived)
     else:
         for year in lag_years[:-1]:
-            data[year], meta[year] = final_season_table(year)
+            data[year], meta[year] = lag_season_table(year, archived)
         use_in_season = target_season == latest_lag + 1 and str(latest_lag) in archived
         if use_in_season:
             data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
         elif str(latest_lag) in archived:
-            data[latest_lag], meta[latest_lag] = final_season_table(latest_lag)
+            data[latest_lag], meta[latest_lag] = lag_season_table(latest_lag, archived)
         else:
             data[latest_lag], meta[latest_lag], latest_week = in_season_margins(latest_lag)
 
