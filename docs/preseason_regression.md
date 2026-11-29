@@ -80,3 +80,17 @@ python3 scripts/backcalc_preseason_projection.py --season 2026
 ```
 
 Output: `data/preseason_2026_backcalc_with_without_coaching.csv`
+
+### Coaching changes vs no-coaching Model B (actual YoY)
+
+Compare each HC change year **T** to what Model B would have expected **without** coaching bumps (preseason lags = final margins **T−4 … T−1**):
+
+- **Expected improvement** = `model_b_predicted_no_coaching` − prior-year final margin  
+- **Actual improvement** = actual margin in **T** − prior-year final margin  
+- **Surplus vs model** = actual improvement − expected improvement (positive = beat the baseline)
+
+```bash
+python3 scripts/analyze_coaching_vs_preseason_model.py
+```
+
+Output: `data/coaching_change_vs_preseason_model.csv`. Requires four archived lag seasons (no **2020** in `previous_years.json`, so cycles **2025–2026** in practice for the full four-lag model).
