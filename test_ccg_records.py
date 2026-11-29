@@ -37,6 +37,38 @@ class TestCcgRecords(unittest.TestCase):
         )
         self.assertEqual(wins["10"]["sim_0001"], 12)
 
+    def test_build_sim_records_skip_scheduled_sec_ccg(self):
+        records_rows = [
+            {"team_id": "251", "sim_0001": "10"},
+            {"team_id": "61", "sim_0001": "11"},
+        ]
+        game_rows = [
+            {"team_id": "251", "game_id": f"g{i}", "sim_0001": "1"}
+            for i in range(12)
+        ]
+        game_rows.append(
+            {"team_id": "251", "game_id": "ccg", "week": "14", "sim_0001": "0"}
+        )
+        game_rows += [
+            {"team_id": "61", "game_id": f"g{i}", "sim_0001": "1"} for i in range(12)
+        ]
+        game_rows.append(
+            {"team_id": "61", "game_id": "ccg", "week": "14", "sim_0001": "1"}
+        )
+        finalists = {"sim_0001": {"SEC": ["251", "61"]}}
+        champions = {"sim_0001": {"SEC": "61"}}
+        conf_by_id = {"251": "SEC", "61": "SEC"}
+        by_team = build_sim_records_by_team_col(
+            records_rows,
+            ["sim_0001"],
+            game_rows,
+            champions,
+            finalists,
+            conf_by_id=conf_by_id,
+            skip_confs_with_scheduled_ccg=frozenset({"SEC"}),
+        )
+        self.assertEqual(by_team["251"]["sim_0001"], (10, 3))
+
     def test_build_sim_records_includes_ccg_loss(self):
         records_rows = [
             {"team_id": "1", "sim_0001": "13"},

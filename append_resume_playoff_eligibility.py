@@ -8,7 +8,11 @@ import csv
 import sys
 from pathlib import Path
 
-from cfb_conf_championship import compute_conf_results_by_sim
+from cfb_conf_championship import (
+    compute_conf_results_by_sim,
+    load_conference_lookup,
+    load_scheduled_ccg_by_conference,
+)
 from cfb_in_season_sim import IN_SEASON_PREFIX
 from cfb_paths import data_root
 from cfb_playoff_elig import (
@@ -57,17 +61,25 @@ def append_resume_columns(
 
     sim_fpi_by_team_id = load_sim_fpi_by_team_id(games_fpi_path)
     sos_by_team_id = load_sos_by_team_id(games_fpi_path)
+    conf_by_id, _, _ = load_conference_lookup(conf_path)
+    scheduled_ccg = load_scheduled_ccg_by_conference(games_fpi_path, conf_by_id)
     conf_results = compute_conf_results_by_sim(
         games_sim_path, games_fpi_path, conf_path
     )
     conf_champions = conf_results["champions"]
     conf_finalists = conf_results["finalists"]
+    skip_confs_with_scheduled_ccg = conf_results.get(
+        "scheduled_ccg_resolved_confs", frozenset()
+    )
     wl_by_team_col = build_sim_records_by_team_col(
         source_rows,
         game_sim_cols,
         game_rows,
         conf_champions,
         conf_finalists,
+        conf_by_id=conf_by_id,
+        skip_confs_with_scheduled_ccg=skip_confs_with_scheduled_ccg,
+        scheduled_ccg=scheduled_ccg,
     )
 
     fbs_ids = frozenset(load_fbs_team_ids().keys())
