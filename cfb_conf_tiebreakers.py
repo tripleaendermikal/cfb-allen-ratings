@@ -344,10 +344,12 @@ def _apply_step(
 
     if step == Step.MINI_ROUND_ROBIN:
         scores: dict[str, float] = defaultdict(float)
+        all_pairs_decided = True
         for i, a in enumerate(teams):
             for b in teams[i + 1 :]:
                 aw, bw = _h2h_record(a, b, cs)[0], _h2h_record(b, a, cs)[0]
                 if aw + bw == 0:
+                    all_pairs_decided = False
                     continue
                 if aw > bw:
                     scores[a] += 1.0
@@ -356,7 +358,7 @@ def _apply_step(
                 else:
                     scores[a] += 0.5
                     scores[b] += 0.5
-        if not scores:
+        if not all_pairs_decided or not scores:
             return [], []
         best = max(scores.get(t, 0.0) for t in teams)
         advancing = [t for t in teams if scores.get(t, 0.0) == best]
@@ -478,7 +480,27 @@ def select_league_ccg_pair(
         resolved = _resolve_tie(conference, top_group, cs, rng, multi=True)
         if len(resolved) >= 2:
             return resolved[:2]
-        return None
+        if len(resolved) == 1:
+            rest_in_top = [t for t in top_group if t != resolved[0]]
+            if not rest_in_top:
+                return None
+            runner = max(
+                rest_in_top,
+                key=lambda t: (
+                    cs.overall_margin.get(t, -999.0),
+                    cs.resume_margin.get(t, -999.0),
+                ),
+            )
+            return [resolved[0], runner]
+        ranked = sorted(
+            top_group,
+            key=lambda t: (
+                cs.overall_margin.get(t, -999.0),
+                cs.resume_margin.get(t, -999.0),
+            ),
+            reverse=True,
+        )
+        return ranked[:2]
 
     return None
 

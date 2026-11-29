@@ -42,6 +42,78 @@ class ConfTiebreakerTests(unittest.TestCase):
         rng = random.Random(1)
         self.assertIsNone(select_league_ccg_pair("Pac-12", ["1", "2"], cs, rng))
 
+    def test_four_way_conf_league_tie_yields_ccg_pair(self) -> None:
+        """Sweep/mini-RR can leave one #1; still need two finalists."""
+        cs = _cs(
+            conf_wins={
+                "26": 7,
+                "84": 7,
+                "2483": 7,
+                "2294": 7,
+            },
+            conf_games={tid: 9 for tid in ("26", "84", "2483", "2294")},
+            h2h_wins={
+                ("26", "84"): 1,
+                ("84", "2483"): 1,
+                ("2483", "2294"): 1,
+                ("2294", "26"): 1,
+            },
+            h2h_games={
+                frozenset(("26", "84")): 1,
+                frozenset(("84", "2483")): 1,
+                frozenset(("2483", "2294")): 1,
+                frozenset(("2294", "26")): 1,
+            },
+            conf_opponents={
+                "26": {"84", "2483", "2294"},
+                "84": {"26", "2483", "2294"},
+                "2483": {"26", "84", "2294"},
+                "2294": {"26", "84", "2483"},
+            },
+            overall_margin={
+                "84": 25.0,
+                "2483": 22.0,
+                "2294": 20.0,
+                "26": 14.0,
+            },
+        )
+        eligible = ["26", "84", "2483", "2294"]
+        rng = random.Random(42)
+        pair = select_league_ccg_pair("Big Ten", eligible, cs, rng)
+        self.assertIsNotNone(pair)
+        assert pair is not None
+        self.assertEqual(len(pair), 2)
+        self.assertEqual(set(pair), set(eligible) & set(pair))
+
+    def test_partial_mini_round_robin_does_not_eliminate_on_one_h2h(self) -> None:
+        """One played pairing among a 4-way tie must not decide finalists alone."""
+        cs = _cs(
+            conf_wins={tid: 7 for tid in ("26", "84", "2483", "2294")},
+            conf_games={tid: 9 for tid in ("26", "84", "2483", "2294")},
+            h2h_wins={("26", "84"): 1},
+            h2h_games={frozenset(("26", "84")): 1},
+            conf_opponents={
+                "26": {"84", "2483", "2294"},
+                "84": {"26", "2483", "2294"},
+                "2483": {"26", "84", "2294"},
+                "2294": {"26", "84", "2483"},
+            },
+            overall_margin={
+                "84": 25.0,
+                "2483": 22.0,
+                "2294": 20.0,
+                "26": 14.0,
+            },
+        )
+        eligible = ["26", "84", "2483", "2294"]
+        rng = random.Random(42)
+        pair = select_league_ccg_pair("Big Ten", eligible, cs, rng)
+        self.assertIsNotNone(pair)
+        assert pair is not None
+        self.assertEqual(len(pair), 2)
+        self.assertNotIn("26", pair)
+        self.assertEqual(pair, ["84", "2483"])
+
     def test_sun_belt_division_champions(self) -> None:
         div = load_sun_belt_divisions(season_year=2026)
         self.assertIn("256", div)
