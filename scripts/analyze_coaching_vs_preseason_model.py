@@ -17,6 +17,7 @@ from cfb_paths import REPO_ROOT
 from cfb_rating.coaching_adjustment import (
     load_coaching_changes,
     margin_adjustment_for_change,
+    reload_coaching_adjustments,
 )
 from cfb_rating.espn_fpi_proxy import load_fpi_2020_tables
 from scripts.preseason_regression import (
@@ -201,6 +202,11 @@ def main() -> None:
     cycles = tuple(int(x.strip()) for x in args.cycles.split(",") if x.strip())
     rows = analyze(cycles, out_path=args.output)
     print(f"Wrote {len(rows)} rows to {args.output}\n")
+    vol, inv = reload_coaching_adjustments()
+    print(
+        f"Updated projection bumps from surplus analysis: "
+        f"voluntary={vol:+.4f}, involuntary={inv:+.4f}\n"
+    )
     summarize(rows)
 
 

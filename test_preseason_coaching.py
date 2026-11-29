@@ -23,6 +23,8 @@ class PreseasonCoachingTests(unittest.TestCase):
             margin_adjustment_for_change({"departure_initiator": "involuntary"}),
             COACHING_ADJ_INVOLUNTARY,
         )
+        self.assertGreater(COACHING_ADJ_VOLUNTARY, 0.0)
+        self.assertLess(COACHING_ADJ_INVOLUNTARY, 0.0)
         self.assertEqual(margin_adjustment_for_change(None), 0.0)
         self.assertEqual(margin_adjustment_for_change({"departure_initiator": None}), 0.0)
 

@@ -46,14 +46,14 @@ python3 scripts/preseason_regression.py
 
 ## Coaching-change adjustment (forward projection only)
 
-When projecting season **T**, if `data/coaching_changes.json` has a row for that team with `carousel_cycle == T` (first season of the incoming head coach), add a fixed bump based on how the **outgoing** coach left. Classification is school-initiated (**voluntary**) vs coach-initiated (**involuntary**, including death).
+When projecting season **T**, if `data/coaching_changes.json` has a row with `carousel_cycle == T`, add a bump from **`data/coaching_surplus_constants.json`**: the mean **surplus vs no-coaching Model B** (actual YoY improvement minus lag-model expected YoY) from `data/coaching_change_vs_preseason_model.csv` (carousel **2022–2026**, 2020 ESPN FPI lag).
 
-| `departure_initiator` | Δ margin (Y1 vs prior year end, FBS 2022–2025 carousels) | Applied shift |
-|-----------------------|----------------------------------------------------------|--------------:|
-| `voluntary` | mean +4.17 | **+4.17** |
-| `involuntary` | mean −5.91 | **−5.91** |
+| `departure_initiator` | Applied shift (current sample) |
+|-----------------------|-------------------------------:|
+| `voluntary` | **≈ +0.80** |
+| `involuntary` | **≈ −3.36** |
 
-Implemented in `cfb_rating/coaching_adjustment.py`; constants `COACHING_ADJ_VOLUNTARY` / `COACHING_ADJ_INVOLUNTARY`.
+Regenerate analysis (and refresh constants): `python3 scripts/analyze_coaching_vs_preseason_model.py`. Implemented in `cfb_rating/coaching_adjustment.py`.
 
 \[
 \hat{r}_T^{\text{adj}} = \hat{r}_T + \text{coaching\_adjustment}
@@ -62,7 +62,7 @@ Implemented in `cfb_rating/coaching_adjustment.py`; constants `COACHING_ADJ_VOLU
 **Notes**
 
 - Adjustment applies only to **future** season **T** matching `carousel_cycle`, not to historical refit.
-- Empirical means come from comparing final overall margin in the incoming coach's first season vs the outgoing coach's last full season (`previous_years.json`). Expect selection bias (fired coaches' teams often underperformed in Y0).
+- Surplus is measured against **Model B without** coaching bumps, so the bump is incremental to the lag forecast, not a raw Y0→Y1 delta.
 - Disable with `python3 scripts/preseason_regression.py --predict-2027-only --no-coaching-adjustment`.
 
 **Other target seasons:**

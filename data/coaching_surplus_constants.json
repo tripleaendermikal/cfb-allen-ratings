@@ -1,0 +1,12 @@
+{
+  "metric": "mean_surplus_vs_no_coaching_model",
+  "description": "Added to Model B level prediction when carousel_cycle matches target season (empirical YoY beat/miss vs lag-only forecast).",
+  "voluntary_surplus": 0.7546,
+  "involuntary_surplus": -3.2947,
+  "sample_size": {
+    "voluntary": 79,
+    "involuntary": 61
+  },
+  "source_csv": "data/coaching_change_vs_preseason_model.csv",
+  "updated_at": "2026-11-29T05:03:55.238389+00:00"
+}
