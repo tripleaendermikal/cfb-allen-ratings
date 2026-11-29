@@ -1,61 +1,141 @@
-carousel_cycle,team_id,team_name,conference,departure_initiator,outgoing_coach,incoming_coach,prior_season_final_margin,prior_season,model_b_predicted_no_coaching,coaching_adjustment,model_b_predicted_with_coaching,actual_margin,expected_improvement_no_coaching,actual_improvement,surplus_vs_no_coaching_model,expected_improvement_with_coaching,surplus_vs_coaching_model,level_error_no_coaching,level_error_with_coaching
-2025,2026,App State Mountaineers,Sun Belt,voluntary,Shawn Clark,Dowell Loggains,-12.8948,2024,-9.5096,4.17,-5.3396,-17.9226,3.3852,-5.0277,-8.413,7.5552,-12.583,-8.413,-12.583
-2025,2050,Ball State Cardinals,MAC,voluntary,Mike Neu,Mike Uremovich,-17.8475,2024,-19.5983,4.17,-15.4283,-26.0605,-1.7508,-8.2129,-6.4621,2.4192,-10.6321,-6.4621,-10.6321
-2025,189,Bowling Green Falcons,MAC,involuntary,Scott Loeffler,Eddie George,-1.7374,2024,-12.266,-5.91,-18.176,-20.2078,-10.5286,-18.4704,-7.9418,-16.4386,-2.0318,-7.9418,-2.0318
-2025,2117,Central Michigan Chippewas,MAC,involuntary,Jim McElwain,Matt Drinkall,-20.3264,2024,-20.8462,-5.91,-26.7562,-15.7844,-0.5198,4.5421,5.0619,-6.4298,10.9719,5.0619,10.9719
-2025,2429,Charlotte 49ers,American,voluntary,Biff Poggi,Tim Albin,-17.2371,2024,-16.0337,4.17,-11.8637,-27.287,1.2035,-10.0499,-11.2534,5.3735,-15.4234,-11.2534,-15.4234
-2025,151,East Carolina Pirates,American,voluntary,Mike Houston,Blake Harrell,-8.9356,2024,-7.6856,4.17,-3.5156,2.7075,1.25,11.6431,10.3931,5.42,6.2231,10.3931,6.2231
-2025,2226,Florida Atlantic Owls,American,voluntary,Tom Herman,Zach Kittley,-22.9007,2024,-16.3435,4.17,-12.1735,-15.3952,6.5572,7.5055,0.9483,10.7272,-3.2217,0.9483,-3.2217
-2025,2229,Florida International Panthers,CUSA,voluntary,Mike MacIntyre,Willie Simmons,-16.462,2024,-21.5247,4.17,-17.3547,-15.9854,-5.0628,0.4766,5.5393,-0.8928,1.3693,5.5393,1.3693
-2025,278,Fresno State Bulldogs,Mountain West,involuntary,Jeff Tedford,Matt Entz,-9.522,2024,-7.0287,-5.91,-12.9387,-5.8283,2.4933,3.6936,1.2003,-3.4167,7.1103,1.2003,7.1103
-2025,55,Jacksonville State Gamecocks,CUSA,involuntary,Rich Rodriguez,Charles Kelly,-6.1389,2024,-11.266,-5.91,-17.176,-14.4374,-5.127,-8.2985,-3.1714,-11.037,2.7386,-3.1714,2.7386
-2025,338,Kennesaw State Owls,CUSA,voluntary,Brian Bohannon,Jerry Mack,-30.1666,2024,-21.6781,4.17,-17.5081,-7.759,8.4885,22.4076,13.9191,12.6585,9.7491,13.9191,9.7491
-2025,276,Marshall Thundering Herd,Sun Belt,involuntary,Charles Huff,Tony Gibson,2.7569,2024,-2.6649,-5.91,-8.5749,-9.9117,-5.4218,-12.6686,-7.2468,-11.3318,-1.3368,-7.2468,-1.3368
-2025,113,Massachusetts Minutemen,MAC,voluntary,Don Brown,Joe Harasymiak,-22.294,2024,-24.1181,4.17,-19.9481,-34.9345,-1.8241,-12.6405,-10.8164,2.3459,-14.9864,-10.8164,-14.9864
-2025,167,New Mexico Lobos,Mountain West,involuntary,Bronco Mendenhall,Jason Eck,-18.8382,2024,-16.8527,-5.91,-22.7627,-3.3097,1.9855,15.5285,13.543,-3.9245,19.453,13.543,19.453
-2025,153,North Carolina Tar Heels,ACC,involuntary,Mack Brown,Bill Belichick,-3.2362,2024,1.5165,-5.91,-4.3935,-10.2652,4.7526,-7.0291,-11.7817,-1.1574,-5.8717,-11.7817,-5.8717
-2025,195,Ohio Bobcats,MAC,involuntary,Tim Albin,Brian Smith,2.6382,2024,-8.577,-5.91,-14.487,-5.3714,-11.2152,-8.0096,3.2055,-17.1252,9.1155,3.2055,9.1155
-2025,2509,Purdue Boilermakers,Big Ten,voluntary,Ryan Walters,Barry Odom,-9.9918,2024,-1.1813,4.17,2.9887,-5.4367,8.8106,4.5551,-4.2554,12.9806,-8.4254,-4.2554,-8.4254
-2025,242,Rice Owls,American,voluntary,Mike Bloomgren,Scott Abell,-16.1319,2024,-13.9866,4.17,-9.8166,-20.6777,2.1453,-4.5458,-6.6911,6.3153,-10.8611,-6.6911,-10.8611
-2025,2534,Sam Houston Bearkats,CUSA,involuntary,K.C. Keeler,Phil Longo,-8.8217,2024,-12.9451,-5.91,-18.8551,-30.1558,-4.1234,-21.3341,-17.2107,-10.0334,-11.3007,-17.2107,-11.3007
-2025,2572,Southern Miss Golden Eagles,Sun Belt,voluntary,Will Hall,Charles Huff,-32.6783,2024,-20.453,4.17,-16.283,-14.8084,12.2253,17.8699,5.6446,16.3953,1.4746,5.6446,1.4746
-2025,218,Temple Owls,American,voluntary,Stan Drayton,K.C. Keeler,-23.4662,2024,-17.6024,4.17,-13.4324,-13.5893,5.8638,9.8768,4.013,10.0338,-0.157,4.013,-0.157
-2025,202,Tulsa Golden Hurricane,American,voluntary,Kevin Wilson,Tre Lamb,-31.5093,2024,-19.3915,4.17,-15.2215,-16.888,12.1178,14.6212,2.5035,16.2878,-1.6665,2.5035,-1.6665
-2025,2116,UCF Knights,Big 12,involuntary,Gus Malzahn,Scott Frost,-1.1884,2024,2.3984,-5.91,-3.5116,-3.1732,3.5868,-1.9848,-5.5717,-2.3232,0.3383,-5.5717,0.3383
-2025,2439,UNLV Rebels,Mountain West,involuntary,Barry Odom,Dan Mullen,7.2793,2024,-2.4803,-5.91,-8.3903,-4.8348,-9.7596,-12.1141,-2.3545,-15.6696,3.5555,-2.3545,3.5555
-2025,328,Utah State Aggies,Mountain West,voluntary,Blake Anderson,Bronco Mendenhall,-17.388,2024,-13.1537,4.17,-8.9837,-8.374,4.2344,9.014,4.7796,8.4044,0.6096,4.7796,0.6096
-2025,154,Wake Forest Demon Deacons,ACC,involuntary,Dave Clawson,Jake Dickert,-9.0963,2024,-0.4964,-5.91,-6.4064,3.9335,8.5999,13.0297,4.4298,2.6899,10.3398,4.4298,10.3398
-2025,265,Washington State Cougars,Pac-12,involuntary,Jake Dickert,Jimmy Rogers,-2.7251,2024,-3.5975,-5.91,-9.5075,5.4314,-0.8724,8.1565,9.0289,-6.7824,14.9389,9.0289,14.9389
-2025,277,West Virginia Mountaineers,Big 12,voluntary,Neal Brown,Rich Rodriguez,-2.2519,2024,1.3588,4.17,5.5288,-4.4644,3.6107,-2.2126,-5.8232,7.7807,-9.9932,-5.8232,-9.9932
-2026,8,Arkansas Razorbacks,SEC,voluntary,Sam Pittman,Ryan Silverfield,2.9099,2025,4.0787,4.17,8.2487,5.4757,1.1688,2.5658,1.397,5.3388,-2.773,1.397,-2.773
-2026,2,Auburn Tigers,SEC,voluntary,Hugh Freeze,Alex Golesh,7.2182,2025,6.4835,4.17,10.6535,11.3038,-0.7347,4.0857,4.8204,3.4353,0.6504,4.8204,0.6504
-2026,25,California Golden Bears,ACC,voluntary,Justin Wilcox,Tosh Lupoi,-4.5651,2025,0.3203,4.17,4.4903,-14.5961,4.8853,-10.031,-14.9163,9.0553,-19.0863,-14.9163,-19.0863
-2026,324,Coastal Carolina Chanticleers,Sun Belt,voluntary,Tim Beck,Ryan Beard,-17.6947,2025,-12.4447,4.17,-8.2747,-17.0044,5.2499,0.6903,-4.5597,9.4199,-8.7297,-4.5597,-8.7297
-2026,36,Colorado State Rams,Pac-12,voluntary,Jay Norvell,Jim Mora,-18.2302,2025,-14.1363,4.17,-9.9663,-17.97,4.0939,0.2602,-3.8337,8.2639,-8.0037,-3.8337,-8.0037
-2026,57,Florida Gators,SEC,voluntary,Billy Napier,Jon Sumrall,3.3503,2025,5.2339,4.17,9.4039,13.9164,1.8836,10.5661,8.6825,6.0536,4.5125,8.6825,4.5125
-2026,66,Iowa State Cyclones,Big 12,involuntary,Matt Campbell,Jimmy Rogers,7.6897,2025,7.3332,-5.91,1.4232,2.124,-0.3565,-5.5657,-5.2091,-6.2665,0.7009,-5.2091,0.7009
-2026,256,James Madison Dukes,Sun Belt,involuntary,Bob Chesney,Billy Napier,10.985,2025,2.5583,-5.91,-3.3517,-2.7545,-8.4267,-13.7395,-5.3128,-14.3367,0.5972,-5.3128,0.5972
-2026,2306,Kansas State Wildcats,Big 12,involuntary,Chris Klieman,Collin Klein,7.1173,2025,8.982,-5.91,3.072,-1.9547,1.8646,-9.0721,-10.9367,-4.0454,-5.0267,-10.9367,-5.0267
-2026,2309,Kent State Golden Flashes,MAC,voluntary,Kenni Burns,Mark Carney,-21.9506,2025,-24.2017,4.17,-20.0317,-25.9388,-2.2511,-3.9882,-1.7371,1.9189,-5.9071,-1.7371,-5.9071
-2026,96,Kentucky Wildcats,SEC,voluntary,Mark Stoops,Will Stein,1.0929,2025,4.3757,4.17,8.5457,11.7711,3.2828,10.6782,7.3954,7.4528,3.2254,7.3954,3.2254
-2026,99,LSU Tigers,SEC,voluntary,Brian Kelly,Lane Kiffin,5.9445,2025,8.8064,4.17,12.9764,22.8981,2.8618,16.9536,14.0918,7.0318,9.9218,14.0918,9.9218
-2026,235,Memphis Tigers,American,involuntary,Ryan Silverfield,Charles Huff,-1.3506,2025,-3.3885,-5.91,-9.2985,-3.2799,-2.0379,-1.9293,0.1086,-7.9479,6.0186,0.1086,6.0186
-2026,127,Michigan State Spartans,Big Ten,voluntary,Jonathan Smith,Pat Fitzgerald,-1.9075,2025,0.823,4.17,4.993,-1.9224,2.7305,-0.0149,-2.7454,6.9005,-6.9154,-2.7454,-6.9154
-2026,130,Michigan Wolverines,Big Ten,voluntary,Sherrone Moore,Kyle Whittingham,10.5461,2025,12.7695,4.17,16.9395,2.326,2.2234,-8.2201,-10.4435,6.3934,-14.6135,-10.4435,-14.6135
-2026,249,North Texas Mean Green,American,involuntary,Eric Morris,Neal Brown,7.7929,2025,-2.6959,-5.91,-8.6059,-1.1882,-10.4887,-8.9811,1.5076,-16.3987,7.4176,1.5076,7.4176
-2026,195,Ohio Bobcats,MAC,voluntary,Brian Smith,John Hauser,-5.3714,2025,-11.3734,4.17,-7.2034,-15.3446,-6.002,-9.9731,-3.9711,-1.832,-8.1411,-3.9711,-8.1411
-2026,197,Oklahoma State Cowboys,Big 12,voluntary,Mike Gundy,Eric Morris,-14.0169,2025,-2.9517,4.17,1.2183,12.4793,11.0652,26.4963,15.4311,15.2352,11.2611,15.4311,11.2611
-2026,145,Ole Miss Rebels,SEC,involuntary,Lane Kiffin,Pete Golding,20.1198,2025,15.0181,-5.91,9.1081,18.2946,-5.1017,-1.8252,3.2765,-11.0117,9.1865,3.2765,9.1865
-2026,204,Oregon State Beavers,Pac-12,voluntary,Trent Bray,JaMarcus Shephard,-13.8001,2025,-7.4355,4.17,-3.2655,-0.0468,6.3646,13.7533,7.3887,10.5346,3.2187,7.3887,3.2187
-2026,213,Penn State Nittany Lions,Big Ten,voluntary,James Franklin,Matt Campbell,12.4867,2025,12.7814,4.17,16.9514,5.9298,0.2947,-6.5569,-6.8516,4.4647,-11.0216,-6.8516,-11.0216
-2026,58,South Florida Bulls,American,involuntary,Alex Golesh,Brian Hartline,8.3233,2025,-2.2154,-5.91,-8.1254,-12.1765,-10.5387,-20.4999,-9.9612,-16.4487,-4.0512,-9.9612,-4.0512
-2026,2572,Southern Miss Golden Eagles,Sun Belt,involuntary,Charles Huff,Blake Anderson,-14.8084,2025,-13.8628,-5.91,-19.7728,-22.1774,0.9456,-7.369,-8.3147,-4.9644,-2.4047,-8.3147,-2.4047
-2026,24,Stanford Cardinal,ACC,voluntary,Troy Taylor,Tavita Pritchard,-5.9946,2025,-1.6347,4.17,2.5353,-5.9012,4.3599,0.0934,-4.2665,8.5299,-8.4365,-4.2665,-8.4365
-2026,2649,Toledo Rockets,MAC,involuntary,Jason Candle,Mike Jacobs,0.2216,2025,-8.7688,-5.91,-14.6788,-6.6971,-8.9904,-6.9187,2.0717,-14.9004,7.9817,2.0717,7.9817
-2026,2655,Tulane Green Wave,American,involuntary,Jon Sumrall,Will Hall,3.717,2025,-1.2524,-5.91,-7.1624,-13.5152,-4.9694,-17.2322,-12.2628,-10.8794,-6.3528,-12.2628,-6.3528
-2026,5,UAB Blazers,American,voluntary,Trent Dilfer,Alex Mortensen,-17.6168,2025,-14.6676,4.17,-10.4976,-11.5077,2.9492,6.1091,3.1599,7.1192,-1.0101,3.1599,-1.0101
-2026,26,UCLA Bruins,Big Ten,voluntary,DeShaun Foster,Bob Chesney,-2.9478,2025,2.8308,4.17,7.0008,17.8339,5.7786,20.7818,15.0032,9.9486,10.8332,15.0032,10.8332
-2026,41,UConn Huskies,FBS Indep.,involuntary,Jim Mora,Jason Candle,-9.3767,2025,-15.3842,-5.91,-21.2942,-6.4948,-6.0075,2.8819,8.8894,-11.9175,14.7994,8.8894,14.7994
-2026,254,Utah Utes,Big 12,involuntary,Kyle Whittingham,Morgan Scalley,19.331,2025,12.486,-5.91,6.576,22.2458,-6.845,2.9148,9.7598,-12.755,15.6698,9.7598,15.6698
-2026,259,Virginia Tech Hokies,ACC,voluntary,Brent Pry,James Franklin,-6.223,2025,0.0036,4.17,4.1736,-2.3902,6.2267,3.8328,-2.3938,10.3967,-6.5638,-2.3938,-6.5638
-2026,265,Washington State Cougars,Pac-12,involuntary,Jimmy Rogers,Kirby Moore,5.4314,2025,-0.1026,-5.91,-6.0126,-14.9609,-5.534,-20.3923,-14.8583,-11.444,-8.9483,-14.8583,-8.9483
+carousel_cycle,team_id,team_name,conference,departure_initiator,outgoing_coach,incoming_coach,prior_season_final_margin,prior_season,model_b_predicted_no_coaching,coaching_adjustment,model_b_predicted_with_coaching,actual_margin,expected_improvement_no_coaching,actual_improvement,surplus_vs_no_coaching_model,expected_improvement_with_coaching,surplus_vs_coaching_model,level_error_no_coaching,level_error_with_coaching,r_2020_lag_source
+2022,2006,Akron Zips,MAC,voluntary,Tom Arth,Joe Moorhead,-29.5428,2021,-27.7821,4.17,-23.6121,-21.9659,1.7607,7.5769,5.8162,5.9307,1.6462,5.8162,1.6462,espn_fpi
+2022,36,Colorado State Rams,Mountain West,voluntary,Steve Addazio,Jay Norvell,-6.7081,2021,-8.9879,4.17,-4.8179,-20.3314,-2.2798,-13.6233,-11.3435,1.8902,-15.5135,-11.3435,-15.5135,espn_fpi
+2022,150,Duke Blue Devils,ACC,involuntary,David Cutcliffe,Mike Elko,-22.5594,2021,-8.2008,-5.91,-14.1108,7.8339,14.3587,30.3933,16.0346,8.4487,21.9446,16.0346,21.9446,espn_fpi
+2022,57,Florida Gators,SEC,voluntary,Dan Mullen,Billy Napier,8.1767,2021,10.2453,4.17,14.4153,8.0408,2.0686,-0.1359,-2.2045,6.2386,-6.3745,-2.2045,-6.3745,espn_fpi
+2022,2229,Florida International Panthers,CUSA,voluntary,Butch Davis,Mike MacIntyre,-35.4219,2021,-26.8448,4.17,-22.6748,-29.809,8.5771,5.6129,-2.9642,12.7471,-7.1342,-2.9642,-7.1342,espn_fpi
+2022,278,Fresno State Bulldogs,Mountain West,involuntary,Kalen DeBoer,Jeff Tedford,4.373,2021,-2.4329,-5.91,-8.3429,3.314,-6.8059,-1.0589,5.7469,-12.7159,11.6569,5.7469,11.6569,espn_fpi
+2022,290,Georgia Southern Eagles,Sun Belt,voluntary,Chad Lunsford,Clay Helton,-22.2288,2021,-13.6784,4.17,-9.5084,-11.7857,8.5504,10.4431,1.8927,12.7204,-2.2773,1.8927,-2.2773,espn_fpi
+2022,62,Hawai'i Rainbow Warriors,Mountain West,involuntary,Todd Graham,Timmy Chang,-11.6262,2021,-9.6071,-5.91,-15.5171,-23.2613,2.0191,-11.6352,-13.6542,-3.8909,-7.7442,-13.6542,-7.7442,espn_fpi
+2022,99,LSU Tigers,SEC,voluntary,Ed Orgeron,Brian Kelly,5.5923,2021,10.5542,4.17,14.7242,17.733,4.962,12.1407,7.1787,9.132,3.0087,7.1787,3.0087,espn_fpi
+2022,309,Louisiana Ragin' Cajuns,Sun Belt,involuntary,Billy Napier,Michael Desormeaux,4.4969,2021,-0.4533,-5.91,-6.3633,-5.6177,-4.9502,-10.1146,-5.1644,-10.8602,0.7456,-5.1644,0.7456,espn_fpi
+2022,2348,Louisiana Tech Bulldogs,CUSA,voluntary,Skip Holtz,Sonny Cumbie,-14.3599,2021,-16.0205,4.17,-11.8505,-23.1495,-1.6606,-8.7896,-7.129,2.5094,-11.299,-7.129,-11.299,espn_fpi
+2022,113,Massachusetts Minutemen,FBS Indep.,voluntary,Walt Bell,Don Brown,-31.638,2021,-29.3753,4.17,-25.2053,-32.3711,2.2627,-0.7331,-2.9958,6.4327,-7.1658,-2.9958,-7.1658,espn_fpi
+2022,2390,Miami Hurricanes,ACC,voluntary,Manny Diaz,Mario Cristobal,3.2833,2021,4.1927,4.17,8.3627,-9.6417,0.9094,-12.925,-13.8344,5.0794,-18.0044,-13.8344,-18.0044,espn_fpi
+2022,2440,Nevada Wolf Pack,Mountain West,involuntary,Jay Norvell,Ken Wilson,1.7572,2021,-4.6328,-5.91,-10.5428,-23.1949,-6.39,-24.9521,-18.5621,-12.3,-12.6521,-18.5621,-12.6521,espn_fpi
+2022,87,Notre Dame Fighting Irish,FBS Indep.,involuntary,Brian Kelly,Marcus Freeman,17.5206,2021,14.258,-5.91,8.348,13.158,-3.2626,-4.3626,-1.1,-9.1726,4.81,-1.1,4.81,espn_fpi
+2022,201,Oklahoma Sooners,Big 12,involuntary,Lincoln Riley,Brent Venables,16.0877,2021,13.4226,-5.91,7.5126,9.9783,-2.6651,-6.1094,-3.4443,-8.5751,2.4657,-3.4443,2.4657,espn_fpi
+2022,2483,Oregon Ducks,Pac-12,involuntary,Mario Cristobal,Dan Lanning,8.0981,2021,3.6637,-5.91,-2.2463,16.6885,-4.4344,8.5904,13.0248,-10.3444,18.9348,13.0248,18.9348,espn_fpi
+2022,2567,SMU Mustangs,American,involuntary,Sonny Dykes,Rhett Lashlee,3.7306,2021,-1.0622,-5.91,-6.9722,2.6909,-4.7928,-1.0397,3.7532,-10.7028,9.6632,3.7532,9.6632,espn_fpi
+2022,2628,TCU Horned Frogs,Big 12,voluntary,Gary Patterson,Sonny Dykes,-2.8623,2021,2.2781,4.17,6.4481,22.9297,5.1404,25.792,20.6516,9.3104,16.4816,20.6516,16.4816,espn_fpi
+2022,218,Temple Owls,American,voluntary,Rod Carey,Stan Drayton,-26.5584,2021,-15.8424,4.17,-11.6724,-16.2257,10.716,10.3327,-0.3833,14.886,-4.5533,-0.3833,-4.5533,espn_fpi
+2022,2641,Texas Tech Red Raiders,Big 12,voluntary,Matt Wells,Joey McGuire,5.7462,2021,4.7461,4.17,8.9161,9.758,-1.0,4.0119,5.0119,3.17,0.8419,5.0119,0.8419,espn_fpi
+2022,2653,Troy Trojans,Sun Belt,voluntary,Chip Lindsey,Jon Sumrall,-17.9302,2021,-13.0917,4.17,-8.9217,4.6754,4.8385,22.6056,17.7671,9.0085,13.5971,17.7671,13.5971,espn_fpi
+2022,30,USC Trojans,Pac-12,voluntary,Clay Helton,Lincoln Riley,-3.4069,2021,-3.0989,4.17,1.0711,16.4239,0.3081,19.8308,19.5228,4.4781,15.3528,19.5228,15.3528,espn_fpi
+2022,258,Virginia Cavaliers,ACC,involuntary,Bronco Mendenhall,Tony Elliott,-1.6748,2021,2.5411,-5.91,-3.3689,-11.6374,4.216,-9.9626,-14.1786,-1.694,-8.2686,-14.1786,-8.2686,espn_fpi
+2022,259,Virginia Tech Hokies,ACC,voluntary,Justin Fuente,Brent Pry,-5.1561,2021,0.6678,4.17,4.8378,-13.9038,5.8238,-8.7478,-14.5716,9.9938,-18.7416,-14.5716,-18.7416,espn_fpi
+2022,264,Washington Huskies,Pac-12,voluntary,Jimmy Lake,Kalen DeBoer,-5.579,2021,-3.1997,4.17,0.9703,15.1744,2.3794,20.7535,18.3741,6.5494,14.2041,18.3741,14.2041,espn_fpi
+2022,265,Washington State Cougars,Pac-12,voluntary,Nick Rolovich,Jake Dickert,2.6043,2021,-1.5475,4.17,2.6225,4.4624,-4.1517,1.8582,6.0099,0.0183,1.8399,6.0099,1.8399,espn_fpi
+2023,9,Arizona State Sun Devils,Pac-12,voluntary,Herm Edwards,Kenny Dillingham,-9.0064,2022,-5.3307,4.17,-1.1607,-3.9431,3.6757,5.0633,1.3876,7.8457,-2.7824,1.3876,-2.7824,espn_fpi
+2023,2,Auburn Tigers,SEC,voluntary,Bryan Harsin,Hugh Freeze,3.0209,2022,6.696,4.17,10.866,3.6366,3.6751,0.6157,-3.0593,7.8451,-7.2293,-3.0593,-7.2293,espn_fpi
+2023,2429,Charlotte 49ers,American,voluntary,Will Healy,Biff Poggi,-25.9526,2022,-17.7972,4.17,-13.6272,-25.2323,8.1554,0.7203,-7.4351,12.3254,-11.6051,-7.4351,-11.6051,espn_fpi
+2023,2132,Cincinnati Bearcats,Big 12,involuntary,Luke Fickell,Scott Satterfield,4.5419,2022,7.1264,-5.91,1.2164,-11.5692,2.5845,-16.1111,-18.6956,-3.3255,-12.7856,-18.6956,-12.7856,espn_fpi
+2023,324,Coastal Carolina Chanticleers,Sun Belt,involuntary,Jamey Chadwell,Tim Beck,-7.0149,2022,-5.7752,-5.91,-11.6852,-4.5621,1.2396,2.4527,1.2131,-4.6704,7.1231,1.2131,7.1231,espn_fpi
+2023,38,Colorado Buffaloes,Pac-12,voluntary,Karl Dorrell,Deion Sanders,-18.4074,2022,-11.8507,4.17,-7.6807,0.2389,6.5566,18.6463,12.0896,10.7266,7.9196,12.0896,7.9196,espn_fpi
+2023,2226,Florida Atlantic Owls,American,voluntary,Willie Taggart,Tom Herman,-13.2523,2022,-10.5729,4.17,-6.4029,-17.1471,2.6794,-3.8948,-6.5741,6.8494,-10.7441,-6.5741,-10.7441,espn_fpi
+2023,59,Georgia Tech Yellow Jackets,ACC,voluntary,Geoff Collins,Brent Key,-8.4003,2022,-2.8423,4.17,1.3277,3.2233,5.558,11.6236,6.0656,9.728,1.8956,6.0656,1.8956,espn_fpi
+2023,2309,Kent State Golden Flashes,MAC,involuntary,Sean Lewis,Kenni Burns,-11.2407,2022,-14.7007,-5.91,-20.6107,-35.8379,-3.46,-24.5972,-21.1372,-9.37,-15.2272,-21.1372,-15.2272,espn_fpi
+2023,2335,Liberty Flames,CUSA,involuntary,Hugh Freeze,Jamey Chadwell,-2.9645,2022,-10.085,-5.91,-15.995,8.6452,-7.1206,11.6097,18.7302,-13.0306,24.6402,18.7302,24.6402,espn_fpi
+2023,97,Louisville Cardinals,ACC,involuntary,Scott Satterfield,Jeff Brohm,11.9599,2022,8.4783,-5.91,2.5683,13.4706,-3.4816,1.5107,4.9923,-9.3916,10.9023,4.9923,10.9023,espn_fpi
+2023,344,Mississippi State Bulldogs,SEC,involuntary,Mike Leach,Zach Arnett,15.1412,2022,10.2596,-5.91,4.3496,-4.3173,-4.8817,-19.4585,-14.5769,-10.7917,-8.6669,-14.5769,-8.6669,espn_fpi
+2023,2426,Navy Midshipmen,American,voluntary,Ken Niumatalolo,Brian Newberry,-4.0949,2022,-6.2402,4.17,-2.0702,-15.5028,-2.1453,-11.4079,-9.2626,2.0247,-13.4326,-9.2626,-13.4326,espn_fpi
+2023,158,Nebraska Cornhuskers,Big Ten,voluntary,Scott Frost,Matt Rhule,-5.0221,2022,1.3658,4.17,5.5358,1.6193,6.3879,6.6414,0.2536,10.5579,-3.9164,0.2536,-3.9164,espn_fpi
+2023,249,North Texas Mean Green,American,voluntary,Seth Littrell,Eric Morris,-9.5933,2022,-10.9051,4.17,-6.7351,-16.4608,-1.3118,-6.8675,-5.5557,2.8582,-9.7257,-5.5557,-9.7257,espn_fpi
+2023,2509,Purdue Boilermakers,Big Ten,involuntary,Jeff Brohm,Ryan Walters,3.1807,2022,4.9121,-5.91,-0.9979,-3.4997,1.7315,-6.6803,-8.4118,-4.1785,-2.5018,-8.4118,-2.5018,espn_fpi
+2023,58,South Florida Bulls,American,voluntary,Jeff Scott,Alex Golesh,-18.4911,2022,-13.8995,4.17,-9.7295,-12.6159,4.5916,5.8752,1.2836,8.7616,-2.8864,1.2836,-2.8864,espn_fpi
+2023,24,Stanford Cardinal,Pac-12,involuntary,David Shaw,Troy Taylor,-8.797,2022,-6.8357,-5.91,-12.7457,-4.5215,1.9613,4.2755,2.3141,-3.9487,8.2241,2.3141,8.2241,espn_fpi
+2023,326,Texas State Bobcats,Sun Belt,voluntary,Jake Spavital,G.J. Kinne,-19.324,2022,-15.1573,4.17,-10.9873,-6.7517,4.1667,12.5723,8.4056,8.3367,4.2356,8.4056,4.2356,espn_fpi
+2023,202,Tulsa Golden Hurricane,American,voluntary,Philip Montgomery,Kevin Wilson,-11.2439,2022,-7.4736,4.17,-3.3036,-18.0804,3.7703,-6.8365,-10.6069,7.9403,-14.7769,-10.6069,-14.7769,espn_fpi
+2023,5,UAB Blazers,American,involuntary,Bill Clark,Trent Dilfer,-6.5081,2022,-6.2198,-5.91,-12.1298,-19.7124,0.2883,-13.2044,-13.4927,-5.6217,-7.5827,-13.4927,-7.5827,espn_fpi
+2023,2439,UNLV Rebels,Mountain West,voluntary,Marcus Arroyo,Barry Odom,-14.913,2022,-13.4561,4.17,-9.2861,-1.6394,1.4568,13.2735,11.8167,5.6268,7.6467,11.8167,7.6467,espn_fpi
+2023,2711,Western Michigan Broncos,MAC,voluntary,Tim Lester,Lance Taylor,-21.674,2022,-18.4887,4.17,-14.3187,-20.6943,3.1853,0.9797,-2.2056,7.3553,-6.3756,-2.2056,-6.3756,espn_fpi
+2023,275,Wisconsin Badgers,Big Ten,voluntary,Paul Chryst,Luke Fickell,3.7539,2022,7.8954,4.17,12.0654,4.7397,4.1415,0.9857,-3.1558,8.3115,-7.3258,-3.1558,-7.3258,espn_fpi
+2024,333,Alabama Crimson Tide,SEC,involuntary,Nick Saban,Kalen DeBoer,23.758,2023,19.1631,-5.91,13.2531,18.7909,-4.5949,-4.9671,-0.3722,-10.5049,5.5378,-0.3722,5.5378,espn_fpi
+2024,12,Arizona Wildcats,Big 12,involuntary,Jedd Fisch,Brent Brennan,18.3172,2023,8.2203,-5.91,2.3103,-8.8618,-10.0969,-27.179,-17.0821,-16.0069,-11.1721,-17.0821,-11.1721,espn_fpi
+2024,68,Boise State Broncos,Mountain West,voluntary,Andy Avalos,Spencer Danielson,3.1033,2023,-0.5383,4.17,3.6317,12.719,-3.6416,9.6156,13.2573,0.5284,9.0873,13.2573,9.0873,espn_fpi
+2024,103,Boston College Eagles,ACC,involuntary,Jeff Hafley,Bill O'Brien,-3.1097,2023,-0.4265,-5.91,-6.3365,3.4409,2.6831,6.5505,3.8674,-3.2269,9.7774,3.8674,9.7774,espn_fpi
+2024,2084,Buffalo Bulls,MAC,involuntary,Maurice Linguist,Pete Lembo,-21.3776,2023,-20.9081,-5.91,-26.8181,-6.0927,0.4696,15.2849,14.8153,-5.4404,20.7253,14.8153,20.7253,espn_fpi
+2024,150,Duke Blue Devils,ACC,involuntary,Mike Elko,Manny Diaz,11.6098,2023,4.4437,-5.91,-1.4663,1.9683,-7.1661,-9.6415,-2.4754,-13.0761,3.4346,-2.4754,3.4346,espn_fpi
+2024,2247,Georgia State Panthers,Sun Belt,involuntary,Shawn Elliott,Dell McGee,-8.0824,2023,-8.4911,-5.91,-14.4011,-17.123,-0.4087,-9.0406,-8.6319,-6.3187,-2.7219,-8.6319,-2.7219,espn_fpi
+2024,248,Houston Cougars,Big 12,voluntary,Dana Holgorsen,Willie Fritz,-8.312,2023,-0.173,4.17,3.997,-6.084,8.1391,2.2281,-5.911,12.3091,-10.081,-5.911,-10.081,espn_fpi
+2024,84,Indiana Hoosiers,Big Ten,voluntary,Tom Allen,Curt Cignetti,-6.138,2023,-1.3571,4.17,2.8129,21.8371,4.7809,27.9752,23.1942,8.9509,19.0242,23.1942,19.0242,espn_fpi
+2024,127,Michigan State Spartans,Big Ten,voluntary,Mel Tucker,Jonathan Smith,-6.6945,2023,1.1823,4.17,5.3523,-1.39,7.8768,5.3045,-2.5723,12.0468,-6.7423,-2.5723,-6.7423,espn_fpi
+2024,130,Michigan Wolverines,Big Ten,involuntary,Jim Harbaugh,Sherrone Moore,31.5528,2023,20.8531,-5.91,14.9431,13.0456,-10.6997,-18.5072,-7.8075,-16.6097,-1.8975,-7.8075,-1.8975,espn_fpi
+2024,2393,Middle Tennessee Blue Raiders,CUSA,voluntary,Rick Stockstill,Derek Mason,-12.5634,2023,-16.8173,4.17,-12.6473,-29.4482,-4.2539,-16.8848,-12.6309,-0.0839,-16.8009,-12.6309,-16.8009,espn_fpi
+2024,344,Mississippi State Bulldogs,SEC,voluntary,Zach Arnett,Jeff Lebby,-4.3173,2023,2.7539,4.17,6.9239,-8.0366,7.0712,-3.7194,-10.7906,11.2412,-14.9606,-10.7906,-14.9606,espn_fpi
+2024,2440,Nevada Wolf Pack,Mountain West,voluntary,Ken Wilson,Jeff Choate,-22.2879,2023,-13.8442,4.17,-9.6742,-14.3486,8.4438,7.9393,-0.5044,12.6138,-4.6744,-0.5044,-4.6744,espn_fpi
+2024,167,New Mexico Lobos,Mountain West,voluntary,Danny Gonzales,Bronco Mendenhall,-19.4124,2023,-16.3816,4.17,-12.2116,-18.8382,3.0308,0.5742,-2.4566,7.2008,-6.6266,-2.4566,-6.6266,espn_fpi
+2024,77,Northwestern Wildcats,Big Ten,voluntary,Pat Fitzgerald,David Braun,2.6524,2023,1.8995,4.17,6.0695,-4.2457,-0.7529,-6.8981,-6.1452,3.4171,-10.3152,-6.1452,-10.3152,espn_fpi
+2024,204,Oregon State Beavers,Pac-12,involuntary,Jonathan Smith,Trent Bray,14.6981,2023,4.3017,-5.91,-1.6083,-11.1873,-10.3965,-25.8854,-15.4889,-16.3065,-9.5789,-15.4889,-9.5789,espn_fpi
+2024,21,San Diego State Aztecs,Mountain West,involuntary,Brady Hoke,Sean Lewis,-13.0143,2023,-8.7685,-5.91,-14.6785,-23.3666,4.2458,-10.3522,-14.5981,-1.6642,-8.6881,-14.5981,-8.6881,espn_fpi
+2024,23,San José State Spartans,Mountain West,involuntary,Brent Brennan,Ken Niumatalolo,-2.902,2023,-6.9778,-5.91,-12.8878,-9.6246,-4.0758,-6.7225,-2.6467,-9.9858,3.2633,-2.6467,3.2633,espn_fpi
+2024,6,South Alabama Jaguars,Sun Belt,involuntary,Kane Wommack,Major Applewhite,-2.6765,2023,-6.7144,-5.91,-12.6244,-5.4919,-4.0379,-2.8154,1.2226,-9.9479,7.1326,1.2226,7.1326,espn_fpi
+2024,183,Syracuse Orange,ACC,voluntary,Dino Babers,Fran Brown,-8.148,2023,-1.9204,4.17,2.2496,8.5768,6.2276,16.7248,10.4972,10.3976,6.3272,10.4972,6.3272,espn_fpi
+2024,245,Texas A&M Aggies,SEC,voluntary,Jimbo Fisher,Mike Elko,10.0011,2023,9.4403,4.17,13.6103,13.569,-0.5607,3.5679,4.1287,3.6093,-0.0413,4.1287,-0.0413,espn_fpi
+2024,2653,Troy Trojans,Sun Belt,involuntary,Jon Sumrall,Gerad Parker,10.6969,2023,-0.8514,-5.91,-6.7614,-15.4482,-11.5483,-26.1451,-14.5968,-17.4583,-8.6868,-14.5968,-8.6868,espn_fpi
+2024,2655,Tulane Green Wave,American,involuntary,Willie Fritz,Jon Sumrall,-0.8152,2023,-4.4467,-5.91,-10.3567,1.8355,-3.6315,2.6507,6.2821,-9.5415,12.1921,6.2821,12.1921,espn_fpi
+2024,26,UCLA Bruins,Big Ten,involuntary,Chip Kelly,DeShaun Foster,7.9855,2023,7.944,-5.91,2.034,3.0931,-0.0414,-4.8923,-4.8509,-5.9514,1.0591,-4.8509,1.0591,espn_fpi
+2024,2433,UL Monroe Warhawks,Sun Belt,voluntary,Terry Bowden,Bryant Vincent,-21.8774,2023,-16.9403,4.17,-12.7703,-15.0706,4.9371,6.8068,1.8697,9.1071,-2.3003,1.8697,-2.3003,espn_fpi
+2024,2638,UTEP Miners,CUSA,voluntary,Dana Dimel,Scotty Walden,-20.2714,2023,-20.0401,4.17,-15.8701,-25.0007,0.2314,-4.7293,-4.9607,4.4014,-9.1307,-4.9607,-9.1307,espn_fpi
+2024,264,Washington Huskies,Big Ten,involuntary,Kalen DeBoer,Jedd Fisch,23.5735,2023,13.1559,-5.91,7.2459,7.1751,-10.4176,-16.3984,-5.9807,-16.3276,-0.0707,-5.9807,-0.0707,espn_fpi
+2024,2751,Wyoming Cowboys,Mountain West,involuntary,Craig Bohl,Jay Sawvel,-2.5739,2023,-5.8743,-5.91,-11.7843,-15.9767,-3.3004,-13.4028,-10.1024,-9.2104,-4.1924,-10.1024,-4.1924,espn_fpi
+2025,2026,App State Mountaineers,Sun Belt,voluntary,Shawn Clark,Dowell Loggains,-12.8948,2024,-9.5096,4.17,-5.3396,-17.9226,3.3852,-5.0277,-8.413,7.5552,-12.583,-8.413,-12.583,
+2025,2050,Ball State Cardinals,MAC,voluntary,Mike Neu,Mike Uremovich,-17.8475,2024,-19.5983,4.17,-15.4283,-26.0605,-1.7508,-8.2129,-6.4621,2.4192,-10.6321,-6.4621,-10.6321,
+2025,189,Bowling Green Falcons,MAC,involuntary,Scott Loeffler,Eddie George,-1.7374,2024,-12.266,-5.91,-18.176,-20.2078,-10.5286,-18.4704,-7.9418,-16.4386,-2.0318,-7.9418,-2.0318,
+2025,2117,Central Michigan Chippewas,MAC,involuntary,Jim McElwain,Matt Drinkall,-20.3264,2024,-20.8462,-5.91,-26.7562,-15.7844,-0.5198,4.5421,5.0619,-6.4298,10.9719,5.0619,10.9719,
+2025,2429,Charlotte 49ers,American,voluntary,Biff Poggi,Tim Albin,-17.2371,2024,-16.0337,4.17,-11.8637,-27.287,1.2035,-10.0499,-11.2534,5.3735,-15.4234,-11.2534,-15.4234,
+2025,151,East Carolina Pirates,American,voluntary,Mike Houston,Blake Harrell,-8.9356,2024,-7.6856,4.17,-3.5156,2.7075,1.25,11.6431,10.3931,5.42,6.2231,10.3931,6.2231,
+2025,2226,Florida Atlantic Owls,American,voluntary,Tom Herman,Zach Kittley,-22.9007,2024,-16.3435,4.17,-12.1735,-15.3952,6.5572,7.5055,0.9483,10.7272,-3.2217,0.9483,-3.2217,
+2025,2229,Florida International Panthers,CUSA,voluntary,Mike MacIntyre,Willie Simmons,-16.462,2024,-21.5247,4.17,-17.3547,-15.9854,-5.0628,0.4766,5.5393,-0.8928,1.3693,5.5393,1.3693,
+2025,278,Fresno State Bulldogs,Mountain West,involuntary,Jeff Tedford,Matt Entz,-9.522,2024,-7.0287,-5.91,-12.9387,-5.8283,2.4933,3.6936,1.2003,-3.4167,7.1103,1.2003,7.1103,
+2025,55,Jacksonville State Gamecocks,CUSA,involuntary,Rich Rodriguez,Charles Kelly,-6.1389,2024,-11.266,-5.91,-17.176,-14.4374,-5.127,-8.2985,-3.1714,-11.037,2.7386,-3.1714,2.7386,
+2025,338,Kennesaw State Owls,CUSA,voluntary,Brian Bohannon,Jerry Mack,-30.1666,2024,-21.6781,4.17,-17.5081,-7.759,8.4885,22.4076,13.9191,12.6585,9.7491,13.9191,9.7491,
+2025,276,Marshall Thundering Herd,Sun Belt,involuntary,Charles Huff,Tony Gibson,2.7569,2024,-2.6649,-5.91,-8.5749,-9.9117,-5.4218,-12.6686,-7.2468,-11.3318,-1.3368,-7.2468,-1.3368,
+2025,113,Massachusetts Minutemen,MAC,voluntary,Don Brown,Joe Harasymiak,-22.294,2024,-24.1181,4.17,-19.9481,-34.9345,-1.8241,-12.6405,-10.8164,2.3459,-14.9864,-10.8164,-14.9864,
+2025,167,New Mexico Lobos,Mountain West,involuntary,Bronco Mendenhall,Jason Eck,-18.8382,2024,-16.8527,-5.91,-22.7627,-3.3097,1.9855,15.5285,13.543,-3.9245,19.453,13.543,19.453,
+2025,153,North Carolina Tar Heels,ACC,involuntary,Mack Brown,Bill Belichick,-3.2362,2024,1.5165,-5.91,-4.3935,-10.2652,4.7526,-7.0291,-11.7817,-1.1574,-5.8717,-11.7817,-5.8717,
+2025,195,Ohio Bobcats,MAC,involuntary,Tim Albin,Brian Smith,2.6382,2024,-8.577,-5.91,-14.487,-5.3714,-11.2152,-8.0096,3.2055,-17.1252,9.1155,3.2055,9.1155,
+2025,2509,Purdue Boilermakers,Big Ten,voluntary,Ryan Walters,Barry Odom,-9.9918,2024,-1.1813,4.17,2.9887,-5.4367,8.8106,4.5551,-4.2554,12.9806,-8.4254,-4.2554,-8.4254,
+2025,242,Rice Owls,American,voluntary,Mike Bloomgren,Scott Abell,-16.1319,2024,-13.9866,4.17,-9.8166,-20.6777,2.1453,-4.5458,-6.6911,6.3153,-10.8611,-6.6911,-10.8611,
+2025,2534,Sam Houston Bearkats,CUSA,involuntary,K.C. Keeler,Phil Longo,-8.8217,2024,-12.9451,-5.91,-18.8551,-30.1558,-4.1234,-21.3341,-17.2107,-10.0334,-11.3007,-17.2107,-11.3007,
+2025,2572,Southern Miss Golden Eagles,Sun Belt,voluntary,Will Hall,Charles Huff,-32.6783,2024,-20.453,4.17,-16.283,-14.8084,12.2253,17.8699,5.6446,16.3953,1.4746,5.6446,1.4746,
+2025,218,Temple Owls,American,voluntary,Stan Drayton,K.C. Keeler,-23.4662,2024,-17.6024,4.17,-13.4324,-13.5893,5.8638,9.8768,4.013,10.0338,-0.157,4.013,-0.157,
+2025,202,Tulsa Golden Hurricane,American,voluntary,Kevin Wilson,Tre Lamb,-31.5093,2024,-19.3915,4.17,-15.2215,-16.888,12.1178,14.6212,2.5035,16.2878,-1.6665,2.5035,-1.6665,
+2025,2116,UCF Knights,Big 12,involuntary,Gus Malzahn,Scott Frost,-1.1884,2024,2.3984,-5.91,-3.5116,-3.1732,3.5868,-1.9848,-5.5717,-2.3232,0.3383,-5.5717,0.3383,
+2025,2439,UNLV Rebels,Mountain West,involuntary,Barry Odom,Dan Mullen,7.2793,2024,-2.4803,-5.91,-8.3903,-4.8348,-9.7596,-12.1141,-2.3545,-15.6696,3.5555,-2.3545,3.5555,
+2025,328,Utah State Aggies,Mountain West,voluntary,Blake Anderson,Bronco Mendenhall,-17.388,2024,-13.1537,4.17,-8.9837,-8.374,4.2344,9.014,4.7796,8.4044,0.6096,4.7796,0.6096,
+2025,154,Wake Forest Demon Deacons,ACC,involuntary,Dave Clawson,Jake Dickert,-9.0963,2024,-0.4964,-5.91,-6.4064,3.9335,8.5999,13.0297,4.4298,2.6899,10.3398,4.4298,10.3398,
+2025,265,Washington State Cougars,Pac-12,involuntary,Jake Dickert,Jimmy Rogers,-2.7251,2024,-3.5975,-5.91,-9.5075,5.4314,-0.8724,8.1565,9.0289,-6.7824,14.9389,9.0289,14.9389,
+2025,277,West Virginia Mountaineers,Big 12,voluntary,Neal Brown,Rich Rodriguez,-2.2519,2024,1.3588,4.17,5.5288,-4.4644,3.6107,-2.2126,-5.8232,7.7807,-9.9932,-5.8232,-9.9932,
+2026,8,Arkansas Razorbacks,SEC,voluntary,Sam Pittman,Ryan Silverfield,2.9099,2025,4.0787,4.17,8.2487,5.4757,1.1688,2.5658,1.397,5.3388,-2.773,1.397,-2.773,
+2026,2,Auburn Tigers,SEC,voluntary,Hugh Freeze,Alex Golesh,7.2182,2025,6.4835,4.17,10.6535,11.3038,-0.7347,4.0857,4.8204,3.4353,0.6504,4.8204,0.6504,
+2026,25,California Golden Bears,ACC,voluntary,Justin Wilcox,Tosh Lupoi,-4.5651,2025,0.3203,4.17,4.4903,-14.5961,4.8853,-10.031,-14.9163,9.0553,-19.0863,-14.9163,-19.0863,
+2026,324,Coastal Carolina Chanticleers,Sun Belt,voluntary,Tim Beck,Ryan Beard,-17.6947,2025,-12.4447,4.17,-8.2747,-17.0044,5.2499,0.6903,-4.5597,9.4199,-8.7297,-4.5597,-8.7297,
+2026,36,Colorado State Rams,Pac-12,voluntary,Jay Norvell,Jim Mora,-18.2302,2025,-14.1363,4.17,-9.9663,-17.97,4.0939,0.2602,-3.8337,8.2639,-8.0037,-3.8337,-8.0037,
+2026,57,Florida Gators,SEC,voluntary,Billy Napier,Jon Sumrall,3.3503,2025,5.2339,4.17,9.4039,13.9164,1.8836,10.5661,8.6825,6.0536,4.5125,8.6825,4.5125,
+2026,66,Iowa State Cyclones,Big 12,involuntary,Matt Campbell,Jimmy Rogers,7.6897,2025,7.3332,-5.91,1.4232,2.124,-0.3565,-5.5657,-5.2091,-6.2665,0.7009,-5.2091,0.7009,
+2026,256,James Madison Dukes,Sun Belt,involuntary,Bob Chesney,Billy Napier,10.985,2025,2.5583,-5.91,-3.3517,-2.7545,-8.4267,-13.7395,-5.3128,-14.3367,0.5972,-5.3128,0.5972,
+2026,2306,Kansas State Wildcats,Big 12,involuntary,Chris Klieman,Collin Klein,7.1173,2025,8.982,-5.91,3.072,-1.9547,1.8646,-9.0721,-10.9367,-4.0454,-5.0267,-10.9367,-5.0267,
+2026,2309,Kent State Golden Flashes,MAC,voluntary,Kenni Burns,Mark Carney,-21.9506,2025,-24.2017,4.17,-20.0317,-25.9388,-2.2511,-3.9882,-1.7371,1.9189,-5.9071,-1.7371,-5.9071,
+2026,96,Kentucky Wildcats,SEC,voluntary,Mark Stoops,Will Stein,1.0929,2025,4.3757,4.17,8.5457,11.7711,3.2828,10.6782,7.3954,7.4528,3.2254,7.3954,3.2254,
+2026,99,LSU Tigers,SEC,voluntary,Brian Kelly,Lane Kiffin,5.9445,2025,8.8064,4.17,12.9764,22.8981,2.8618,16.9536,14.0918,7.0318,9.9218,14.0918,9.9218,
+2026,235,Memphis Tigers,American,involuntary,Ryan Silverfield,Charles Huff,-1.3506,2025,-3.3885,-5.91,-9.2985,-3.2799,-2.0379,-1.9293,0.1086,-7.9479,6.0186,0.1086,6.0186,
+2026,127,Michigan State Spartans,Big Ten,voluntary,Jonathan Smith,Pat Fitzgerald,-1.9075,2025,0.823,4.17,4.993,-1.9224,2.7305,-0.0149,-2.7454,6.9005,-6.9154,-2.7454,-6.9154,
+2026,130,Michigan Wolverines,Big Ten,voluntary,Sherrone Moore,Kyle Whittingham,10.5461,2025,12.7695,4.17,16.9395,2.326,2.2234,-8.2201,-10.4435,6.3934,-14.6135,-10.4435,-14.6135,
+2026,249,North Texas Mean Green,American,involuntary,Eric Morris,Neal Brown,7.7929,2025,-2.6959,-5.91,-8.6059,-1.1882,-10.4887,-8.9811,1.5076,-16.3987,7.4176,1.5076,7.4176,
+2026,195,Ohio Bobcats,MAC,voluntary,Brian Smith,John Hauser,-5.3714,2025,-11.3734,4.17,-7.2034,-15.3446,-6.002,-9.9731,-3.9711,-1.832,-8.1411,-3.9711,-8.1411,
+2026,197,Oklahoma State Cowboys,Big 12,voluntary,Mike Gundy,Eric Morris,-14.0169,2025,-2.9517,4.17,1.2183,12.4793,11.0652,26.4963,15.4311,15.2352,11.2611,15.4311,11.2611,
+2026,145,Ole Miss Rebels,SEC,involuntary,Lane Kiffin,Pete Golding,20.1198,2025,15.0181,-5.91,9.1081,18.2946,-5.1017,-1.8252,3.2765,-11.0117,9.1865,3.2765,9.1865,
+2026,204,Oregon State Beavers,Pac-12,voluntary,Trent Bray,JaMarcus Shephard,-13.8001,2025,-7.4355,4.17,-3.2655,-0.0468,6.3646,13.7533,7.3887,10.5346,3.2187,7.3887,3.2187,
+2026,213,Penn State Nittany Lions,Big Ten,voluntary,James Franklin,Matt Campbell,12.4867,2025,12.7814,4.17,16.9514,5.9298,0.2947,-6.5569,-6.8516,4.4647,-11.0216,-6.8516,-11.0216,
+2026,58,South Florida Bulls,American,involuntary,Alex Golesh,Brian Hartline,8.3233,2025,-2.2154,-5.91,-8.1254,-12.1765,-10.5387,-20.4999,-9.9612,-16.4487,-4.0512,-9.9612,-4.0512,
+2026,2572,Southern Miss Golden Eagles,Sun Belt,involuntary,Charles Huff,Blake Anderson,-14.8084,2025,-13.8628,-5.91,-19.7728,-22.1774,0.9456,-7.369,-8.3147,-4.9644,-2.4047,-8.3147,-2.4047,
+2026,24,Stanford Cardinal,ACC,voluntary,Troy Taylor,Tavita Pritchard,-5.9946,2025,-1.6347,4.17,2.5353,-5.9012,4.3599,0.0934,-4.2665,8.5299,-8.4365,-4.2665,-8.4365,
+2026,2649,Toledo Rockets,MAC,involuntary,Jason Candle,Mike Jacobs,0.2216,2025,-8.7688,-5.91,-14.6788,-6.6971,-8.9904,-6.9187,2.0717,-14.9004,7.9817,2.0717,7.9817,
+2026,2655,Tulane Green Wave,American,involuntary,Jon Sumrall,Will Hall,3.717,2025,-1.2524,-5.91,-7.1624,-13.5152,-4.9694,-17.2322,-12.2628,-10.8794,-6.3528,-12.2628,-6.3528,
+2026,5,UAB Blazers,American,voluntary,Trent Dilfer,Alex Mortensen,-17.6168,2025,-14.6676,4.17,-10.4976,-11.5077,2.9492,6.1091,3.1599,7.1192,-1.0101,3.1599,-1.0101,
+2026,26,UCLA Bruins,Big Ten,voluntary,DeShaun Foster,Bob Chesney,-2.9478,2025,2.8308,4.17,7.0008,17.8339,5.7786,20.7818,15.0032,9.9486,10.8332,15.0032,10.8332,
+2026,41,UConn Huskies,FBS Indep.,involuntary,Jim Mora,Jason Candle,-9.3767,2025,-15.3842,-5.91,-21.2942,-6.4948,-6.0075,2.8819,8.8894,-11.9175,14.7994,8.8894,14.7994,
+2026,254,Utah Utes,Big 12,involuntary,Kyle Whittingham,Morgan Scalley,19.331,2025,12.486,-5.91,6.576,22.2458,-6.845,2.9148,9.7598,-12.755,15.6698,9.7598,15.6698,
+2026,259,Virginia Tech Hokies,ACC,voluntary,Brent Pry,James Franklin,-6.223,2025,0.0036,4.17,4.1736,-2.3902,6.2267,3.8328,-2.3938,10.3967,-6.5638,-2.3938,-6.5638,
+2026,265,Washington State Cougars,Pac-12,involuntary,Jimmy Rogers,Kirby Moore,5.4314,2025,-0.1026,-5.91,-6.0126,-14.9609,-5.534,-20.3923,-14.8583,-11.444,-8.9483,-14.8583,-8.9483,

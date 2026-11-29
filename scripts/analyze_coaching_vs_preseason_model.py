@@ -18,12 +18,34 @@ from cfb_rating.coaching_adjustment import (
     load_coaching_changes,
     margin_adjustment_for_change,
 )
+from cfb_rating.espn_fpi_proxy import load_fpi_2020_tables
 from scripts.preseason_regression import (
     PREVIOUS_YEARS,
     final_season_table,
     in_season_margins,
     model_b_base_margin,
 )
+
+
+def load_lag_season(
+    year: int,
+    archived: set[str],
+) -> tuple[dict[str, float], dict[str, tuple[str, str]]]:
+    if year == 2020:
+        return load_fpi_2020_tables()
+    if str(year) not in archived:
+        raise KeyError(year)
+    return final_season_table(year)
+
+
+def lag_years_for_target(target: int, archived: set[str]) -> tuple[int, ...] | None:
+    lag_years = tuple(range(target - 4, target))
+    for y in lag_years:
+        if y == 2020:
+            continue
+        if str(y) not in archived:
+            return None
+    return lag_years
 
 
 def load_final_margin(season: int) -> tuple[dict[str, float], dict[str, tuple[str, str]]]:
@@ -46,13 +68,13 @@ def analyze(
     rows_out: list[dict] = []
 
     for target in cycles:
-        lag_years = tuple(range(target - 4, target))
-        if any(str(y) not in archived for y in lag_years):
+        lag_years = lag_years_for_target(target, archived)
+        if lag_years is None:
             continue
         data_lags: dict[int, dict[str, float]] = {}
         meta_lags: dict[int, dict[str, tuple[str, str]]] = {}
         for y in lag_years:
-            data_lags[y], meta_lags[y] = final_season_table(y)
+            data_lags[y], meta_lags[y] = load_lag_season(y, archived)
 
         actual_T, meta_T = load_final_margin(target)
         prior_year = target - 1
@@ -61,6 +83,8 @@ def analyze(
         for change in season_changes:
             team_id = str(change["team_id"])
             if team_id not in actual_T or team_id not in data_lags.get(prior_year, {}):
+                continue
+            if 2020 in lag_years and team_id not in data_lags.get(2020, {}):
                 continue
             conf = meta_T.get(team_id, meta_lags[prior_year].get(team_id, ("", "")))[1]
             if not conf and prior_year in meta_lags:
@@ -102,6 +126,7 @@ def analyze(
                     "surplus_vs_coaching_model": round(surplus_vs_adj, 4),
                     "level_error_no_coaching": round(r_actual - base_pred, 4),
                     "level_error_with_coaching": round(r_actual - adj_pred, 4),
+                    "r_2020_lag_source": "espn_fpi" if 2020 in lag_years else "",
                 }
             )
 
