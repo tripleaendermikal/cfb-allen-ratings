@@ -40,6 +40,7 @@ from cfb_game_corrections import (
 
 )
 
+from cfb_ccg_opponent_overrides import apply_ccg_opponent_overrides
 from cfb_conference_corrections import patch_schedule_row_conferences
 
 
@@ -374,6 +375,9 @@ def update_schedule_csv(
     )
     if conf_patched:
         print(f"Patched conference on {conf_patched} schedule row(s) from overrides")
+    ccg_opp = apply_ccg_opponent_overrides(rows)
+    if ccg_opp:
+        print(f"Applied CCG opponent override(s): {', '.join(ccg_opp)}")
 
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
 

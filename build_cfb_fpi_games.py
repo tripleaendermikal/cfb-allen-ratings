@@ -8,6 +8,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
+from cfb_ccg_opponent_overrides import apply_ccg_opponent_overrides
 from cfb_conference_corrections import patch_schedule_row_conferences
 from cfb_espn_summary import fetch_json
 from cfb_paths import data_root
@@ -183,6 +184,9 @@ def main() -> int:
     patched = patch_schedule_row_conferences(rows, conf_csv)
     if patched:
         print(f"Patched conference on {patched} schedule row(s)")
+    ccg_opp = apply_ccg_opponent_overrides(rows)
+    if ccg_opp:
+        print(f"Applied CCG opponent override(s): {', '.join(ccg_opp)}")
     out = DEFAULT_OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8-sig", newline="") as handle:
