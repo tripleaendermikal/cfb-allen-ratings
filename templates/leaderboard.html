@@ -19,6 +19,7 @@
       <option value="overall" {% if ranking_mode == 'overall' %}selected{% endif %}>Overall</option>
       <option value="resume" {% if ranking_mode == 'resume' %}selected{% endif %}>Resume</option>
       <option value="forecast_resume" {% if ranking_mode == 'forecast_resume' %}selected{% endif %}>Forecast Resume</option>
+      <option value="playoff_worthiness" {% if ranking_mode == 'playoff_worthiness' %}selected{% endif %}>Playoff Worthiness</option>
       <option value="algorithm" {% if ranking_mode == 'algorithm' %}selected{% endif %}>No Preseason</option>
     </select>
   </label>
@@ -43,7 +44,7 @@
     Search
     <input type="search" id="leaderboard-search" placeholder="Filter teams…">
   </label>
-  {% if conf_filter or power_filter or ranking_mode not in ('overall',) %}
+  {% if conf_filter or power_filter or ranking_mode != 'overall' %}
   <a href="{{ url_for('leaderboard', week=week) }}" class="btn" style="text-decoration:none;display:inline-block;">Reset filters</a>
   {% endif %}
 </form>
@@ -55,13 +56,16 @@
       <th data-sort="num">#</th>
       <th data-sort="text">Team</th>
       <th data-sort="text">Conference</th>
-      {% if ranking_mode not in ('resume', 'forecast_resume') %}
+      {% if ranking_mode not in ('resume', 'forecast_resume', 'playoff_worthiness') %}
       <th data-sort="num">Move</th>
       {% endif %}
       {% if ranking_mode == 'resume' %}
       <th data-sort="num">Resume</th>
       {% elif ranking_mode == 'forecast_resume' %}
       <th data-sort="num">Fcst Resume</th>
+      {% elif ranking_mode == 'playoff_worthiness' %}
+      <th data-sort="num">Hypo Resume</th>
+      <th data-sort="num">Actual Resume</th>
       {% else %}
       <th data-sort="num">Overall</th>
       <th data-sort="num">No Preseason</th>
@@ -85,7 +89,7 @@
         <span class="badge" style="background:{{ row.conference | conf_color }}">{{ row.conference }}</span>
         {% endif %}
       </td>
-      {% if ranking_mode not in ('resume', 'forecast_resume') %}
+      {% if ranking_mode not in ('resume', 'forecast_resume', 'playoff_worthiness') %}
       <td class="num" data-value="{{ row.rank_delta or 0 }}">
         {% set d = row.rank_delta or 0 %}
         {% if d > 0 %}<span class="rank-up">▲{{ d }}</span>
@@ -100,6 +104,13 @@
       {% elif ranking_mode == 'forecast_resume' %}
       <td class="num" data-value="{{ row.forecast_resume_margin if row.forecast_resume_margin is not none else '' }}">
         {% if row.forecast_resume_margin is not none %}{{ "%+.1f"|format(row.forecast_resume_margin) }}{% else %}—{% endif %}
+      </td>
+      {% elif ranking_mode == 'playoff_worthiness' %}
+      <td class="num" data-value="{{ row.playoff_worthiness_resume_margin if row.playoff_worthiness_resume_margin is not none else '' }}">
+        {% if row.playoff_worthiness_resume_margin is not none %}{{ "%+.1f"|format(row.playoff_worthiness_resume_margin) }}{% else %}—{% endif %}
+      </td>
+      <td class="num" data-value="{{ row.resume_margin if row.resume_margin is not none else '' }}">
+        {% if row.resume_margin is not none %}{{ "%+.1f"|format(row.resume_margin) }}{% else %}—{% endif %}
       </td>
       {% else %}
       <td class="num" data-value="{{ row.overall_margin if row.overall_margin is not none else '' }}">

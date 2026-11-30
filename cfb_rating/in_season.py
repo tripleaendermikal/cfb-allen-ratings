@@ -12,6 +12,7 @@ from typing import Dict, Mapping, Optional, Sequence, Union
 from cfb_rating.margin_rating import compute_margin_ratings
 from cfb_rating.opp_adjust import compute_opponent_adjusted_margins
 from cfb_rating.rating_algorithm import GameRecord, compute_team_ratings
+from cfb_rating.playoff_worthiness import compute_playoff_worthiness
 from cfb_rating.resume import compute_resume_margins
 from cfb_rating.season_data import DEFAULT_ESPN_TEAMS_CSV, load_fbs_team_ids
 
@@ -293,6 +294,8 @@ class InSeasonRankingRow:
     resume_margin: float
     algorithm_rating: float
     preseason_weight: float
+    playoff_worthiness_resume_margin: float
+    playoff_worthiness_rank: int
 
 
 def compute_in_season_rankings_for_week(
@@ -349,6 +352,16 @@ def compute_in_season_rankings_for_week(
     resume_margins = compute_resume_margins(team_ids, week_games, overall_margins)
 
     info = team_info or {}
+    team_names = {
+        tid: (info.get(tid, {}).get("team_name") or tid) for tid in team_ids
+    }
+    playoff_worthiness = compute_playoff_worthiness(
+        team_ids,
+        week_games,
+        overall_margins,
+        resume_margins,
+        team_names,
+    )
     ordered = sorted(
         team_ids,
         key=lambda team_id: (
@@ -364,6 +377,7 @@ def compute_in_season_rankings_for_week(
             games_played.get(team_id, 0),
             fade_games=fade_games,
         )
+        pw_margin, pw_rank = playoff_worthiness[team_id]
         rows.append(
             InSeasonRankingRow(
                 week=through_week,
@@ -381,6 +395,8 @@ def compute_in_season_rankings_for_week(
                 resume_margin=resume_margins[team_id],
                 algorithm_rating=ratings[team_id],
                 preseason_weight=preseason_weight,
+                playoff_worthiness_resume_margin=pw_margin,
+                playoff_worthiness_rank=pw_rank,
             )
         )
     return rows
@@ -458,6 +474,8 @@ def write_in_season_rankings_csv(
         "blended_margin",
         "overall_margin",
         "resume_margin",
+        "playoff_worthiness_resume_margin",
+        "playoff_worthiness_rank",
         "algorithm_rating",
         "preseason_weight",
     ]
@@ -484,6 +502,10 @@ def write_in_season_rankings_csv(
                     "blended_margin": f"{row.blended_margin:.10f}",
                     "overall_margin": f"{row.overall_margin:.10f}",
                     "resume_margin": f"{row.resume_margin:.10f}",
+                    "playoff_worthiness_resume_margin": (
+                        f"{row.playoff_worthiness_resume_margin:.10f}"
+                    ),
+                    "playoff_worthiness_rank": row.playoff_worthiness_rank,
                     "algorithm_rating": f"{row.algorithm_rating:.10f}",
                     "preseason_weight": f"{row.preseason_weight:.10f}",
                 }

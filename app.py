@@ -447,6 +447,16 @@ class DataStore:
             row["forecast_resume_margin"] = rank_row.get("forecast_resume_margin")
             if row["forecast_resume_margin"] is None:
                 row["forecast_resume_margin"] = lb_row.get("forecast_resume_margin")
+            row["playoff_worthiness_resume_margin"] = rank_row.get(
+                "playoff_worthiness_resume_margin"
+            )
+            if row["playoff_worthiness_resume_margin"] is None:
+                row["playoff_worthiness_resume_margin"] = lb_row.get(
+                    "playoff_worthiness_resume_margin"
+                )
+            row["playoff_worthiness_rank"] = rank_row.get("playoff_worthiness_rank")
+            if row["playoff_worthiness_rank"] is None:
+                row["playoff_worthiness_rank"] = lb_row.get("playoff_worthiness_rank")
             row["rank_delta"] = rank_row.get("rank_delta", lb_row.get("rank_delta", 0))
             row["fbs_games_played"] = rank_row.get(
                 "fbs_games_played", lb_row.get("fbs_games_played", 0)
@@ -495,6 +505,14 @@ class DataStore:
                 key=lambda r: (
                     r.get("forecast_resume_margin") is None,
                     -(r.get("forecast_resume_margin") or -999),
+                    r.get("team_name", "").lower(),
+                )
+            )
+        elif ranking_mode == "playoff_worthiness":
+            rows.sort(
+                key=lambda r: (
+                    r.get("playoff_worthiness_rank") is None,
+                    r.get("playoff_worthiness_rank") or 999,
                     r.get("team_name", "").lower(),
                 )
             )
@@ -1164,7 +1182,13 @@ def create_app() -> Flask:
         power_filter = parse_power_filter(request.args.get("power"))
         week_raw = request.args.get("week", "").strip()
         ranking_mode = request.args.get("mode", "overall").strip().lower()
-        if ranking_mode not in ("overall", "algorithm", "resume", "forecast_resume"):
+        if ranking_mode not in (
+            "overall",
+            "algorithm",
+            "resume",
+            "forecast_resume",
+            "playoff_worthiness",
+        ):
             ranking_mode = "overall"
         if ranking_mode == "blended":
             ranking_mode = "overall"
@@ -1290,6 +1314,8 @@ def create_app() -> Flask:
             "overall_margin": lb.get("overall_margin"),
             "resume_margin": lb.get("resume_margin"),
             "forecast_resume_margin": lb.get("forecast_resume_margin"),
+            "playoff_worthiness_resume_margin": lb.get("playoff_worthiness_resume_margin"),
+            "playoff_worthiness_rank": lb.get("playoff_worthiness_rank"),
             "algorithm_margin": lb.get("algorithm_margin"),
             "rank_delta": lb.get("rank_delta", 0),
             "record": lb.get("record", "0-0"),
