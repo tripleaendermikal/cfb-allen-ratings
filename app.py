@@ -16,6 +16,11 @@ from cfb_matchup import (
 )
 from cfb_power_classification import filter_rows_by_power, parse_power_filter
 from cfb_rating.in_season import compute_overall_margin
+from cfb_rating.playoff_worthiness_enrich import (
+    enrich_week_playoff_worthiness,
+    game_records_from_viewer_games,
+    week_rankings_missing_playoff_worthiness,
+)
 
 APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "data"
@@ -389,8 +394,12 @@ class DataStore:
         self._legacy_eligibility_fields: list | None = None
         self._previous_years: dict | None = None
         self._ccg_game_ids: frozenset[str] | None = None
+        self._pw_enriched_weeks: set[int] = set()
 
         self.teams_by_id = {t["team_id"]: t for t in self.teams}
+        self._fbs_team_ids = frozenset(
+            t["team_id"] for t in self.teams if is_fbs_team(t)
+        )
         slug_data = self._load_optional(data_dir / "game_slugs.json") or {}
         self.slug_to_id = slug_data.get("slug_to_id", {})
         self.id_to_slug = slug_data.get("id_to_slug", {})
@@ -410,7 +419,24 @@ class DataStore:
             {r["conference"] for r in self.leaderboard if is_fbs_conference(r.get("conference", ""))}
         )
 
+    def _ensure_playoff_worthiness_week(self, week: int) -> None:
+        if week in self._pw_enriched_weeks:
+            return
+        entries = self.rankings.get("by_week", {}).get(str(week), [])
+        if not entries:
+            self._pw_enriched_weeks.add(week)
+            return
+        if not week_rankings_missing_playoff_worthiness(entries):
+            self._pw_enriched_weeks.add(week)
+            return
+        week_games = game_records_from_viewer_games(
+            self.games, self._fbs_team_ids, week
+        )
+        if enrich_week_playoff_worthiness(entries, week_games):
+            self._pw_enriched_weeks.add(week)
+
     def rankings_for_week(self, week: int) -> dict[str, dict]:
+        self._ensure_playoff_worthiness_week(week)
         return {
             row["team_id"]: row
             for row in self.rankings.get("by_week", {}).get(str(week), [])

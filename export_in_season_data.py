@@ -27,6 +27,7 @@ from cfb_rating.forecast_resume_enrich import (  # noqa: E402
     projected_season_stats_from_sims,
 )
 from cfb_rating.in_season import compute_overall_margin  # noqa: E402
+from cfb_rating.playoff_worthiness_enrich import enrich_rankings_from_viewer_games  # noqa: E402
 from cfb_rating.season_data import load_games_for_in_season_rankings  # noqa: E402
 
 IN_SEASON_PREFIX = "cfb_2026_in_season"
@@ -440,6 +441,14 @@ def main() -> int:
         conference_championship_game_ids=scheduled_ccg_game_ids(scheduled_ccg),
     )
     enrich_games_scores(games, schedule)
+    fbs_ids = frozenset(t["team_id"] for t in teams if esd.is_fbs_conference(t.get("conference", "")))
+    pw_weeks = enrich_rankings_from_viewer_games(
+        rankings, games, fbs_ids, only_if_missing=True
+    )
+    if pw_weeks:
+        print(f"Backfilled playoff worthiness for {pw_weeks} ranking week(s)")
+        if current_week:
+            merge_rankings_and_records(leaderboard, rankings, records, current_week)
     game_slugs = esd.build_game_slugs(games)
     conf_championship = esd.build_conf_championship(game_sim_cols, id_to_name)
     conf_results = compute_conf_results_by_sim(
