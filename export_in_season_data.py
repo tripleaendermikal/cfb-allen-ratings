@@ -165,6 +165,14 @@ def load_weekly_rankings(path: Path) -> dict:
                     "forecast_resume_margin": float(row["forecast_resume_margin"])
                     if (row.get("forecast_resume_margin") or "").strip()
                     else None,
+                    "playoff_worthiness_resume_margin": float(
+                        row["playoff_worthiness_resume_margin"]
+                    )
+                    if (row.get("playoff_worthiness_resume_margin") or "").strip()
+                    else None,
+                    "playoff_worthiness_rank": int(row["playoff_worthiness_rank"])
+                    if (row.get("playoff_worthiness_rank") or "").strip()
+                    else None,
                     "preseason_margin": float(row["preseason_margin"])
                     if (row.get("preseason_margin") or "").strip()
                     else None,
@@ -238,6 +246,11 @@ def merge_rankings_and_records(
             row["overall_margin"] = _resolve_overall_margin(row)
         row["rank_delta"] = rank_row.get("rank_delta", 0)
         row["fbs_games_played"] = rank_row.get("fbs_games_played", 0)
+        row["resume_margin"] = rank_row.get("resume_margin")
+        row["playoff_worthiness_resume_margin"] = rank_row.get(
+            "playoff_worthiness_resume_margin"
+        )
+        row["playoff_worthiness_rank"] = rank_row.get("playoff_worthiness_rank")
         rec = records.get(tid, {"wins": 0, "losses": 0})
         row["wins"] = rec["wins"]
         row["losses"] = rec["losses"]

@@ -91,6 +91,14 @@ Separate sort mode on the leaderboard (`mode=resume`). Starts from **Overall** a
 
 Implementation: [`cfb_rating/resume.py`](cfb_rating/resume.py). Recomputed in `compute_in_season_rankings.py` each weekly run.
 
+## Playoff worthiness
+
+Leaderboard mode `mode=playoff_worthiness`. For each team, append **four neutral synthetic FBS wins** (on top of the real schedule) against the teams at **Overall ranks 1, 4, 8, and 12** that week (skip a matchup when the anchor is the team itself). Recompute that team’s **resume margin** on the augmented games; opponents use current **Overall** margins.
+
+**Playoff worthiness rank** is where that hypothetical resume would place the team among all FBS teams (each team’s rank uses its own hypothetical resume vs everyone else’s **actual** resume). Exported as `playoff_worthiness_resume_margin` and `playoff_worthiness_rank` on weekly rankings / leaderboard JSON.
+
+Implementation: [`cfb_rating/playoff_worthiness.py`](cfb_rating/playoff_worthiness.py); wired in `compute_in_season_rankings.py`.
+
 ## Forecast Resume rating
 
 Leaderboard mode `mode=forecast_resume`. For each traditional sim (`sim_0001`–`sim_1000`), compute the **end-of-season Resume margin** on that sim’s full FBS schedule (same resume calibration as above, opponents fixed at **Overall** for that week). **Forecast Resume** is the **mean** of those 1000 sim resume values. This matches sim projected wins and avoids calibrating partial real results to a full-season win-rate target (which could rank a team above another with higher Overall and Resume).
