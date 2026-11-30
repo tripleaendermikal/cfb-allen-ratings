@@ -537,8 +537,8 @@ class DataStore:
         elif ranking_mode == "playoff_worthiness":
             rows.sort(
                 key=lambda r: (
-                    r.get("playoff_worthiness_rank") is None,
-                    r.get("playoff_worthiness_rank") or 999,
+                    r.get("playoff_worthiness_resume_margin") is None,
+                    -(r.get("playoff_worthiness_resume_margin") or -999),
                     r.get("team_name", "").lower(),
                 )
             )
