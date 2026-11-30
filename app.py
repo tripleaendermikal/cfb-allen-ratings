@@ -88,7 +88,7 @@ def _leaderboard_playoff_pct(row: dict, ranking_mode: str) -> float | None:
     if ranking_mode in ("resume", "forecast_resume"):
         val = row.get("resume_playoff_eligibility_pct")
         return float(val) if val is not None else None
-    if ranking_mode == "overall":
+    if ranking_mode in ("overall", "playoff_worthiness"):
         return _avg_playoff_metric(
             row.get("eligibility_pct"), row.get("resume_playoff_eligibility_pct")
         )
