@@ -95,7 +95,7 @@ Implementation: [`cfb_rating/resume.py`](cfb_rating/resume.py). Recomputed in `c
 
 Leaderboard mode `mode=playoff_worthiness`. For each team, append **four neutral synthetic FBS wins** (on top of the real schedule) against the teams at **Overall ranks 1, 4, 8, and 12** that week (skip a matchup when the anchor is the team itself). Recompute that team’s **resume margin** on the augmented games; opponents use current **Overall** margins.
 
-**Playoff worthiness rank** is where that hypothetical resume would place the team among all FBS teams (each team’s rank uses its own hypothetical resume vs everyone else’s **actual** resume). The leaderboard sorts by **hypothetical resume margin** (highest first); `#` is that order. Exported as `playoff_worthiness_resume_margin` and `playoff_worthiness_rank` on weekly rankings / leaderboard JSON.
+**Playoff worthiness rank** is where that hypothetical resume would place the team among all FBS teams (each team’s rank uses its own hypothetical resume vs everyone else’s **actual** resume). Hypothetical resume uses the same win-% calibration as Resume (0.01 tolerance early exit) with up to **3000** adjustment steps (regular resume stops at 1000). The leaderboard sorts by **hypothetical resume margin** (highest first); `#` is that order. Exported as `playoff_worthiness_resume_margin` and `playoff_worthiness_rank` on weekly rankings / leaderboard JSON.
 
 Implementation: [`cfb_rating/playoff_worthiness.py`](cfb_rating/playoff_worthiness.py); wired in `compute_in_season_rankings.py`.
 

@@ -150,6 +150,8 @@ def calibrate_resume_to_target(
     target_win_pct: float,
     overall_by_team: Mapping[str, float],
     week_games: Sequence[GameRecord],
+    *,
+    max_iterations: int = MAX_RESUME_ITERATIONS,
 ) -> float:
     team_games = [
         g for g in week_games if team_id in (g.home_team_id, g.away_team_id)
@@ -159,7 +161,7 @@ def calibrate_resume_to_target(
 
     sides = _sides_for_team(team_id, team_games, overall_by_team)
     resume = overall_margin
-    for _ in range(MAX_RESUME_ITERATIONS):
+    for _ in range(max_iterations):
         expected = _expected_from_sides(resume, sides)
         if abs(expected - target_win_pct) <= WIN_PCT_TOLERANCE:
             break
@@ -196,6 +198,8 @@ def calibrate_resume_rating(
     games_played: int,
     overall_by_team: Mapping[str, float],
     week_games: Sequence[GameRecord],
+    *,
+    max_iterations: int = MAX_RESUME_ITERATIONS,
 ) -> float:
     if games_played <= 0:
         return overall_margin
@@ -207,6 +211,7 @@ def calibrate_resume_rating(
         target,
         overall_by_team,
         week_games,
+        max_iterations=max_iterations,
     )
 
 

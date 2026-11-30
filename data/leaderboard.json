@@ -171,7 +171,7 @@
     "forecasted_wins": 12.75,
     "sos": 9.21,
     "resume_margin": 23.5485178107,
-    "playoff_worthiness_resume_margin": 32.90851781070124,
+    "playoff_worthiness_resume_margin": 33.92851781070104,
     "playoff_worthiness_rank": 1
   },
   {
@@ -509,7 +509,7 @@
     "forecasted_wins": 11.25,
     "sos": 8.29,
     "resume_margin": 17.6092594591,
-    "playoff_worthiness_resume_margin": 26.579259459101564,
+    "playoff_worthiness_resume_margin": 28.40925945910185,
     "playoff_worthiness_rank": 1
   },
   {
@@ -765,7 +765,7 @@
     "forecasted_wins": 8.0,
     "sos": 11.81,
     "resume_margin": 16.4245197199,
-    "playoff_worthiness_resume_margin": 23.634519719901142,
+    "playoff_worthiness_resume_margin": 23.644519719901144,
     "playoff_worthiness_rank": 3
   },
   {
@@ -796,8 +796,8 @@
     "forecasted_wins": 8.0,
     "sos": 12.07,
     "resume_margin": 18.5344890152,
-    "playoff_worthiness_resume_margin": 22.824489015201,
-    "playoff_worthiness_rank": 4
+    "playoff_worthiness_resume_margin": 25.32448901520139,
+    "playoff_worthiness_rank": 2
   },
   {
     "team_id": "248",
@@ -827,7 +827,7 @@
     "forecasted_wins": 9.0,
     "sos": 6.52,
     "resume_margin": 12.4887125858,
-    "playoff_worthiness_resume_margin": 22.48871258580094,
+    "playoff_worthiness_resume_margin": 22.528712585800946,
     "playoff_worthiness_rank": 4
   },
   {
@@ -920,8 +920,8 @@
     "forecasted_wins": 8.0,
     "sos": 11.44,
     "resume_margin": 17.0577411654,
-    "playoff_worthiness_resume_margin": 21.057741165400685,
-    "playoff_worthiness_rank": 5
+    "playoff_worthiness_resume_margin": 23.33774116540104,
+    "playoff_worthiness_rank": 4
   },
   {
     "team_id": "2579",
@@ -1075,8 +1075,8 @@
     "forecasted_wins": 8.0,
     "sos": 5.9,
     "resume_margin": 10.1684991602,
-    "playoff_worthiness_resume_margin": 18.43849916020022,
-    "playoff_worthiness_rank": 10
+    "playoff_worthiness_resume_margin": 19.678499160200413,
+    "playoff_worthiness_rank": 8
   },
   {
     "team_id": "68",
@@ -1110,8 +1110,8 @@
     "forecasted_wins": 10.96,
     "sos": -2.88,
     "resume_margin": 5.2499204798,
-    "playoff_worthiness_resume_margin": 17.609920479800074,
-    "playoff_worthiness_rank": 12
+    "playoff_worthiness_resume_margin": 22.8999204798009,
+    "playoff_worthiness_rank": 4
   },
   {
     "team_id": "153",
@@ -1265,8 +1265,8 @@
     "forecasted_wins": 4.0,
     "sos": 9.52,
     "resume_margin": 6.3825363428,
-    "playoff_worthiness_resume_margin": 15.032536342799787,
-    "playoff_worthiness_rank": 19
+    "playoff_worthiness_resume_margin": 16.492536342799845,
+    "playoff_worthiness_rank": 14
   },
   {
     "team_id": "2305",
@@ -1327,8 +1327,8 @@
     "forecasted_wins": 4.0,
     "sos": 8.44,
     "resume_margin": 4.9274533216,
-    "playoff_worthiness_resume_margin": 14.927453321599787,
-    "playoff_worthiness_rank": 19
+    "playoff_worthiness_resume_margin": 15.767453321599769,
+    "playoff_worthiness_rank": 15
   },
   {
     "team_id": "228",
@@ -1358,8 +1358,8 @@
     "forecasted_wins": 8.0,
     "sos": 2.61,
     "resume_margin": 7.3335348202,
-    "playoff_worthiness_resume_margin": 14.463534820199786,
-    "playoff_worthiness_rank": 20
+    "playoff_worthiness_resume_margin": 19.223534820200257,
+    "playoff_worthiness_rank": 8
   },
   {
     "team_id": "326",
@@ -1420,8 +1420,8 @@
     "forecasted_wins": 5.0,
     "sos": 7.19,
     "resume_margin": 6.6591578177,
-    "playoff_worthiness_resume_margin": 14.119157817699787,
-    "playoff_worthiness_rank": 20
+    "playoff_worthiness_resume_margin": 16.689157817699854,
+    "playoff_worthiness_rank": 14
   },
   {
     "team_id": "2567",
@@ -1451,8 +1451,8 @@
     "forecasted_wins": 7.0,
     "sos": 1.0,
     "resume_margin": 1.9438461307,
-    "playoff_worthiness_resume_margin": 14.103846130699788,
-    "playoff_worthiness_rank": 20
+    "playoff_worthiness_resume_margin": 15.91384613069975,
+    "playoff_worthiness_rank": 15
   },
   {
     "team_id": "356",
@@ -1482,8 +1482,8 @@
     "forecasted_wins": 6.0,
     "sos": 4.61,
     "resume_margin": 4.9770265519,
-    "playoff_worthiness_resume_margin": 13.857026551899787,
-    "playoff_worthiness_rank": 20
+    "playoff_worthiness_resume_margin": 15.14702655189976,
+    "playoff_worthiness_rank": 18
   },
   {
     "team_id": "2335",
@@ -1517,8 +1517,8 @@
     "forecasted_wins": 11.96,
     "sos": -12.79,
     "resume_margin": -1.9350640613,
-    "playoff_worthiness_resume_margin": 13.634935938699787,
-    "playoff_worthiness_rank": 21
+    "playoff_worthiness_resume_margin": 26.44493593870137,
+    "playoff_worthiness_rank": 1
   },
   {
     "team_id": "66",
@@ -1548,8 +1548,8 @@
     "forecasted_wins": 6.0,
     "sos": 4.48,
     "resume_margin": 5.2213081272,
-    "playoff_worthiness_resume_margin": 13.591308127199788,
-    "playoff_worthiness_rank": 21
+    "playoff_worthiness_resume_margin": 16.20130812719977,
+    "playoff_worthiness_rank": 15
   },
   {
     "team_id": "167",
@@ -1583,8 +1583,8 @@
     "forecasted_wins": 10.65,
     "sos": -7.37,
     "resume_margin": 0.302797441,
-    "playoff_worthiness_resume_margin": 13.572797440999787,
-    "playoff_worthiness_rank": 21
+    "playoff_worthiness_resume_margin": 22.462797441000745,
+    "playoff_worthiness_rank": 4
   },
   {
     "team_id": "9",
@@ -1614,8 +1614,8 @@
     "forecasted_wins": 6.0,
     "sos": 3.93,
     "resume_margin": 4.5929809956,
-    "playoff_worthiness_resume_margin": 12.732980995599787,
-    "playoff_worthiness_rank": 22
+    "playoff_worthiness_resume_margin": 14.682980995599745,
+    "playoff_worthiness_rank": 19
   },
   {
     "team_id": "258",
@@ -1645,8 +1645,8 @@
     "forecasted_wins": 7.0,
     "sos": -0.75,
     "resume_margin": 0.832177234,
-    "playoff_worthiness_resume_margin": 12.202177233999787,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 12.402177233999783,
+    "playoff_worthiness_rank": 25
   },
   {
     "team_id": "130",
@@ -1676,8 +1676,8 @@
     "forecasted_wins": 5.0,
     "sos": 3.78,
     "resume_margin": 2.0494840513,
-    "playoff_worthiness_resume_margin": 12.049484051299787,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 13.179484051299763,
+    "playoff_worthiness_rank": 21
   },
   {
     "team_id": "38",
@@ -1707,8 +1707,8 @@
     "forecasted_wins": 5.0,
     "sos": 4.34,
     "resume_margin": 2.9708952367,
-    "playoff_worthiness_resume_margin": 11.620895236699797,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 12.750895236699773,
+    "playoff_worthiness_rank": 22
   },
   {
     "team_id": "204",
@@ -1738,8 +1738,8 @@
     "forecasted_wins": 7.0,
     "sos": -2.34,
     "resume_margin": -2.3452556904,
-    "playoff_worthiness_resume_margin": 11.584744309599797,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 12.42474430959978,
+    "playoff_worthiness_rank": 25
   },
   {
     "team_id": "2116",
@@ -1769,8 +1769,8 @@
     "forecasted_wins": 6.0,
     "sos": 3.03,
     "resume_margin": 3.7415584734,
-    "playoff_worthiness_resume_margin": 11.261558473399804,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 13.181558473399763,
+    "playoff_worthiness_rank": 21
   },
   {
     "team_id": "238",
@@ -1800,8 +1800,8 @@
     "forecasted_wins": 4.0,
     "sos": 5.06,
     "resume_margin": 2.3400642594,
-    "playoff_worthiness_resume_margin": 10.600064259399819,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 14.630064259399733,
+    "playoff_worthiness_rank": 19
   },
   {
     "team_id": "2132",
@@ -1831,8 +1831,8 @@
     "forecasted_wins": 6.0,
     "sos": 2.18,
     "resume_margin": 4.2422726062,
-    "playoff_worthiness_resume_margin": 10.192272606199827,
-    "playoff_worthiness_rank": 26
+    "playoff_worthiness_resume_margin": 15.742272606199709,
+    "playoff_worthiness_rank": 15
   },
   {
     "team_id": "52",
@@ -1862,8 +1862,8 @@
     "forecasted_wins": 5.0,
     "sos": 1.05,
     "resume_margin": -0.7278871727,
-    "playoff_worthiness_resume_margin": 9.872112827299834,
-    "playoff_worthiness_rank": 29
+    "playoff_worthiness_resume_margin": 11.542112827299798,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "277",
@@ -1893,8 +1893,8 @@
     "forecasted_wins": 5.0,
     "sos": 3.18,
     "resume_margin": 2.3874462299,
-    "playoff_worthiness_resume_margin": 9.807446229899837,
-    "playoff_worthiness_rank": 29
+    "playoff_worthiness_resume_margin": 12.47744622989978,
+    "playoff_worthiness_rank": 25
   },
   {
     "team_id": "249",
@@ -1924,8 +1924,8 @@
     "forecasted_wins": 8.44,
     "sos": -4.42,
     "resume_margin": -1.4207801562,
-    "playoff_worthiness_resume_margin": 9.61921984379984,
-    "playoff_worthiness_rank": 29
+    "playoff_worthiness_resume_margin": 14.579219843799734,
+    "playoff_worthiness_rank": 19
   },
   {
     "team_id": "290",
@@ -1955,8 +1955,8 @@
     "forecasted_wins": 8.75,
     "sos": -7.22,
     "resume_margin": -5.5979542303,
-    "playoff_worthiness_resume_margin": 9.59204576969984,
-    "playoff_worthiness_rank": 29
+    "playoff_worthiness_resume_margin": 11.812045769699793,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "2636",
@@ -1990,8 +1990,8 @@
     "forecasted_wins": 10.56,
     "sos": -5.31,
     "resume_margin": 4.6977650048,
-    "playoff_worthiness_resume_margin": 9.387765004799846,
-    "playoff_worthiness_rank": 29
+    "playoff_worthiness_resume_margin": 24.35776500480101,
+    "playoff_worthiness_rank": 2
   },
   {
     "team_id": "221",
@@ -2021,7 +2021,7 @@
     "forecasted_wins": 6.0,
     "sos": -2.39,
     "resume_margin": -2.7447411774,
-    "playoff_worthiness_resume_margin": 9.005258822599854,
+    "playoff_worthiness_resume_margin": 9.505258822599844,
     "playoff_worthiness_rank": 29
   },
   {
@@ -2052,8 +2052,8 @@
     "forecasted_wins": 9.0,
     "sos": -9.69,
     "resume_margin": -5.1714851908,
-    "playoff_worthiness_resume_margin": 8.758514809199859,
-    "playoff_worthiness_rank": 30
+    "playoff_worthiness_resume_margin": 15.108514809199724,
+    "playoff_worthiness_rank": 18
   },
   {
     "team_id": "2449",
@@ -2083,8 +2083,8 @@
     "forecasted_wins": 10.35,
     "sos": -9.98,
     "resume_margin": -1.6928850976,
-    "playoff_worthiness_resume_margin": 8.307114902399869,
-    "playoff_worthiness_rank": 30
+    "playoff_worthiness_resume_margin": 21.057114902400496,
+    "playoff_worthiness_rank": 5
   },
   {
     "team_id": "127",
@@ -2114,8 +2114,8 @@
     "forecasted_wins": 4.0,
     "sos": 2.32,
     "resume_margin": -1.2098157326,
-    "playoff_worthiness_resume_margin": 7.950184267399876,
-    "playoff_worthiness_rank": 30
+    "playoff_worthiness_resume_margin": 10.220184267399828,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "183",
@@ -2145,7 +2145,7 @@
     "forecasted_wins": 5.0,
     "sos": -0.11,
     "resume_margin": -1.9988743155,
-    "playoff_worthiness_resume_margin": 7.901125684499876,
+    "playoff_worthiness_resume_margin": 8.501125684499863,
     "playoff_worthiness_rank": 30
   },
   {
@@ -2176,8 +2176,8 @@
     "forecasted_wins": 7.0,
     "sos": -6.22,
     "resume_margin": -5.6678963905,
-    "playoff_worthiness_resume_margin": 7.702103609499876,
-    "playoff_worthiness_rank": 31
+    "playoff_worthiness_resume_margin": 8.552103609499857,
+    "playoff_worthiness_rank": 30
   },
   {
     "team_id": "2509",
@@ -2207,8 +2207,8 @@
     "forecasted_wins": 3.0,
     "sos": 3.75,
     "resume_margin": -1.769368371,
-    "playoff_worthiness_resume_margin": 7.550631628999875,
-    "playoff_worthiness_rank": 31
+    "playoff_worthiness_resume_margin": 10.740631628999807,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "135",
@@ -2238,8 +2238,8 @@
     "forecasted_wins": 6.0,
     "sos": 2.05,
     "resume_margin": 5.621042996,
-    "playoff_worthiness_resume_margin": 7.341042995999875,
-    "playoff_worthiness_rank": 31
+    "playoff_worthiness_resume_margin": 14.751042995999718,
+    "playoff_worthiness_rank": 19
   },
   {
     "team_id": "235",
@@ -2269,8 +2269,8 @@
     "forecasted_wins": 8.0,
     "sos": -9.98,
     "resume_margin": -7.6914351634,
-    "playoff_worthiness_resume_margin": 7.008564836599875,
-    "playoff_worthiness_rank": 32
+    "playoff_worthiness_resume_margin": 10.10856483659981,
+    "playoff_worthiness_rank": 27
   },
   {
     "team_id": "2005",
@@ -2300,8 +2300,8 @@
     "forecasted_wins": 9.0,
     "sos": -9.51,
     "resume_margin": -3.5055067422,
-    "playoff_worthiness_resume_margin": 6.744493257799875,
-    "playoff_worthiness_rank": 32
+    "playoff_worthiness_resume_margin": 15.354493257799692,
+    "playoff_worthiness_rank": 17
   },
   {
     "team_id": "2306",
@@ -2331,7 +2331,7 @@
     "forecasted_wins": 4.0,
     "sos": 0.16,
     "resume_margin": -3.2939804928,
-    "playoff_worthiness_resume_margin": 6.706019507199875,
+    "playoff_worthiness_resume_margin": 7.086019507199867,
     "playoff_worthiness_rank": 32
   },
   {
@@ -2362,8 +2362,8 @@
     "forecasted_wins": 4.0,
     "sos": 0.14,
     "resume_margin": -3.6098024711,
-    "playoff_worthiness_resume_margin": 6.390197528899876,
-    "playoff_worthiness_rank": 34
+    "playoff_worthiness_resume_margin": 8.52019752889983,
+    "playoff_worthiness_rank": 30
   },
   {
     "team_id": "259",
@@ -2393,8 +2393,8 @@
     "forecasted_wins": 6.0,
     "sos": -3.8,
     "resume_margin": -3.9381629405,
-    "playoff_worthiness_resume_margin": 6.051837059499875,
-    "playoff_worthiness_rank": 36
+    "playoff_worthiness_resume_margin": 8.421837059499826,
+    "playoff_worthiness_rank": 30
   },
   {
     "team_id": "2348",
@@ -2428,8 +2428,8 @@
     "forecasted_wins": 9.25,
     "sos": -8.24,
     "resume_margin": -2.1645063897,
-    "playoff_worthiness_resume_margin": 5.475493610299876,
-    "playoff_worthiness_rank": 38
+    "playoff_worthiness_resume_margin": 20.245493610300315,
+    "playoff_worthiness_rank": 7
   },
   {
     "team_id": "24",
@@ -2459,8 +2459,8 @@
     "forecasted_wins": 7.0,
     "sos": -2.07,
     "resume_margin": 5.446923524,
-    "playoff_worthiness_resume_margin": 5.4469235239998754,
-    "playoff_worthiness_rank": 38
+    "playoff_worthiness_resume_margin": 18.846923524000097,
+    "playoff_worthiness_rank": 8
   },
   {
     "team_id": "152",
@@ -2490,8 +2490,8 @@
     "forecasted_wins": 5.0,
     "sos": -1.89,
     "resume_margin": -3.0336630828,
-    "playoff_worthiness_resume_margin": 5.336336917199875,
-    "playoff_worthiness_rank": 39
+    "playoff_worthiness_resume_margin": 8.266336917199814,
+    "playoff_worthiness_rank": 30
   },
   {
     "team_id": "328",
@@ -2521,8 +2521,8 @@
     "forecasted_wins": 5.0,
     "sos": -4.54,
     "resume_margin": -4.0292861407,
-    "playoff_worthiness_resume_margin": 4.880713859299876,
-    "playoff_worthiness_rank": 43
+    "playoff_worthiness_resume_margin": 10.910713859299747,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "59",
@@ -2552,8 +2552,8 @@
     "forecasted_wins": 3.0,
     "sos": 0.05,
     "resume_margin": -5.6752544468,
-    "playoff_worthiness_resume_margin": 3.9647455531998754,
-    "playoff_worthiness_rank": 47
+    "playoff_worthiness_resume_margin": 6.544745553199821,
+    "playoff_worthiness_rank": 34
   },
   {
     "team_id": "41",
@@ -2583,8 +2583,8 @@
     "forecasted_wins": 7.0,
     "sos": -9.6,
     "resume_margin": -8.3730908483,
-    "playoff_worthiness_resume_margin": 3.8969091516998753,
-    "playoff_worthiness_rank": 47
+    "playoff_worthiness_resume_margin": 4.506909151699863,
+    "playoff_worthiness_rank": 45
   },
   {
     "team_id": "2226",
@@ -2614,8 +2614,8 @@
     "forecasted_wins": 8.0,
     "sos": -8.49,
     "resume_margin": -4.1812775925,
-    "playoff_worthiness_resume_margin": 3.828722407499875,
-    "playoff_worthiness_rank": 47
+    "playoff_worthiness_resume_margin": 12.878722407499684,
+    "playoff_worthiness_rank": 21
   },
   {
     "team_id": "103",
@@ -2645,8 +2645,8 @@
     "forecasted_wins": 5.0,
     "sos": -2.68,
     "resume_margin": -3.5710900457,
-    "playoff_worthiness_resume_margin": 3.798909954299875,
-    "playoff_worthiness_rank": 47
+    "playoff_worthiness_resume_margin": 8.918909954299767,
+    "playoff_worthiness_rank": 29
   },
   {
     "team_id": "278",
@@ -2676,8 +2676,8 @@
     "forecasted_wins": 6.0,
     "sos": -6.64,
     "resume_margin": -6.6453549968,
-    "playoff_worthiness_resume_margin": 3.354645003199875,
-    "playoff_worthiness_rank": 48
+    "playoff_worthiness_resume_margin": 6.544645003199808,
+    "playoff_worthiness_rank": 34
   },
   {
     "team_id": "2649",
@@ -2707,8 +2707,8 @@
     "forecasted_wins": 10.67,
     "sos": -15.16,
     "resume_margin": -6.9752241725,
-    "playoff_worthiness_resume_margin": 3.334775827499875,
-    "playoff_worthiness_rank": 48
+    "playoff_worthiness_resume_margin": 20.57477582750032,
+    "playoff_worthiness_rank": 7
   },
   {
     "team_id": "2426",
@@ -2738,8 +2738,8 @@
     "forecasted_wins": 5.61,
     "sos": -6.96,
     "resume_margin": -7.8513416396,
-    "playoff_worthiness_resume_margin": 3.238658360399875,
-    "playoff_worthiness_rank": 49
+    "playoff_worthiness_resume_margin": 4.928658360399839,
+    "playoff_worthiness_rank": 42
   },
   {
     "team_id": "2439",
@@ -2769,8 +2769,8 @@
     "forecasted_wins": 8.0,
     "sos": -9.3,
     "resume_margin": -5.0918107923,
-    "playoff_worthiness_resume_margin": 2.7881892076998755,
-    "playoff_worthiness_rank": 50
+    "playoff_worthiness_resume_margin": 10.59818920769971,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "309",
@@ -2800,8 +2800,8 @@
     "forecasted_wins": 9.0,
     "sos": -14.22,
     "resume_margin": -8.2471505755,
-    "playoff_worthiness_resume_margin": 1.9628494244998744,
-    "playoff_worthiness_rank": 54
+    "playoff_worthiness_resume_margin": 17.24284942449977,
+    "playoff_worthiness_rank": 13
   },
   {
     "team_id": "2711",
@@ -2831,8 +2831,8 @@
     "forecasted_wins": 9.0,
     "sos": -12.54,
     "resume_margin": -5.6871165242,
-    "playoff_worthiness_resume_margin": 1.4928834757998635,
-    "playoff_worthiness_rank": 56
+    "playoff_worthiness_resume_margin": 15.542883475799576,
+    "playoff_worthiness_rank": 16
   },
   {
     "team_id": "349",
@@ -2862,8 +2862,8 @@
     "forecasted_wins": 6.39,
     "sos": -10.39,
     "resume_margin": -9.5027294942,
-    "playoff_worthiness_resume_margin": 0.4972705057998416,
-    "playoff_worthiness_rank": 57
+    "playoff_worthiness_resume_margin": 3.587270505799809,
+    "playoff_worthiness_rank": 48
   },
   {
     "team_id": "55",
@@ -2893,8 +2893,8 @@
     "forecasted_wins": 9.04,
     "sos": -12.76,
     "resume_margin": -7.930208105,
-    "playoff_worthiness_resume_margin": 0.43979189499984156,
-    "playoff_worthiness_rank": 57
+    "playoff_worthiness_resume_margin": 14.36979189499958,
+    "playoff_worthiness_rank": 20
   },
   {
     "team_id": "164",
@@ -2924,8 +2924,8 @@
     "forecasted_wins": 3.0,
     "sos": -4.03,
     "resume_margin": -8.5270881858,
-    "playoff_worthiness_resume_margin": -0.857088185800188,
-    "playoff_worthiness_rank": 59
+    "playoff_worthiness_resume_margin": 5.332911814199743,
+    "playoff_worthiness_rank": 39
   },
   {
     "team_id": "21",
@@ -2955,8 +2955,8 @@
     "forecasted_wins": 6.04,
     "sos": -6.86,
     "resume_margin": -5.5716188962,
-    "playoff_worthiness_resume_margin": -0.9016188962001892,
-    "playoff_worthiness_rank": 59
+    "playoff_worthiness_resume_margin": 7.448381103799697,
+    "playoff_worthiness_rank": 31
   },
   {
     "team_id": "25",
@@ -2986,8 +2986,8 @@
     "forecasted_wins": 4.0,
     "sos": -3.74,
     "resume_margin": -5.5069578353,
-    "playoff_worthiness_resume_margin": -1.3869578353002,
-    "playoff_worthiness_rank": 61
+    "playoff_worthiness_resume_margin": 4.803042164699743,
+    "playoff_worthiness_rank": 43
   },
   {
     "team_id": "58",
@@ -3017,8 +3017,8 @@
     "forecasted_wins": 7.0,
     "sos": -13.52,
     "resume_margin": -11.5478902743,
-    "playoff_worthiness_resume_margin": -1.5478902743002032,
-    "playoff_worthiness_rank": 62
+    "playoff_worthiness_resume_margin": 1.9121097256997994,
+    "playoff_worthiness_rank": 55
   },
   {
     "team_id": "2084",
@@ -3052,8 +3052,8 @@
     "forecasted_wins": 9.33,
     "sos": -14.71,
     "resume_margin": -8.4353765518,
-    "playoff_worthiness_resume_margin": -1.6553765518002053,
-    "playoff_worthiness_rank": 62
+    "playoff_worthiness_resume_margin": 15.634623448199507,
+    "playoff_worthiness_rank": 15
   },
   {
     "team_id": "2440",
@@ -3083,8 +3083,8 @@
     "forecasted_wins": 5.0,
     "sos": -12.58,
     "resume_margin": -12.791126504,
-    "playoff_worthiness_resume_margin": -1.8311265040002096,
-    "playoff_worthiness_rank": 64
+    "playoff_worthiness_resume_margin": 2.3188734959997865,
+    "playoff_worthiness_rank": 53
   },
   {
     "team_id": "193",
@@ -3114,8 +3114,8 @@
     "forecasted_wins": 8.0,
     "sos": -14.09,
     "resume_margin": -9.549416627,
-    "playoff_worthiness_resume_margin": -2.1294166270002126,
-    "playoff_worthiness_rank": 67
+    "playoff_worthiness_resume_margin": 8.420583372999651,
+    "playoff_worthiness_rank": 30
   },
   {
     "team_id": "5",
@@ -3145,8 +3145,8 @@
     "forecasted_wins": 6.0,
     "sos": -11.55,
     "resume_margin": -10.9235841675,
-    "playoff_worthiness_resume_margin": -2.5635841675002133,
-    "playoff_worthiness_rank": 69
+    "playoff_worthiness_resume_margin": 2.3864158324997695,
+    "playoff_worthiness_rank": 52
   },
   {
     "team_id": "2247",
@@ -3207,8 +3207,8 @@
     "forecasted_wins": 7.0,
     "sos": -13.08,
     "resume_margin": -10.4016419036,
-    "playoff_worthiness_resume_margin": -3.071641903600213,
-    "playoff_worthiness_rank": 71
+    "playoff_worthiness_resume_margin": 3.4383580963997367,
+    "playoff_worthiness_rank": 48
   },
   {
     "team_id": "265",
@@ -3238,8 +3238,8 @@
     "forecasted_wins": 3.0,
     "sos": -7.69,
     "resume_margin": -13.3078741054,
-    "playoff_worthiness_resume_margin": -3.307874105400213,
-    "playoff_worthiness_rank": 72
+    "playoff_worthiness_resume_margin": 0.212125894599761,
+    "playoff_worthiness_rank": 58
   },
   {
     "team_id": "338",
@@ -3269,8 +3269,8 @@
     "forecasted_wins": 6.0,
     "sos": -14.56,
     "resume_margin": -14.6626607855,
-    "playoff_worthiness_resume_margin": -3.4726607855002136,
-    "playoff_worthiness_rank": 72
+    "playoff_worthiness_resume_margin": -1.4726607855002445,
+    "playoff_worthiness_rank": 62
   },
   {
     "team_id": "48",
@@ -3300,8 +3300,8 @@
     "forecasted_wins": 6.0,
     "sos": -13.81,
     "resume_margin": -13.6572073033,
-    "playoff_worthiness_resume_margin": -3.657207303300213,
-    "playoff_worthiness_rank": 75
+    "playoff_worthiness_resume_margin": 0.38279269669975363,
+    "playoff_worthiness_rank": 57
   },
   {
     "team_id": "6",
@@ -3331,8 +3331,8 @@
     "forecasted_wins": 7.0,
     "sos": -15.45,
     "resume_margin": -13.7395513238,
-    "playoff_worthiness_resume_margin": -3.739551323800214,
-    "playoff_worthiness_rank": 75
+    "playoff_worthiness_resume_margin": 3.0304486761997302,
+    "playoff_worthiness_rank": 49
   },
   {
     "team_id": "151",
@@ -3362,8 +3362,8 @@
     "forecasted_wins": 7.0,
     "sos": -14.41,
     "resume_margin": -12.1170098557,
-    "playoff_worthiness_resume_margin": -3.797009855700214,
-    "playoff_worthiness_rank": 75
+    "playoff_worthiness_resume_margin": 6.042990144299665,
+    "playoff_worthiness_rank": 36
   },
   {
     "team_id": "2655",
@@ -3393,8 +3393,8 @@
     "forecasted_wins": 6.0,
     "sos": -10.19,
     "resume_margin": -8.5132338392,
-    "playoff_worthiness_resume_margin": -4.333233839200213,
-    "playoff_worthiness_rank": 78
+    "playoff_worthiness_resume_margin": 2.706766160799725,
+    "playoff_worthiness_rank": 50
   },
   {
     "team_id": "2229",
@@ -3455,8 +3455,8 @@
     "forecasted_wins": 6.0,
     "sos": -15.75,
     "resume_margin": -16.0989158684,
-    "playoff_worthiness_resume_margin": -4.8289158684002125,
-    "playoff_worthiness_rank": 78
+    "playoff_worthiness_resume_margin": 0.16108413159972906,
+    "playoff_worthiness_rank": 58
   },
   {
     "team_id": "195",
@@ -3486,8 +3486,8 @@
     "forecasted_wins": 8.0,
     "sos": -17.46,
     "resume_margin": -13.1717123848,
-    "playoff_worthiness_resume_margin": -5.091712384800212,
-    "playoff_worthiness_rank": 78
+    "playoff_worthiness_resume_margin": 10.25828761519955,
+    "playoff_worthiness_rank": 26
   },
   {
     "team_id": "2393",
@@ -3517,8 +3517,8 @@
     "forecasted_wins": 7.0,
     "sos": -15.51,
     "resume_margin": -12.7382454912,
-    "playoff_worthiness_resume_margin": -5.848245491200213,
-    "playoff_worthiness_rank": 86
+    "playoff_worthiness_resume_margin": 4.931754508799646,
+    "playoff_worthiness_rank": 42
   },
   {
     "team_id": "23",
@@ -3548,8 +3548,8 @@
     "forecasted_wins": 5.0,
     "sos": -13.71,
     "resume_margin": -16.0020469196,
-    "playoff_worthiness_resume_margin": -5.902046919600213,
-    "playoff_worthiness_rank": 86
+    "playoff_worthiness_resume_margin": -4.65204691960024,
+    "playoff_worthiness_rank": 78
   },
   {
     "team_id": "98",
@@ -3579,8 +3579,8 @@
     "forecasted_wins": 4.0,
     "sos": -15.12,
     "resume_margin": -19.4961622233,
-    "playoff_worthiness_resume_margin": -7.126162223300014,
-    "playoff_worthiness_rank": 88
+    "playoff_worthiness_resume_margin": -5.966162223300039,
+    "playoff_worthiness_rank": 86
   },
   {
     "team_id": "36",
@@ -3610,8 +3610,8 @@
     "forecasted_wins": 3.0,
     "sos": -9.2,
     "resume_margin": -12.9095652906,
-    "playoff_worthiness_resume_margin": -7.589565290599932,
-    "playoff_worthiness_rank": 88
+    "playoff_worthiness_resume_margin": 0.030434709399950695,
+    "playoff_worthiness_rank": 58
   },
   {
     "team_id": "62",
@@ -3641,8 +3641,8 @@
     "forecasted_wins": 4.0,
     "sos": -14.8,
     "resume_margin": -18.7177552277,
-    "playoff_worthiness_resume_margin": -7.647755227699921,
-    "playoff_worthiness_rank": 88
+    "playoff_worthiness_resume_margin": -6.127755227699954,
+    "playoff_worthiness_rank": 86
   },
   {
     "team_id": "242",
@@ -3703,8 +3703,8 @@
     "forecasted_wins": 5.0,
     "sos": -16.06,
     "resume_margin": -17.9971152019,
-    "playoff_worthiness_resume_margin": -8.077115201899845,
-    "playoff_worthiness_rank": 91
+    "playoff_worthiness_resume_margin": -4.387115201899924,
+    "playoff_worthiness_rank": 78
   },
   {
     "team_id": "2026",
@@ -3734,8 +3734,8 @@
     "forecasted_wins": 7.0,
     "sos": -16.76,
     "resume_margin": -13.0631179683,
-    "playoff_worthiness_resume_margin": -8.133117968299834,
-    "playoff_worthiness_rank": 91
+    "playoff_worthiness_resume_margin": 1.8968820317000388,
+    "playoff_worthiness_rank": 55
   },
   {
     "team_id": "276",
@@ -3765,8 +3765,8 @@
     "forecasted_wins": 7.0,
     "sos": -17.42,
     "resume_margin": -14.2181891468,
-    "playoff_worthiness_resume_margin": -8.44818914679978,
-    "playoff_worthiness_rank": 94
+    "playoff_worthiness_resume_margin": 5.181810853200018,
+    "playoff_worthiness_rank": 41
   },
   {
     "team_id": "218",
@@ -3796,8 +3796,8 @@
     "forecasted_wins": 3.0,
     "sos": -13.95,
     "resume_margin": -19.850925204,
-    "playoff_worthiness_resume_margin": -8.740925203999726,
-    "playoff_worthiness_rank": 96
+    "playoff_worthiness_resume_margin": -8.230925203999737,
+    "playoff_worthiness_rank": 91
   },
   {
     "team_id": "324",
@@ -3827,8 +3827,8 @@
     "forecasted_wins": 4.0,
     "sos": -14.65,
     "resume_margin": -18.2599159003,
-    "playoff_worthiness_resume_margin": -8.789915900299718,
-    "playoff_worthiness_rank": 96
+    "playoff_worthiness_resume_margin": -4.9599159002998,
+    "playoff_worthiness_rank": 78
   },
   {
     "team_id": "2653",
@@ -3858,8 +3858,8 @@
     "forecasted_wins": 4.0,
     "sos": -16.09,
     "resume_margin": -19.6047649059,
-    "playoff_worthiness_resume_margin": -9.604764905899575,
-    "playoff_worthiness_rank": 98
+    "playoff_worthiness_resume_margin": -4.7147649058996794,
+    "playoff_worthiness_rank": 78
   },
   {
     "team_id": "113",
@@ -3889,8 +3889,8 @@
     "forecasted_wins": 6.0,
     "sos": -20.92,
     "resume_margin": -21.014200578,
-    "playoff_worthiness_resume_margin": -11.014200577999324,
-    "playoff_worthiness_rank": 100
+    "playoff_worthiness_resume_margin": -5.514200577999441,
+    "playoff_worthiness_rank": 81
   },
   {
     "team_id": "189",
@@ -3920,8 +3920,8 @@
     "forecasted_wins": 3.0,
     "sos": -18.81,
     "resume_margin": -22.5625786009,
-    "playoff_worthiness_resume_margin": -12.002578600899149,
-    "playoff_worthiness_rank": 101
+    "playoff_worthiness_resume_margin": -7.102578600899253,
+    "playoff_worthiness_rank": 88
   },
   {
     "team_id": "2572",
@@ -3951,8 +3951,8 @@
     "forecasted_wins": 4.0,
     "sos": -16.79,
     "resume_margin": -19.8248451026,
-    "playoff_worthiness_resume_margin": -12.144845102599124,
-    "playoff_worthiness_rank": 102
+    "playoff_worthiness_resume_margin": -7.794845102599217,
+    "playoff_worthiness_rank": 89
   },
   {
     "team_id": "2623",
@@ -3982,8 +3982,8 @@
     "forecasted_wins": 4.0,
     "sos": -17.67,
     "resume_margin": -20.6063338042,
-    "playoff_worthiness_resume_margin": -12.656333804199031,
-    "playoff_worthiness_rank": 102
+    "playoff_worthiness_resume_margin": -6.406333804199164,
+    "playoff_worthiness_rank": 86
   },
   {
     "team_id": "166",
@@ -4013,8 +4013,8 @@
     "forecasted_wins": 3.0,
     "sos": -16.98,
     "resume_margin": -22.9405492884,
-    "playoff_worthiness_resume_margin": -13.080549288398956,
-    "playoff_worthiness_rank": 106
+    "playoff_worthiness_resume_margin": -11.000549288399,
+    "playoff_worthiness_rank": 100
   },
   {
     "team_id": "2429",
@@ -4044,8 +4044,8 @@
     "forecasted_wins": 1.0,
     "sos": -14.68,
     "resume_margin": -23.1012333039,
-    "playoff_worthiness_resume_margin": -13.251233303898927,
-    "playoff_worthiness_rank": 107
+    "playoff_worthiness_resume_margin": -10.28123330389899,
+    "playoff_worthiness_rank": 98
   },
   {
     "team_id": "2199",
@@ -4075,8 +4075,8 @@
     "forecasted_wins": 5.0,
     "sos": -19.71,
     "resume_margin": -20.2246700852,
-    "playoff_worthiness_resume_margin": -13.384670085198902,
-    "playoff_worthiness_rank": 108
+    "playoff_worthiness_resume_margin": -6.0446700851990585,
+    "playoff_worthiness_rank": 86
   },
   {
     "team_id": "295",
@@ -4106,8 +4106,8 @@
     "forecasted_wins": 3.0,
     "sos": -16.59,
     "resume_margin": -21.903079292,
-    "playoff_worthiness_resume_margin": -13.563079291998871,
-    "playoff_worthiness_rank": 108
+    "playoff_worthiness_resume_margin": -9.133079291998966,
+    "playoff_worthiness_rank": 96
   },
   {
     "team_id": "2459",
@@ -4137,8 +4137,8 @@
     "forecasted_wins": 1.0,
     "sos": -16.42,
     "resume_margin": -25.0302950894,
-    "playoff_worthiness_resume_margin": -13.640295089398855,
-    "playoff_worthiness_rank": 108
+    "playoff_worthiness_resume_margin": -9.880295089398935,
+    "playoff_worthiness_rank": 98
   },
   {
     "team_id": "2050",
@@ -4168,8 +4168,8 @@
     "forecasted_wins": 3.0,
     "sos": -18.7,
     "resume_margin": -24.5116178663,
-    "playoff_worthiness_resume_margin": -13.881617866298814,
-    "playoff_worthiness_rank": 110
+    "playoff_worthiness_resume_margin": -11.031617866298875,
+    "playoff_worthiness_rank": 100
   },
   {
     "team_id": "2309",
@@ -4199,8 +4199,8 @@
     "forecasted_wins": 3.0,
     "sos": -21.1,
     "resume_margin": -27.1833548687,
-    "playoff_worthiness_resume_margin": -16.003354868698437,
-    "playoff_worthiness_rank": 113
+    "playoff_worthiness_resume_margin": -13.793354868698485,
+    "playoff_worthiness_rank": 110
   },
   {
     "team_id": "2534",
@@ -4261,8 +4261,8 @@
     "forecasted_wins": 2.0,
     "sos": -18.18,
     "resume_margin": -22.7060499142,
-    "playoff_worthiness_resume_margin": -16.656049914198437,
-    "playoff_worthiness_rank": 114
+    "playoff_worthiness_resume_margin": -11.266049914198437,
+    "playoff_worthiness_rank": 100
   },
   {
     "team_id": "2006",
@@ -4292,8 +4292,8 @@
     "forecasted_wins": 2.0,
     "sos": -19.19,
     "resume_margin": -27.3465131119,
-    "playoff_worthiness_resume_margin": -17.346513111898435,
-    "playoff_worthiness_rank": 114
+    "playoff_worthiness_resume_margin": -14.446513111898259,
+    "playoff_worthiness_rank": 111
   },
   {
     "team_id": "2638",
@@ -4323,8 +4323,8 @@
     "forecasted_wins": 1.0,
     "sos": -17.6,
     "resume_margin": -28.4885609006,
-    "playoff_worthiness_resume_margin": -17.918560900598436,
-    "playoff_worthiness_rank": 116
+    "playoff_worthiness_resume_margin": -12.318560900598216,
+    "playoff_worthiness_rank": 102
   },
   {
     "team_id": "16",
@@ -4354,7 +4354,7 @@
     "forecasted_wins": 2.0,
     "sos": -22.14,
     "resume_margin": -30.8281124245,
-    "playoff_worthiness_resume_margin": -21.558112424498436,
-    "playoff_worthiness_rank": 127
+    "playoff_worthiness_resume_margin": -17.68811242449783,
+    "playoff_worthiness_rank": 115
   }
 ]
