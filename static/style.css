@@ -1529,3 +1529,91 @@ table.data-table.compact-table { font-size: 0.85rem; }
   font-size: 1.25rem;
   margin: 0.5rem 0 0;
 }
+
+.viz-hero h1 {
+  margin-bottom: 0.35rem;
+}
+
+.viz-panel-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.viz-panel-desc {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 52rem;
+}
+
+.viz-chart-wrap {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+.viz-chart-wrap--tall {
+  height: 440px;
+}
+
+.viz-chart-wrap--equity {
+  height: auto;
+  min-height: 160px;
+}
+
+.viz-timeline-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 1rem;
+  max-height: 7.5rem;
+  overflow: auto;
+  padding: 0.25rem 0;
+}
+
+.viz-team-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.viz-team-toggle input {
+  accent-color: var(--accent);
+}
+
+.viz-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.viz-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.viz-equity-charts {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.viz-equity-block h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .viz-equity-charts {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% from 'macros.html' import chart_assets %}
+{% block title %}Charts — CFB Allen Ratings{% endblock %}
+{% block head %}{{ chart_assets() }}{% endblock %}
+{% block content %}
+<div class="viz-hub">
+  <header class="viz-hero">
+    <h1>Interactive Charts</h1>
+    <p class="subtitle">
+      Week {{ week }} · {{ season_year }} season · pick a visualization below
+    </p>
+  </header>
+
+  <form class="filters-toolbar card viz-toolbar" method="get" id="viz-form">
+    <p class="filters-toolbar-label">View</p>
+    <div class="filters filters-toolbar-form">
+      <div class="segmented-field full-width">
+        <span class="filter-field-label">Chart</span>
+        <div class="segmented" role="radiogroup" aria-label="Chart type">
+          <label class="segmented-item">
+            <input type="radio" name="view" value="timeline" {% if view == 'timeline' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Season timeline</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="blend" {% if view == 'blend' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Rating blend</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="equity" {% if view == 'equity' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Conference equity</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="wins" {% if view == 'wins' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Win distribution</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="scatter" {% if view == 'scatter' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Resume vs overall</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="playoff_worthiness" {% if view == 'playoff_worthiness' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Playoff worthiness</span>
+          </label>
+        </div>
+      </div>
+      <label>
+        Week
+        <select name="week" onchange="this.form.submit()">
+          {% for w in weeks %}
+          <option value="{{ w }}" {% if w == week %}selected{% endif %}>Week {{ w }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+  </form>
+
+  <section class="card viz-panel" id="panel-timeline" data-viz-panel="timeline" {% if view != 'timeline' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Top teams — overall margin by week</h2>
+    <p class="viz-panel-desc">Defaults to the top 12 FBS teams by overall rating this week. Toggle teams to compare trajectories.</p>
+    <div class="viz-timeline-toggles" id="timeline-toggles" role="group" aria-label="Teams on chart"></div>
+    <div class="viz-chart-wrap viz-chart-wrap--tall">
+      <canvas id="chart-timeline" aria-label="Season timeline chart"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-blend" data-viz-panel="blend" {% if view != 'blend' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">How preseason fades into the algorithm</h2>
+    <p class="viz-panel-desc">Preseason weight is (10 − min(games, 10)) / 10. Compare one team or the FBS field average by games played.</p>
+    <label class="viz-inline-label">
+      Team
+      <select id="blend-team-select"></select>
+    </label>
+    <div class="viz-chart-wrap">
+      <canvas id="chart-blend" aria-label="Rating blend chart"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-equity" data-viz-panel="equity" {% if view != 'equity' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Conference equity (summed across member teams)</h2>
+    <p class="viz-panel-desc">Totals of title odds, playoff eligibility %, and conference-championship odds % across each conference’s FBS teams.</p>
+    <div class="viz-equity-charts">
+      <div class="viz-equity-block">
+        <h3>National title</h3>
+        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-title-wrap">
+          <canvas id="chart-equity-title"></canvas>
+        </div>
+      </div>
+      <div class="viz-equity-block">
+        <h3>Playoff field</h3>
+        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-playoff-wrap">
+          <canvas id="chart-equity-playoff"></canvas>
+        </div>
+      </div>
+      <div class="viz-equity-block">
+        <h3>Conf championship</h3>
+        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-conf-wrap">
+          <canvas id="chart-equity-conf"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-wins" data-viz-panel="wins" {% if view != 'wins' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Simulated win totals</h2>
+    <p class="viz-panel-desc">Full-season win histogram from season simulations; orange line marks current wins in the record book.</p>
+    <label class="viz-inline-label">
+      Team
+      <select id="wins-team-select"></select>
+    </label>
+    <div class="viz-chart-wrap">
+      <canvas id="chart-wins" aria-label="Win distribution chart"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-scatter" data-viz-panel="scatter" {% if view != 'scatter' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Resume vs overall (this week)</h2>
+    <p class="viz-panel-desc">Point size scales with playoff eligibility %. Diagonal is parity between resume and overall strength.</p>
+    <div class="viz-chart-wrap viz-chart-wrap--tall">
+      <canvas id="chart-scatter" aria-label="Resume versus overall scatter"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-playoff-worthiness" data-viz-panel="playoff_worthiness" {% if view != 'playoff_worthiness' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Hypothetical vs actual resume margin</h2>
+    <p class="viz-panel-desc">Top 40 teams by largest gap between playoff-worthiness resume and current resume rating.</p>
+    <div class="viz-chart-wrap viz-chart-wrap--tall" id="pw-chart-wrap">
+      <canvas id="chart-pw" aria-label="Playoff worthiness comparison"></canvas>
+    </div>
+  </section>
+</div>
+
+<script>
+  window.__VIZ__ = {{ viz_payload | tojson }};
+  window.__VIZ_VIEW__ = {{ view | tojson }};
+</script>
+<script src="{{ url_for('static', filename='viz-hub.js') }}"></script>
+{% endblock %}
