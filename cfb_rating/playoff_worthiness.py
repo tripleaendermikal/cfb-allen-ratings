@@ -32,11 +32,9 @@ def synthetic_quality_wins(
     team_id: str,
     anchor_ids: Sequence[str],
 ) -> list[GameRecord]:
-    """Neutral synthetic wins vs each anchor (skip self)."""
+    """Neutral synthetic wins vs each of the four overall anchors (including self)."""
     synthetic: list[GameRecord] = []
     for opp_id in anchor_ids:
-        if opp_id == team_id:
-            continue
         synthetic.append(
             GameRecord(
                 home_team_id=team_id,

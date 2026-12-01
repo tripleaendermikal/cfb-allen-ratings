@@ -20,11 +20,15 @@ class PlayoffWorthinessTests(unittest.TestCase):
         anchors = overall_anchor_team_ids(team_ids, overall)
         self.assertEqual(anchors, ["1", "4", "8", "12"])
 
-    def test_synthetic_skips_self(self) -> None:
+    def test_synthetic_includes_all_anchors_including_self(self) -> None:
         games = synthetic_quality_wins("4", ["1", "4", "8", "12"])
-        self.assertEqual(len(games), 3)
+        self.assertEqual(len(games), 4)
         self.assertTrue(all(g.neutral_site for g in games))
         self.assertTrue(all(g.home_team_id == "4" and g.home_score > g.away_score for g in games))
+        self.assertCountEqual(
+            [g.away_team_id for g in games],
+            ["1", "4", "8", "12"],
+        )
 
     def test_worthiness_rank_improves_with_quality_wins(self) -> None:
         """Weak resume team moves up when given neutral wins vs top overall anchors."""
