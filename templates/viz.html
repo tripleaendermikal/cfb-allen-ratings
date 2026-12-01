@@ -19,7 +19,19 @@
         <div class="segmented" role="radiogroup" aria-label="Chart type">
           <label class="segmented-item">
             <input type="radio" name="view" value="timeline" {% if view == 'timeline' %}checked{% endif %} onchange="this.form.submit()">
-            <span>Season timeline</span>
+            <span>Overall timeline</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="odds_timeline" {% if view == 'odds_timeline' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Playoff race</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="cutline" {% if view == 'cutline' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Cut line</span>
+          </label>
+          <label class="segmented-item">
+            <input type="radio" name="view" value="movers" {% if view == 'movers' %}checked{% endif %} onchange="this.form.submit()">
+            <span>Rank movers</span>
           </label>
           <label class="segmented-item">
             <input type="radio" name="view" value="scatter" {% if view == 'scatter' %}checked{% endif %} onchange="this.form.submit()">
@@ -44,6 +56,31 @@
     <div class="viz-timeline-toggles" id="timeline-toggles" role="group" aria-label="Teams on chart"></div>
     <div class="viz-chart-wrap viz-chart-wrap--tall">
       <canvas id="chart-timeline" aria-label="Season timeline chart"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-odds-timeline" data-viz-panel="odds_timeline" {% if view != 'odds_timeline' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Playoff race — resume rank by week</h2>
+    <p class="viz-panel-desc">Top 12 teams by current playoff eligibility %. Lower rank is better. Tooltip includes playoff &amp; title % from week {{ viz_payload.odds_timeline.odds_as_of_week }} sims.</p>
+    <div class="viz-timeline-toggles" id="odds-timeline-toggles" role="group" aria-label="Teams on playoff race chart"></div>
+    <div class="viz-chart-wrap viz-chart-wrap--tall">
+      <canvas id="chart-odds-timeline" aria-label="Playoff race timeline"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-cutline" data-viz-panel="cutline" {% if view != 'cutline' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Distance from 12th-best resume</h2>
+    <p class="viz-panel-desc">Bars show resume margin vs the #12 resume team this week (approximate cut line). Positive = ahead of the bubble.</p>
+    <div class="viz-chart-wrap viz-chart-wrap--tall" id="cutline-chart-wrap">
+      <canvas id="chart-cutline" aria-label="Resume cut line chart"></canvas>
+    </div>
+  </section>
+
+  <section class="card viz-panel" id="panel-movers" data-viz-panel="movers" {% if view != 'movers' %}hidden{% endif %}>
+    <h2 class="viz-panel-title">Biggest rank movers vs prior week</h2>
+    <p class="viz-panel-desc">Positive = moved up (better rank). Shows up to 12 gainers and 12 losers among teams with a non-zero change.</p>
+    <div class="viz-chart-wrap viz-chart-wrap--tall" id="movers-chart-wrap">
+      <canvas id="chart-movers" aria-label="Rank movers chart"></canvas>
     </div>
   </section>
 

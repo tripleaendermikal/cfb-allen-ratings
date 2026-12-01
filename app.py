@@ -1577,6 +1577,9 @@ def create_app() -> Flask:
         view_raw = request.args.get("view", "timeline").strip().lower()
         views = (
             "timeline",
+            "odds_timeline",
+            "cutline",
+            "movers",
             "scatter",
         )
         if view_raw not in views:
