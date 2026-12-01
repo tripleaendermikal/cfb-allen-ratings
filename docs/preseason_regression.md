@@ -83,7 +83,7 @@ Output: `data/preseason_2026_backcalc_with_without_coaching.csv`
 
 ---
 
-## Model C (experimental): spend + lags + coaching)
+## Model C (experimental): spend + lags + coaching
 
 Ridge model trained on a pooled panel (targets **2022–2024**, holdout **2025**):
 
