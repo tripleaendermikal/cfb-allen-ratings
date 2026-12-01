@@ -81,6 +81,16 @@ python3 scripts/backcalc_preseason_projection.py --season 2026
 
 Output: `data/preseason_2026_backcalc_with_without_coaching.csv`
 
+### Mean-reversion experiment (not deployed)
+
+Prior-year **surprise** = final `overall_margin` in **T−1** minus what Model B would have predicted for **T−1** (lags **T−5 … T−2**). Test adding `γ × surprise` to Model B (or Model B + coaching); fit `γ` on pooled **2022–2024**, evaluate **2025**.
+
+```bash
+python3 scripts/analyze_preseason_mean_reversion.py
+```
+
+Artifacts: `data/preseason_mean_reversion.json`, `data/preseason_mean_reversion_holdout_2025.csv`. As of the initial run, **γ is small and positive** (slight persistence, not reversion) and **2025 MAE does not improve**—left as analysis only.
+
 ### Coaching changes vs no-coaching Model B (actual YoY)
 
 Compare each HC change year **T** to what Model B would have expected **without** coaching bumps (preseason lags = final margins **T−4 … T−1**):
