@@ -36,7 +36,7 @@
         "fbs_games_played": 1,
         "algorithm_rating": 0.7422104824,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 28.1475943923,
+        "playoff_worthiness_resume_margin": 32.43759439230052,
         "playoff_worthiness_rank": 1
       },
       {
@@ -99,7 +99,7 @@
         "fbs_games_played": 1,
         "algorithm_rating": 0.6528429943,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 30.45253133790109,
+        "playoff_worthiness_resume_margin": 32.47253133790124,
         "playoff_worthiness_rank": 1
       },
       {
@@ -2936,7 +2936,7 @@
         "fbs_games_played": 2,
         "algorithm_rating": 0.6931273395,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 24.621356796399745,
+        "playoff_worthiness_resume_margin": 27.071356796400128,
         "playoff_worthiness_rank": 1
       },
       {
@@ -2999,7 +2999,7 @@
         "fbs_games_played": 2,
         "algorithm_rating": 0.6896494485,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 28.61875279240096,
+        "playoff_worthiness_resume_margin": 30.83875279240131,
         "playoff_worthiness_rank": 1
       },
       {
@@ -5836,7 +5836,7 @@
         "fbs_games_played": 3,
         "algorithm_rating": 0.9535263245,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 23.769180020199606,
+        "playoff_worthiness_resume_margin": 26.389180020200016,
         "playoff_worthiness_rank": 1
       },
       {
@@ -5899,8 +5899,8 @@
         "fbs_games_played": 2,
         "algorithm_rating": 0.3585308882,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 21.649223289200215,
-        "playoff_worthiness_rank": 2
+        "playoff_worthiness_resume_margin": 24.259223289200623,
+        "playoff_worthiness_rank": 1
       },
       {
         "week": 3,
@@ -8736,7 +8736,7 @@
         "fbs_games_played": 4,
         "algorithm_rating": 1.1456068825,
         "rank_delta": 1,
-        "playoff_worthiness_resume_margin": 27.170433809200205,
+        "playoff_worthiness_resume_margin": 30.84043380920078,
         "playoff_worthiness_rank": 1
       },
       {
@@ -8799,7 +8799,7 @@
         "fbs_games_played": 3,
         "algorithm_rating": 0.8775930278,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 28.219093023700694,
+        "playoff_worthiness_resume_margin": 30.93909302370112,
         "playoff_worthiness_rank": 1
       },
       {
@@ -11636,7 +11636,7 @@
         "fbs_games_played": 5,
         "algorithm_rating": 1.397822763,
         "rank_delta": 6,
-        "playoff_worthiness_resume_margin": 29.399378219700328,
+        "playoff_worthiness_resume_margin": 32.57937821970062,
         "playoff_worthiness_rank": 1
       },
       {
@@ -11699,7 +11699,7 @@
         "fbs_games_played": 4,
         "algorithm_rating": 0.9531962158,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 29.417404478200815,
+        "playoff_worthiness_resume_margin": 31.8774044782012,
         "playoff_worthiness_rank": 1
       },
       {
@@ -11783,7 +11783,7 @@
         "fbs_games_played": 4,
         "algorithm_rating": 0.8964717684,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 30.701896062001477,
+        "playoff_worthiness_resume_margin": 31.261896062001565,
         "playoff_worthiness_rank": 1
       },
       {
@@ -14536,8 +14536,8 @@
         "fbs_games_played": 6,
         "algorithm_rating": 1.2388682071,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 27.356254398399813,
-        "playoff_worthiness_rank": 2
+        "playoff_worthiness_resume_margin": 29.13625439840009,
+        "playoff_worthiness_rank": 1
       },
       {
         "week": 6,
@@ -14599,7 +14599,7 @@
         "fbs_games_played": 6,
         "algorithm_rating": 0.919381742,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 26.251387751200348,
+        "playoff_worthiness_resume_margin": 28.331387751200673,
         "playoff_worthiness_rank": 2
       },
       {
@@ -14683,7 +14683,7 @@
         "fbs_games_played": 5,
         "algorithm_rating": 0.8711614761,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 27.777828518401165,
+        "playoff_worthiness_resume_margin": 28.787828518401323,
         "playoff_worthiness_rank": 2
       },
       {
@@ -17436,8 +17436,8 @@
         "fbs_games_played": 6,
         "algorithm_rating": 1.003851368,
         "rank_delta": 8,
-        "playoff_worthiness_resume_margin": 22.01045250829963,
-        "playoff_worthiness_rank": 3
+        "playoff_worthiness_resume_margin": 24.340452508299993,
+        "playoff_worthiness_rank": 1
       },
       {
         "week": 7,
@@ -17499,7 +17499,7 @@
         "fbs_games_played": 7,
         "algorithm_rating": 0.923163059,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 27.665783490400695,
+        "playoff_worthiness_resume_margin": 29.075783490400916,
         "playoff_worthiness_rank": 1
       },
       {
@@ -17583,7 +17583,7 @@
         "fbs_games_played": 6,
         "algorithm_rating": 0.9121469744,
         "rank_delta": 6,
-        "playoff_worthiness_resume_margin": 26.465939810300966,
+        "playoff_worthiness_resume_margin": 27.605939810301145,
         "playoff_worthiness_rank": 1
       },
       {
@@ -20336,8 +20336,8 @@
         "fbs_games_played": 7,
         "algorithm_rating": 1.0535673985,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 22.77934834679939,
-        "playoff_worthiness_rank": 2
+        "playoff_worthiness_resume_margin": 25.31934834679979,
+        "playoff_worthiness_rank": 1
       },
       {
         "week": 8,
@@ -20399,7 +20399,7 @@
         "fbs_games_played": 6,
         "algorithm_rating": 0.9322050273,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 26.858454144200383,
+        "playoff_worthiness_resume_margin": 28.848454144200694,
         "playoff_worthiness_rank": 1
       },
       {
@@ -20567,7 +20567,7 @@
         "fbs_games_played": 7,
         "algorithm_rating": 0.8325275161,
         "rank_delta": 2,
-        "playoff_worthiness_resume_margin": 25.954291525101276,
+        "playoff_worthiness_resume_margin": 26.55429152510137,
         "playoff_worthiness_rank": 1
       },
       {
@@ -23236,8 +23236,8 @@
         "fbs_games_played": 7,
         "algorithm_rating": 1.0699372634,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 23.42365120899926,
-        "playoff_worthiness_rank": 2
+        "playoff_worthiness_resume_margin": 26.133651208999684,
+        "playoff_worthiness_rank": 1
       },
       {
         "week": 9,
@@ -23299,7 +23299,7 @@
         "fbs_games_played": 7,
         "algorithm_rating": 0.9092182577,
         "rank_delta": -2,
-        "playoff_worthiness_resume_margin": 31.038039188301205,
+        "playoff_worthiness_resume_margin": 32.66803918830122,
         "playoff_worthiness_rank": 1
       },
       {
@@ -23383,7 +23383,7 @@
         "fbs_games_played": 7,
         "algorithm_rating": 0.8826397522,
         "rank_delta": 3,
-        "playoff_worthiness_resume_margin": 30.83933959310154,
+        "playoff_worthiness_resume_margin": 30.989339593101562,
         "playoff_worthiness_rank": 1
       },
       {
@@ -23467,7 +23467,7 @@
         "fbs_games_played": 8,
         "algorithm_rating": 0.8028917078,
         "rank_delta": -3,
-        "playoff_worthiness_resume_margin": 27.38336550550154,
+        "playoff_worthiness_resume_margin": 27.523365505501562,
         "playoff_worthiness_rank": 1
       },
       {
@@ -26136,7 +26136,7 @@
         "fbs_games_played": 8,
         "algorithm_rating": 1.0726634028,
         "rank_delta": 1,
-        "playoff_worthiness_resume_margin": 28.84616802060012,
+        "playoff_worthiness_resume_margin": 31.046168020600465,
         "playoff_worthiness_rank": 1
       },
       {
@@ -26199,7 +26199,7 @@
         "fbs_games_played": 9,
         "algorithm_rating": 0.9510306602,
         "rank_delta": 2,
-        "playoff_worthiness_resume_margin": 26.573247455900383,
+        "playoff_worthiness_resume_margin": 28.423247455900672,
         "playoff_worthiness_rank": 1
       },
       {
@@ -26367,7 +26367,7 @@
         "fbs_games_played": 8,
         "algorithm_rating": 0.8019302422,
         "rank_delta": 1,
-        "playoff_worthiness_resume_margin": 23.463863531900923,
+        "playoff_worthiness_resume_margin": 24.223863531901042,
         "playoff_worthiness_rank": 3
       },
       {
@@ -29036,7 +29036,7 @@
         "fbs_games_played": 9,
         "algorithm_rating": 1.1349724487,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 29.8201052155,
+        "playoff_worthiness_resume_margin": 31.16010521550021,
         "playoff_worthiness_rank": 1
       },
       {
@@ -29099,8 +29099,8 @@
         "fbs_games_played": 9,
         "algorithm_rating": 0.9577376539,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 20.40026566479942,
-        "playoff_worthiness_rank": 7
+        "playoff_worthiness_resume_margin": 22.1902656647997,
+        "playoff_worthiness_rank": 6
       },
       {
         "week": 11,
@@ -29267,7 +29267,7 @@
         "fbs_games_played": 9,
         "algorithm_rating": 0.8003899288,
         "rank_delta": 1,
-        "playoff_worthiness_resume_margin": 27.59685023580154,
+        "playoff_worthiness_resume_margin": 27.736850235801562,
         "playoff_worthiness_rank": 1
       },
       {
@@ -31936,7 +31936,7 @@
         "fbs_games_played": 10,
         "algorithm_rating": 1.1757266024,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 30.516740087599906,
+        "playoff_worthiness_resume_margin": 31.736740087600097,
         "playoff_worthiness_rank": 1
       },
       {
@@ -31999,7 +31999,7 @@
         "fbs_games_played": 10,
         "algorithm_rating": 0.9754099487,
         "rank_delta": -2,
-        "playoff_worthiness_resume_margin": 28.526627615700573,
+        "playoff_worthiness_resume_margin": 29.696627615700756,
         "playoff_worthiness_rank": 1
       },
       {
@@ -32083,7 +32083,7 @@
         "fbs_games_played": 10,
         "algorithm_rating": 0.8715555159,
         "rank_delta": -1,
-        "playoff_worthiness_resume_margin": 30.087626834201437,
+        "playoff_worthiness_resume_margin": 30.887626834201562,
         "playoff_worthiness_rank": 1
       },
       {
@@ -32167,8 +32167,8 @@
         "fbs_games_played": 10,
         "algorithm_rating": 0.7950764683,
         "rank_delta": 2,
-        "playoff_worthiness_resume_margin": 23.556233453500933,
-        "playoff_worthiness_rank": 4
+        "playoff_worthiness_resume_margin": 24.156233453501027,
+        "playoff_worthiness_rank": 3
       },
       {
         "week": 12,
@@ -34836,7 +34836,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 1.1609515474,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 29.959486914799882,
+        "playoff_worthiness_resume_margin": 31.08948691480006,
         "playoff_worthiness_rank": 1
       },
       {
@@ -34899,7 +34899,7 @@
         "fbs_games_played": 12,
         "algorithm_rating": 0.9452835755,
         "rank_delta": 1,
-        "playoff_worthiness_resume_margin": 27.74400056700062,
+        "playoff_worthiness_resume_margin": 28.804000567000784,
         "playoff_worthiness_rank": 1
       },
       {
@@ -34983,7 +34983,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 0.8885986081,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 30.033584341101317,
+        "playoff_worthiness_resume_margin": 30.913584341101455,
         "playoff_worthiness_rank": 1
       },
       {
@@ -35067,7 +35067,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 0.8026626067,
         "rank_delta": 2,
-        "playoff_worthiness_resume_margin": 25.91610422640125,
+        "playoff_worthiness_resume_margin": 26.606104226401357,
         "playoff_worthiness_rank": 1
       },
       {
@@ -37736,7 +37736,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 1.1609515474,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 29.959486914799882,
+        "playoff_worthiness_resume_margin": 31.08948691480006,
         "playoff_worthiness_rank": 1
       },
       {
@@ -37799,7 +37799,7 @@
         "fbs_games_played": 12,
         "algorithm_rating": 0.9452835755,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 27.74400056700062,
+        "playoff_worthiness_resume_margin": 28.804000567000784,
         "playoff_worthiness_rank": 1
       },
       {
@@ -37883,7 +37883,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 0.8885986081,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 30.033584341101317,
+        "playoff_worthiness_resume_margin": 30.913584341101455,
         "playoff_worthiness_rank": 1
       },
       {
@@ -37967,7 +37967,7 @@
         "fbs_games_played": 11,
         "algorithm_rating": 0.8026626067,
         "rank_delta": 0,
-        "playoff_worthiness_resume_margin": 25.91610422640125,
+        "playoff_worthiness_resume_margin": 26.606104226401357,
         "playoff_worthiness_rank": 1
       },
       {
