@@ -112,177 +112,215 @@
     refresh();
   }
 
-  function initBlend() {
-    const canvas = document.getElementById('chart-blend');
-    const select = document.getElementById('blend-team-select');
-    if (!canvas || !select) return;
+  function initOddsTimeline() {
+    const canvas = document.getElementById('chart-odds-timeline');
+    const toggleRoot = document.getElementById('odds-timeline-toggles');
+    if (!canvas || !toggleRoot) return;
 
-    const points = payload.blend.points.slice().sort(function (a, b) {
-      return a.team_name.localeCompare(b.team_name);
+    const block = payload.odds_timeline;
+    const series = block.series;
+    const ids = block.team_ids;
+    const enabled = {};
+
+    ids.forEach(function (tid) {
+      enabled[tid] = true;
+      const s = series[tid];
+      if (!s) return;
+      const label = document.createElement('label');
+      label.className = 'viz-team-toggle';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = true;
+      input.dataset.teamId = tid;
+      const swatch = document.createElement('span');
+      swatch.className = 'viz-swatch';
+      swatch.style.background = s.color || '#4a9eff';
+      const text = document.createElement('span');
+      text.textContent = s.team_name;
+      label.appendChild(input);
+      label.appendChild(swatch);
+      label.appendChild(text);
+      toggleRoot.appendChild(label);
+      input.addEventListener('change', function () {
+        enabled[tid] = input.checked;
+        refresh();
+      });
     });
 
-    const avgOpt = document.createElement('option');
-    avgOpt.value = '__avg__';
-    avgOpt.textContent = 'FBS average (by games played)';
-    select.appendChild(avgOpt);
-
-    points.forEach(function (p) {
-      const opt = document.createElement('option');
-      opt.value = p.team_id;
-      opt.textContent = p.team_name;
-      select.appendChild(opt);
-    });
-
-    function leagueAverages() {
-      const buckets = {};
-      payload.blend.points.forEach(function (p) {
-        const g = p.games;
-        if (!buckets[g]) {
-          buckets[g] = { n: 0, overall: 0, algo: 0, pre: 0, wt: 0 };
-        }
-        const b = buckets[g];
-        b.n += 1;
-        b.overall += Number(p.overall) || 0;
-        b.algo += Number(p.algorithm) || 0;
-        b.pre += Number(p.some_preseason) || 0;
-        b.wt += Number(p.preseason_weight) || 0;
+    function refresh() {
+      destroy('odds_timeline');
+      const labels = weekLabels(
+        ids.length && series[ids[0]] ? series[ids[0]].weeks : payload.weeks
+      );
+      const datasets = [];
+      ids.forEach(function (tid) {
+        if (!enabled[tid]) return;
+        const s = series[tid];
+        if (!s) return;
+        const c = s.color || '#4a9eff';
+        datasets.push({
+          label: s.team_name,
+          data: s.rank,
+          borderColor: c,
+          backgroundColor: CFBCharts.hexToRgba(c, 0.08),
+          spanGaps: true,
+          tension: 0.25,
+          pointRadius: 2,
+          pointHoverRadius: 5,
+          borderWidth: 2,
+          playoff_pct_now: s.playoff_pct_now,
+          title_pct_now: s.title_pct_now,
+        });
       });
-      const games = Object.keys(buckets).map(Number).sort(function (a, b) { return a - b; });
-      return games.map(function (g) {
-        const b = buckets[g];
-        return {
-          games: g,
-          overall: b.overall / b.n,
-          algorithm: b.algo / b.n,
-          some_preseason: b.pre / b.n,
-          preseason_weight: b.wt / b.n,
-        };
-      });
-    }
-
-    function draw(teamId) {
-      destroy('blend');
-      let rows;
-      if (teamId === '__avg__') {
-        rows = leagueAverages();
-      } else {
-        const p = payload.blend.points.find(function (x) { return x.team_id === teamId; });
-        rows = p ? [p] : [];
-      }
-      if (!rows.length) return;
-
-      const labels = rows.map(function (r) { return String(r.games); });
       CFBCharts.initDefaults();
-      charts.blend = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Overall',
-              data: rows.map(function (r) { return r.overall; }),
-              backgroundColor: CFBCharts.hexToRgba('#4a9eff', 0.85),
-            },
-            {
-              label: 'No preseason (algorithm)',
-              data: rows.map(function (r) { return r.algorithm; }),
-              backgroundColor: CFBCharts.hexToRgba('#3ecf8e', 0.85),
-            },
-            {
-              label: 'Preseason blend',
-              data: rows.map(function (r) { return r.some_preseason; }),
-              backgroundColor: CFBCharts.hexToRgba('#f5a524', 0.85),
-            },
-          ],
-        },
+      charts.odds_timeline = new Chart(canvas, {
+        type: 'line',
+        data: { labels, datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: 'top' } },
-          scales: {
-            x: {
-              title: { display: true, text: teamId === '__avg__' ? 'FBS games played' : 'Team games played' },
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: true, position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  const v = ctx.parsed.y;
+                  if (v == null) return ctx.dataset.label + ': —';
+                  const lines = [ctx.dataset.label + ': rank ' + v];
+                  if (ctx.dataset.playoff_pct_now != null) {
+                    lines.push('Playoff ' + ctx.dataset.playoff_pct_now.toFixed(1) + '% (latest sim)');
+                  }
+                  if (ctx.dataset.title_pct_now != null) {
+                    lines.push('Title ' + ctx.dataset.title_pct_now.toFixed(1) + '% (latest sim)');
+                  }
+                  return lines;
+                },
+              },
             },
-            y: { title: { display: true, text: 'Margin' } },
+          },
+          scales: {
+            x: { title: { display: true, text: 'Week' } },
+            y: {
+              reverse: true,
+              title: { display: true, text: 'Resume rank (lower is better)' },
+              ticks: { stepSize: 1 },
+            },
           },
         },
       });
     }
 
-    select.addEventListener('change', function () { draw(select.value); });
-    draw('__avg__');
+    refresh();
   }
 
-  function initEquity() {
-    const confs = payload.equity.conferences;
-    const titleItems = confs.map(function (c) {
-      return { label: c.conference, value: c.title_pct };
+  function initCutline() {
+    const canvas = document.getElementById('chart-cutline');
+    const wrap = document.getElementById('cutline-chart-wrap');
+    if (!canvas || !wrap) return;
+    const pts = payload.cutline.points;
+    const cut = payload.cutline.resume_cutline;
+    wrap.style.height = CFBCharts.rankChartHeight(pts.length, 18) + 'px';
+    destroy('cutline');
+    const labels = pts.map(function (p) { return p.team_name; });
+    CFBCharts.initDefaults();
+    charts.cutline = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: pts.map(function (p) { return p.gap; }),
+          backgroundColor: pts.map(function (p) {
+            return CFBCharts.hexToRgba(p.gap >= 0 ? '#3ecf8e' : '#f05d5e', 0.85);
+          }),
+        }],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                const p = pts[ctx.dataIndex];
+                return [
+                  'Resume ' + p.resume.toFixed(1),
+                  'Gap vs #12 ' + (p.gap >= 0 ? '+' : '') + p.gap.toFixed(1),
+                  'Playoff ' + p.playoff_pct.toFixed(1) + '%',
+                ];
+              },
+              title: function (items) {
+                return items[0].label;
+              },
+              beforeBody: function () {
+                if (cut == null) return [];
+                return ['12th resume: ' + cut.toFixed(1)];
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Resume margin vs 12th-best' },
+            grid: { color: 'rgba(245, 165, 36, 0.35)' },
+          },
+          y: { grid: { display: false } },
+        },
+      },
     });
-    const playoffItems = confs.map(function (c) {
-      return { label: c.conference, value: c.playoff_pct };
-    });
-    const champItems = confs.map(function (c) {
-      return { label: c.conference, value: c.conf_champ_pct };
-    });
-
-    function mount(id, canvasId, items, color, max) {
-      const wrap = document.getElementById(id);
-      const canvas = document.getElementById(canvasId);
-      if (!wrap || !canvas) return;
-      wrap.style.height = CFBCharts.rankChartHeight(items.length, 16) + 'px';
-      destroy(canvasId);
-      charts[canvasId] = CFBCharts.makeHorizontalRank(canvas, items, color, {
-        valueSuffix: '',
-        max: max,
-        xTitle: 'Sum of team %',
-      });
-    }
-
-    const top = confs[0] ? confs[0].title_pct * 1.15 : 100;
-    mount('equity-title-wrap', 'chart-equity-title', titleItems, '#4a9eff', top);
-    mount('equity-playoff-wrap', 'chart-equity-playoff', playoffItems, '#3ecf8e', null);
-    mount('equity-conf-wrap', 'chart-equity-conf', champItems, '#f5a524', null);
   }
 
-  function initWins() {
-    const canvas = document.getElementById('chart-wins');
-    const select = document.getElementById('wins-team-select');
-    if (!canvas || !select) return;
-
-    const teams = Object.values(payload.wins.teams).sort(function (a, b) {
-      return a.team_name.localeCompare(b.team_name);
+  function initMovers() {
+    const canvas = document.getElementById('chart-movers');
+    const wrap = document.getElementById('movers-chart-wrap');
+    if (!canvas || !wrap) return;
+    const gainers = payload.movers.gainers || [];
+    const losers = payload.movers.losers || [];
+    const items = gainers.concat(losers);
+    wrap.style.height = CFBCharts.rankChartHeight(Math.max(items.length, 4), 20) + 'px';
+    destroy('movers');
+    const labels = items.map(function (p) {
+      const sign = p.delta > 0 ? '▲' : '▼';
+      return sign + Math.abs(p.delta) + ' · ' + p.team_name;
     });
-
-    teams.forEach(function (t) {
-      const opt = document.createElement('option');
-      opt.value = t.team_id;
-      opt.textContent = t.team_name;
-      select.appendChild(opt);
+    CFBCharts.initDefaults();
+    charts.movers = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: items.map(function (p) { return p.delta; }),
+          backgroundColor: items.map(function (p) {
+            return CFBCharts.hexToRgba(p.delta > 0 ? '#3ecf8e' : '#f05d5e', 0.85);
+          }),
+        }],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                const p = items[ctx.dataIndex];
+                return 'Now #' + (p.rank != null ? p.rank : '—') + ' · ' + p.conference;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Rank change (positive = up)' },
+            grid: { display: true },
+          },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        },
+      },
     });
-
-    function draw(tid) {
-      const t = payload.wins.teams[tid];
-      if (!t) return;
-      destroy('wins');
-      charts.wins = CFBCharts.makeDistributionChart(
-        canvas,
-        payload.wins.labels,
-        t.histogram,
-        t.color,
-        {
-          label: 'Simulations',
-          xTitle: 'Wins',
-          referenceIndex: CFBCharts.closestLabelIndex(payload.wins.labels, t.record_wins),
-          referenceColor: '#f5a524',
-        }
-      );
-    }
-
-    select.addEventListener('change', function () { draw(select.value); });
-    if (teams.length) {
-      select.value = teams[0].team_id;
-      draw(teams[0].team_id);
-    }
   }
 
   function initScatter() {
@@ -344,64 +382,12 @@
     });
   }
 
-  function initPlayoffWorthiness() {
-    const canvas = document.getElementById('chart-pw');
-    const wrap = document.getElementById('pw-chart-wrap');
-    if (!canvas || !wrap) return;
-    const pts = payload.playoff_worthiness.points.slice(0, 18);
-    wrap.style.height = CFBCharts.rankChartHeight(pts.length, 20) + 'px';
-
-    destroy('pw');
-    const labels = pts.map(function (p) { return p.team_name; });
-    CFBCharts.initDefaults();
-    charts.pw = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [
-          {
-            label: 'Hypo resume (PW)',
-            data: pts.map(function (p) { return p.hypo; }),
-            backgroundColor: CFBCharts.hexToRgba('#4a9eff', 0.85),
-          },
-          {
-            label: 'Actual resume',
-            data: pts.map(function (p) { return p.actual; }),
-            backgroundColor: CFBCharts.hexToRgba('#f5a524', 0.85),
-          },
-        ],
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'top' },
-          tooltip: {
-            callbacks: {
-              afterBody: function (items) {
-                const i = items[0].dataIndex;
-                const p = pts[i];
-                return 'Δ ' + p.delta.toFixed(1) + ' · ranks ' + p.resume_rank + ' → ' + p.hypo_rank;
-              },
-            },
-          },
-        },
-        scales: {
-          x: { title: { display: true, text: 'Resume margin' } },
-          y: { grid: { display: false } },
-        },
-      },
-    });
-  }
-
   const inits = {
     timeline: initTimeline,
-    blend: initBlend,
-    equity: initEquity,
-    wins: initWins,
+    odds_timeline: initOddsTimeline,
+    cutline: initCutline,
+    movers: initMovers,
     scatter: initScatter,
-    playoff_worthiness: initPlayoffWorthiness,
   };
 
   if (inits[activeView]) {
