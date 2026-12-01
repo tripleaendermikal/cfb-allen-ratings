@@ -4,52 +4,72 @@
 <h1>In-Season Rankings</h1>
 <p class="subtitle">Week {{ week }} · {{ meta.season_year }} season · in-season projections from {{ meta.sim_count }} sims</p>
 
-<form class="filters" method="get">
-  <label>
-    Week
-    <select name="week" onchange="this.form.submit()">
-      {% for w in weeks %}
-      <option value="{{ w }}" {% if w == week %}selected{% endif %}>Week {{ w }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label>
-    Ranking
-    <select name="mode" onchange="this.form.submit()">
-      <option value="overall" {% if ranking_mode == 'overall' %}selected{% endif %}>Overall</option>
-      <option value="resume" {% if ranking_mode == 'resume' %}selected{% endif %}>Resume</option>
-      <option value="forecast_resume" {% if ranking_mode == 'forecast_resume' %}selected{% endif %}>Forecast Resume</option>
-      <option value="playoff_worthiness" {% if ranking_mode == 'playoff_worthiness' %}selected{% endif %}>Playoff Worthiness</option>
-      <option value="algorithm" {% if ranking_mode == 'algorithm' %}selected{% endif %}>No Preseason</option>
-    </select>
-  </label>
-  <label>
-    Conference
-    <select name="conference" onchange="this.form.submit()">
-      <option value="">All conferences</option>
-      {% for c in conferences %}
-      <option value="{{ c }}" {% if c == conf_filter %}selected{% endif %}>{{ c }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label>
-    Tier
-    <select name="power" onchange="this.form.submit()" title="Power membership rules depend on season ({{ season_year }})">
-      <option value="" {% if not power_filter %}selected{% endif %}>All FBS</option>
-      <option value="power" {% if power_filter == 'power' %}selected{% endif %}>Power</option>
-      <option value="non_power" {% if power_filter == 'non_power' %}selected{% endif %}>Non-Power</option>
-    </select>
-  </label>
-  <label>
-    Search
-    <input type="search" id="leaderboard-search" placeholder="Filter teams…">
-  </label>
-  {% if conf_filter or power_filter or ranking_mode != 'overall' %}
-  <a href="{{ url_for('leaderboard', week=week) }}" class="btn" style="text-decoration:none;display:inline-block;">Reset filters</a>
-  {% endif %}
-</form>
+<div class="filters-toolbar card">
+  <p class="filters-toolbar-label">View</p>
+  <form class="filters filters-toolbar-form" method="get">
+    <div class="segmented-field full-width">
+      <span class="filter-field-label">Ranking</span>
+      <div class="segmented" role="radiogroup" aria-label="Ranking mode">
+        <label class="segmented-item">
+          <input type="radio" name="mode" value="overall" {% if ranking_mode == 'overall' %}checked{% endif %} onchange="this.form.submit()">
+          <span>Overall</span>
+        </label>
+        <label class="segmented-item">
+          <input type="radio" name="mode" value="resume" {% if ranking_mode == 'resume' %}checked{% endif %} onchange="this.form.submit()">
+          <span>Resume</span>
+        </label>
+        <label class="segmented-item">
+          <input type="radio" name="mode" value="forecast_resume" {% if ranking_mode == 'forecast_resume' %}checked{% endif %} onchange="this.form.submit()">
+          <span>Fcst Resume</span>
+        </label>
+        <label class="segmented-item">
+          <input type="radio" name="mode" value="playoff_worthiness" {% if ranking_mode == 'playoff_worthiness' %}checked{% endif %} onchange="this.form.submit()">
+          <span>Playoff Worthy</span>
+        </label>
+        <label class="segmented-item">
+          <input type="radio" name="mode" value="algorithm" {% if ranking_mode == 'algorithm' %}checked{% endif %} onchange="this.form.submit()">
+          <span>No Preseason</span>
+        </label>
+      </div>
+    </div>
+    <div class="filters-row">
+      <label>
+        Week
+        <select name="week" onchange="this.form.submit()">
+          {% for w in weeks %}
+          <option value="{{ w }}" {% if w == week %}selected{% endif %}>Week {{ w }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Conference
+        <select name="conference" onchange="this.form.submit()">
+          <option value="">All conferences</option>
+          {% for c in conferences %}
+          <option value="{{ c }}" {% if c == conf_filter %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Tier
+        <select name="power" onchange="this.form.submit()" title="Power membership rules depend on season ({{ season_year }})">
+          <option value="" {% if not power_filter %}selected{% endif %}>All FBS</option>
+          <option value="power" {% if power_filter == 'power' %}selected{% endif %}>Power</option>
+          <option value="non_power" {% if power_filter == 'non_power' %}selected{% endif %}>Non-Power</option>
+        </select>
+      </label>
+      <label>
+        Filter table
+        <input type="search" id="leaderboard-search" placeholder="Narrow rows…" autocomplete="off">
+      </label>
+      {% if conf_filter or power_filter or ranking_mode != 'overall' %}
+      <a href="{{ url_for('leaderboard', week=week) }}" class="btn btn-secondary">Reset filters</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
 
-<div class="table-scroll">
+<div class="table-scroll table-scroll--pane">
 <table class="data-table" id="leaderboard-table">
   <thead>
     <tr>
@@ -86,7 +106,7 @@
       </td>
       <td data-value="{{ row.conference }}">
         {% if row.conference %}
-        <span class="badge" style="background:{{ row.conference | conf_color }}">{{ row.conference }}</span>
+        <span class="badge conf-badge" style="--conf-color: {{ row.conference | conf_color }}">{{ row.conference }}</span>
         {% endif %}
       </td>
       {% if ranking_mode not in ('resume', 'forecast_resume', 'playoff_worthiness') %}
