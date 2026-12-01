@@ -189,6 +189,10 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 
+.nav-show-mobile {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -740,6 +744,42 @@ table.data-table tr:hover td { background: var(--surface2); }
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
+}
+
+/* Rankings: sticky # + team while scrolling horizontally; header row stays sticky vertically */
+.data-table--sticky-leader th:nth-child(1),
+.data-table--sticky-leader td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--border);
+  min-width: 2.25rem;
+}
+
+.data-table--sticky-leader th:nth-child(2),
+.data-table--sticky-leader td:nth-child(2) {
+  position: sticky;
+  left: var(--sticky-rank-col-width, 2.75rem);
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 4px 0 8px rgba(0, 0, 0, 0.25);
+  min-width: 8.5rem;
+}
+
+.data-table--sticky-leader thead th:nth-child(1),
+.data-table--sticky-leader thead th:nth-child(2) {
+  z-index: 5;
+}
+
+.data-table--sticky-leader tbody tr:nth-child(even) td:nth-child(1),
+.data-table--sticky-leader tbody tr:nth-child(even) td:nth-child(2) {
+  background: color-mix(in srgb, var(--surface2) 35%, var(--surface));
+}
+
+.data-table--sticky-leader tbody tr:hover td:nth-child(1),
+.data-table--sticky-leader tbody tr:hover td:nth-child(2) {
+  background: var(--surface2);
 }
 
 table.data-table.compact-table { font-size: 0.85rem; }
@@ -1352,6 +1392,14 @@ table.data-table.compact-table { font-size: 0.85rem; }
   .nav-primary {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .nav-show-desktop {
+    display: none;
+  }
+
+  .nav-show-mobile {
+    display: block;
   }
 
   .nav-more {
