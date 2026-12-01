@@ -21,6 +21,7 @@ from cfb_rating.playoff_worthiness_enrich import (
     game_records_from_viewer_games,
     week_rankings_missing_playoff_worthiness,
 )
+from cfb_rating.viz_hub import build_viz_payload
 
 APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "data"
@@ -1559,6 +1560,39 @@ def create_app() -> Flask:
             margin_labels=margin_labels,
             margin_data=margin_data,
             active="matchup",
+        )
+
+    @app.route("/charts")
+    def charts_hub():
+        default_week = int(
+            store.meta.get("current_week")
+            or (store.ranking_weeks[-1] if store.ranking_weeks else 0)
+        )
+        week_raw = request.args.get("week", "").strip()
+        try:
+            week = int(week_raw) if week_raw else default_week
+        except ValueError:
+            week = default_week
+        payload = build_viz_payload(store, week)
+        view_raw = request.args.get("view", "timeline").strip().lower()
+        views = (
+            "timeline",
+            "blend",
+            "equity",
+            "wins",
+            "scatter",
+            "playoff_worthiness",
+        )
+        if view_raw not in views:
+            view_raw = "timeline"
+        return render_template(
+            "viz.html",
+            week=week,
+            weeks=store.ranking_weeks,
+            season_year=int(store.meta.get("season_year") or 2026),
+            viz_payload=payload,
+            view=view_raw,
+            active="charts",
         )
 
     @app.route("/fields")
