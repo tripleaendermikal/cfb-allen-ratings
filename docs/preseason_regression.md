@@ -81,6 +81,36 @@ python3 scripts/backcalc_preseason_projection.py --season 2026
 
 Output: `data/preseason_2026_backcalc_with_without_coaching.csv`
 
+---
+
+## Model C (experimental): spend + lags + coaching)
+
+Ridge model trained on a pooled panel (targets **2022–2024**, holdout **2025**):
+
+\[
+\hat{r}_T = \beta_0 + \sum_{i=1}^{4} \beta_i r_{T-i} + \beta_{\text{spend}}\,\widetilde{\log_{10}(\text{expenses})} + \alpha_{g} + \gamma_{\text{vol}}\mathbb{1}[\text{HC vol.}] + \gamma_{\text{inv}}\mathbb{1}[\text{HC inv.}]
+\]
+
+- **Spend:** total athletic department expenses from **EADA FY 2024–25** (128 FBS schools), keyed by `team_id` in `data/athletics_department_expenses_eada_fy2025.csv`. Log feature is centered on the snapshot mean (`log_expense_center` in the JSON). This is a *slow-moving resource proxy* applied across training seasons until multi-year EADA is archived in-repo.
+- **Coaching:** same `carousel_cycle == T` voluntary / involuntary dummies as the coaching analysis (not the fixed surplus bumps used in Model B forward runs).
+- **2020 lag:** training rows that need 2020 use the ESPN FPI proxy (`cfb_rating/espn_fpi_proxy.py`), same as Model B backtests.
+
+**Regenerate expenses CSV** (from checked-in leaderboard markdown):
+
+```bash
+python3 scripts/build_eada_expenses.py
+```
+
+**Train / refresh coefficients:**
+
+```bash
+python3 scripts/train_preseason_resource_model.py
+```
+
+Output: `data/preseason_resource_model.json` (metrics vs Model B + coaching on the 2025 holdout). Prediction helper: `cfb_rating/preseason_resource_model.py`.
+
+On the current sample, holdout MAE is **on par with** Model B + coaching; spend mainly captures cross-sectional resource differences that overlap conference-group effects.
+
 ### Coaching changes vs no-coaching Model B (actual YoY)
 
 Compare each HC change year **T** to what Model B would have expected **without** coaching bumps (preseason lags = final margins **T−4 … T−1**):

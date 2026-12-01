@@ -1,0 +1,57 @@
+{
+  "model": "preseason_resource_model_c",
+  "description": "Ridge regression predicting final overall_margin from four lag seasons, log10(athletics expenses in millions), conference group dummies, and coaching-change indicators.",
+  "intercept": -0.145541,
+  "coefficients": {
+    "r_lag1": 0.097175,
+    "r_lag2": 0.077378,
+    "r_lag3": -0.028698,
+    "r_lag4": 0.459394,
+    "log_expense_musd": 14.247106,
+    "group_1": 0.381002,
+    "group_2": 0.021563,
+    "group_3": -0.067293,
+    "group_4": -0.367668,
+    "coaching_voluntary": -0.169941,
+    "coaching_involuntary": -5.268155
+  },
+  "feature_names": [
+    "r_lag1",
+    "r_lag2",
+    "r_lag3",
+    "r_lag4",
+    "log_expense_musd",
+    "group_1",
+    "group_2",
+    "group_3",
+    "group_4",
+    "coaching_voluntary",
+    "coaching_involuntary"
+  ],
+  "ridge_alpha": 0.5,
+  "train_seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "train_seasons_through": 2024,
+  "holdout_season": 2025,
+  "metrics": {
+    "train_mae": 6.7852,
+    "holdout_mae": 6.6539,
+    "train_n": 369,
+    "holdout_n": 126
+  },
+  "baseline": {
+    "name": "model_b_plus_coaching",
+    "train_mae": 7.2133,
+    "holdout_mae": 6.617
+  },
+  "expenses": {
+    "fiscal_year_label": "2024-25",
+    "source": "EADA via collegeathleticsmoney.com",
+    "csv": "data/athletics_department_expenses_eada_fy2025.csv"
+  },
+  "log_expense_center": 1.965577,
+  "updated_at": "2026-12-01T21:25:37.577081+00:00"
+}
