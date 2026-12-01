@@ -400,6 +400,51 @@ table.data-table tbody tr:nth-child(even) td {
 
 table.data-table tr:hover td { background: var(--surface2); }
 
+/* Rankings: pin # and team on horizontal scroll; header row stays pinned vertically in pane */
+table.data-table.data-table--sticky-leader {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table--sticky-leader th:nth-child(1),
+.data-table--sticky-leader td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--border);
+  min-width: 2.25rem;
+}
+
+.data-table--sticky-leader th:nth-child(2),
+.data-table--sticky-leader td:nth-child(2) {
+  position: sticky;
+  left: var(--sticky-rank-col-width, 2.75rem);
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 4px 0 8px rgba(0, 0, 0, 0.25);
+  min-width: 8.5rem;
+  max-width: 11rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-table--sticky-leader thead th:nth-child(1),
+.data-table--sticky-leader thead th:nth-child(2) {
+  z-index: 5;
+}
+
+.data-table--sticky-leader tbody tr:nth-child(even) td:nth-child(1),
+.data-table--sticky-leader tbody tr:nth-child(even) td:nth-child(2) {
+  background: color-mix(in srgb, var(--surface2) 35%, var(--surface));
+}
+
+.data-table--sticky-leader tbody tr:hover td:nth-child(1),
+.data-table--sticky-leader tbody tr:hover td:nth-child(2) {
+  background: var(--surface2);
+}
+
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .badge {

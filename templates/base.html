@@ -172,6 +172,22 @@
     }
     filterTableRows('leaderboard-search', '#leaderboard-table');
     filterTableRows('schedule-search', '#schedule-table');
+
+    (function stickyLeaderboardColumns() {
+      var table = document.getElementById('leaderboard-table');
+      if (!table) return;
+      function syncRankColWidth() {
+        var rankTh = table.querySelector('thead th:first-child');
+        if (!rankTh) return;
+        table.style.setProperty('--sticky-rank-col-width', rankTh.offsetWidth + 'px');
+      }
+      syncRankColWidth();
+      window.addEventListener('resize', syncRankColWidth);
+      if (typeof ResizeObserver !== 'undefined') {
+        var rankTh = table.querySelector('thead th:first-child');
+        if (rankTh) new ResizeObserver(syncRankColWidth).observe(rankTh);
+      }
+    })();
   </script>
   {% block scripts %}{% endblock %}
 </body>
