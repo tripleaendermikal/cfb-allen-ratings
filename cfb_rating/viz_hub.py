@@ -63,24 +63,6 @@ def build_viz_payload(store: "DataStore", week: int) -> dict:
             "resume": resume,
         }
 
-    win_teams: dict[str, dict] = {}
-    for t in store.fbs_teams:
-        tid = t["team_id"]
-        lb = store.lb_by_id.get(tid) or {}
-        rec = store.records.get(tid) or {}
-        hist = t.get("win_histogram") or {}
-        labels = [str(i) for i in range(13)]
-        counts = [int(hist.get(str(i), hist.get(i, 0))) for i in range(13)]
-        wins_played = int(rec.get("wins", 0))
-        win_teams[tid] = {
-            "team_id": tid,
-            "team_name": t["team_name"],
-            "color": t.get("primary_color", "#3d8bfd"),
-            "histogram": counts,
-            "record_wins": wins_played,
-            "avg_wins": float(t.get("avg_wins") or lb.get("avg_wins") or 0),
-        }
-
     scatter_pts = []
     for r in fbs_rows:
         om = r.get("overall_margin")
@@ -100,25 +82,6 @@ def build_viz_payload(store: "DataStore", week: int) -> dict:
             }
         )
 
-    pw_pts = []
-    for r in fbs_rows:
-        hypo = r.get("playoff_worthiness_resume_margin")
-        actual = r.get("resume_margin")
-        if hypo is None or actual is None:
-            continue
-        pw_pts.append(
-            {
-                "team_id": r["team_id"],
-                "team_name": r["team_name"],
-                "hypo": float(hypo),
-                "actual": float(actual),
-                "delta": float(hypo) - float(actual),
-                "hypo_rank": r.get("playoff_worthiness_rank"),
-                "resume_rank": r.get("rank"),
-            }
-        )
-    pw_pts.sort(key=lambda x: -abs(x["delta"]))
-
     return {
         "season_year": int(store.meta.get("season_year") or 2026),
         "week": week,
@@ -127,7 +90,5 @@ def build_viz_payload(store: "DataStore", week: int) -> dict:
             "team_ids": timeline_ids,
             "series": timeline_series,
         },
-        "wins": {"teams": win_teams, "labels": [str(i) for i in range(13)]},
         "resume_scatter": {"points": scatter_pts},
-        "playoff_worthiness": {"points": pw_pts[:40]},
     }

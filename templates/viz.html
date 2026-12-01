@@ -22,16 +22,8 @@
             <span>Season timeline</span>
           </label>
           <label class="segmented-item">
-            <input type="radio" name="view" value="wins" {% if view == 'wins' %}checked{% endif %} onchange="this.form.submit()">
-            <span>Win distribution</span>
-          </label>
-          <label class="segmented-item">
             <input type="radio" name="view" value="scatter" {% if view == 'scatter' %}checked{% endif %} onchange="this.form.submit()">
             <span>Resume vs overall</span>
-          </label>
-          <label class="segmented-item">
-            <input type="radio" name="view" value="playoff_worthiness" {% if view == 'playoff_worthiness' %}checked{% endif %} onchange="this.form.submit()">
-            <span>Playoff worthiness</span>
           </label>
         </div>
       </div>
@@ -55,18 +47,6 @@
     </div>
   </section>
 
-  <section class="card viz-panel" id="panel-wins" data-viz-panel="wins" {% if view != 'wins' %}hidden{% endif %}>
-    <h2 class="viz-panel-title">Simulated win totals</h2>
-    <p class="viz-panel-desc">Full-season win histogram from season simulations; orange line marks current wins in the record book.</p>
-    <label class="viz-inline-label">
-      Team
-      <select id="wins-team-select"></select>
-    </label>
-    <div class="viz-chart-wrap">
-      <canvas id="chart-wins" aria-label="Win distribution chart"></canvas>
-    </div>
-  </section>
-
   <section class="card viz-panel" id="panel-scatter" data-viz-panel="scatter" {% if view != 'scatter' %}hidden{% endif %}>
     <h2 class="viz-panel-title">Resume vs overall (this week)</h2>
     <p class="viz-panel-desc">Point size scales with playoff eligibility %. Diagonal is parity between resume and overall strength.</p>
@@ -75,13 +55,6 @@
     </div>
   </section>
 
-  <section class="card viz-panel" id="panel-playoff-worthiness" data-viz-panel="playoff_worthiness" {% if view != 'playoff_worthiness' %}hidden{% endif %}>
-    <h2 class="viz-panel-title">Hypothetical vs actual resume margin</h2>
-    <p class="viz-panel-desc">Top 40 teams by largest gap between playoff-worthiness resume and current resume rating.</p>
-    <div class="viz-chart-wrap viz-chart-wrap--tall" id="pw-chart-wrap">
-      <canvas id="chart-pw" aria-label="Playoff worthiness comparison"></canvas>
-    </div>
-  </section>
 </div>
 
 <script>

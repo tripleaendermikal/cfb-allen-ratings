@@ -112,47 +112,6 @@
     refresh();
   }
 
-  function initWins() {
-    const canvas = document.getElementById('chart-wins');
-    const select = document.getElementById('wins-team-select');
-    if (!canvas || !select) return;
-
-    const teams = Object.values(payload.wins.teams).sort(function (a, b) {
-      return a.team_name.localeCompare(b.team_name);
-    });
-
-    teams.forEach(function (t) {
-      const opt = document.createElement('option');
-      opt.value = t.team_id;
-      opt.textContent = t.team_name;
-      select.appendChild(opt);
-    });
-
-    function draw(tid) {
-      const t = payload.wins.teams[tid];
-      if (!t) return;
-      destroy('wins');
-      charts.wins = CFBCharts.makeDistributionChart(
-        canvas,
-        payload.wins.labels,
-        t.histogram,
-        t.color,
-        {
-          label: 'Simulations',
-          xTitle: 'Wins',
-          referenceIndex: CFBCharts.closestLabelIndex(payload.wins.labels, t.record_wins),
-          referenceColor: '#f5a524',
-        }
-      );
-    }
-
-    select.addEventListener('change', function () { draw(select.value); });
-    if (teams.length) {
-      select.value = teams[0].team_id;
-      draw(teams[0].team_id);
-    }
-  }
-
   function initScatter() {
     const canvas = document.getElementById('chart-scatter');
     if (!canvas) return;
@@ -212,62 +171,9 @@
     });
   }
 
-  function initPlayoffWorthiness() {
-    const canvas = document.getElementById('chart-pw');
-    const wrap = document.getElementById('pw-chart-wrap');
-    if (!canvas || !wrap) return;
-    const pts = payload.playoff_worthiness.points.slice(0, 18);
-    wrap.style.height = CFBCharts.rankChartHeight(pts.length, 20) + 'px';
-
-    destroy('pw');
-    const labels = pts.map(function (p) { return p.team_name; });
-    CFBCharts.initDefaults();
-    charts.pw = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [
-          {
-            label: 'Hypo resume (PW)',
-            data: pts.map(function (p) { return p.hypo; }),
-            backgroundColor: CFBCharts.hexToRgba('#4a9eff', 0.85),
-          },
-          {
-            label: 'Actual resume',
-            data: pts.map(function (p) { return p.actual; }),
-            backgroundColor: CFBCharts.hexToRgba('#f5a524', 0.85),
-          },
-        ],
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'top' },
-          tooltip: {
-            callbacks: {
-              afterBody: function (items) {
-                const i = items[0].dataIndex;
-                const p = pts[i];
-                return 'Δ ' + p.delta.toFixed(1) + ' · ranks ' + p.resume_rank + ' → ' + p.hypo_rank;
-              },
-            },
-          },
-        },
-        scales: {
-          x: { title: { display: true, text: 'Resume margin' } },
-          y: { grid: { display: false } },
-        },
-      },
-    });
-  }
-
   const inits = {
     timeline: initTimeline,
-    wins: initWins,
     scatter: initScatter,
-    playoff_worthiness: initPlayoffWorthiness,
   };
 
   if (inits[activeView]) {
