@@ -3,46 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1419">
   <title>{% block title %}CFB Allen Ratings{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
   <header class="navbar">
-    <a class="brand" href="{{ url_for('leaderboard') }}">CFB Allen Ratings</a>
-    <form class="team-search-form" id="global-team-search" autocomplete="off">
-      <div class="team-search-wrap">
-        <input type="search" id="team-search-input" placeholder="Find team…" aria-label="Find team" aria-autocomplete="list" aria-controls="team-search-results">
-        <ul class="team-search-results" id="team-search-results" hidden></ul>
+    <div class="navbar-row navbar-row-top">
+      <a class="brand" href="{{ url_for('leaderboard') }}">
+        <img
+          class="brand-logo"
+          src="{{ url_for('static', filename='allen-ratings-logo.png') }}"
+          alt=""
+          width="160"
+          height="87"
+        >
+        <span class="brand-text">Allen Ratings</span>
+      </a>
+      <div class="season-status" aria-label="Current snapshot">
+        <span class="season-status-item">{{ meta.season_year }}</span>
+        <span class="season-status-sep">·</span>
+        <span class="season-status-item">Week {{ meta.current_week or '—' }}</span>
+        <span class="season-status-sep">·</span>
+        <span class="season-status-item">{% block sim_count_label %}{{ meta.sim_count }}{% endblock %} sims</span>
       </div>
-    </form>
-    <nav class="nav-primary">
-      <a href="{{ url_for('leaderboard') }}" class="{% if active == 'leaderboard' %}active{% endif %}">Rankings</a>
-      <a href="{{ url_for('previous_years') }}" class="{% if active == 'previous_years' %}active{% endif %}">Previous Years</a>
-      <a href="{{ url_for('schedule') }}" class="{% if active == 'schedule' %}active{% endif %}">Schedule</a>
-      <a href="{{ url_for('bracket') }}" class="{% if active == 'bracket' %}active{% endif %}">Bracket</a>
-      <a href="{{ url_for('methodology') }}" class="{% if active == 'methodology' %}active{% endif %}">How it works</a>
-    </nav>
-    <nav class="nav-secondary">
-      <a href="{{ url_for('compare') }}" class="{% if active == 'compare' %}active{% endif %}">Compare</a>
-      <a href="{{ url_for('matchup') }}" class="{% if active == 'matchup' %}active{% endif %}">Matchup</a>
-      <a href="{{ url_for('fields') }}" class="{% if active == 'fields' %}active{% endif %}">Playoff Fields</a>
-      <a href="{{ url_for('conferences') }}" class="{% if active == 'conferences' %}active{% endif %}">Conferences</a>
-    </nav>
-    <div class="meta">{{ meta.season_year }} · Week {{ meta.current_week or '—' }} · {% block sim_count_label %}{{ meta.sim_count }}{% endblock %} sims</div>
-    <img
-      class="navbar-logo"
-      src="{{ url_for('static', filename='allen-ratings-logo.png') }}"
-      alt="Allen Ratings"
-      width="1408"
-      height="768"
-    >
+    </div>
+    <div class="navbar-row navbar-row-main">
+      <form class="team-search-form" id="global-team-search" autocomplete="off">
+        <label class="sr-only" for="team-search-input">Jump to team</label>
+        <div class="team-search-wrap">
+          <input type="search" id="team-search-input" placeholder="Jump to team…" aria-label="Jump to team" aria-autocomplete="list" aria-controls="team-search-results">
+          <ul class="team-search-results" id="team-search-results" hidden></ul>
+        </div>
+      </form>
+      <nav class="nav-primary" aria-label="Primary">
+        <a href="{{ url_for('leaderboard') }}" class="{% if active == 'leaderboard' %}active{% endif %}">Rankings</a>
+        <a href="{{ url_for('schedule') }}" class="{% if active == 'schedule' %}active{% endif %}">Schedule</a>
+        <a href="{{ url_for('bracket') }}" class="{% if active == 'bracket' %}active{% endif %}">Bracket</a>
+        <a href="{{ url_for('conferences') }}" class="{% if active == 'conferences' %}active{% endif %}">Conferences</a>
+        <a href="{{ url_for('methodology') }}" class="{% if active == 'methodology' %}active{% endif %}">How it works</a>
+      </nav>
+      <details class="nav-more">
+        <summary>More</summary>
+        <div class="nav-more-panel" role="navigation" aria-label="More pages">
+          <a href="{{ url_for('previous_years') }}" class="{% if active == 'previous_years' %}active{% endif %}">Previous Years</a>
+          <a href="{{ url_for('compare') }}" class="{% if active == 'compare' %}active{% endif %}">Compare</a>
+          <a href="{{ url_for('matchup') }}" class="{% if active == 'matchup' %}active{% endif %}">Matchup</a>
+          <a href="{{ url_for('fields') }}" class="{% if active == 'fields' %}active{% endif %}">Playoff Fields</a>
+        </div>
+      </details>
+    </div>
   </header>
   <main class="container">
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <a href="{{ preseason_viewer_url }}" target="_blank" rel="noopener">Season Preview (preseason)</a>
+    <p class="site-footer-updated">
+      Data updated {{ meta.exported_at[:10] if meta.exported_at else '—' }}
+    </p>
+    <p class="site-footer-links">
+      <a href="{{ preseason_viewer_url }}" target="_blank" rel="noopener">Season Preview (preseason)</a>
+    </p>
   </footer>
   <script>
     (function() {
