@@ -21,6 +21,7 @@ from cfb_rating.playoff_worthiness_enrich import (
     game_records_from_viewer_games,
     week_rankings_missing_playoff_worthiness,
 )
+from cfb_rating.team_display import team_name_school_only
 from cfb_rating.viz_hub import build_viz_payload
 
 APP_DIR = Path(__file__).resolve().parent
@@ -1118,6 +1119,10 @@ def create_app() -> Flask:
     @app.template_filter("conf_color")
     def conf_color(conf: str) -> str:
         return CONFERENCE_COLORS.get(conf or "", "#555555")
+
+    @app.template_filter("team_school")
+    def team_school_filter(name: str) -> str:
+        return team_name_school_only(name)
 
     @app.template_filter("pct")
     def fmt_pct(val) -> str:

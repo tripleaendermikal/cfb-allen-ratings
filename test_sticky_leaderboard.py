@@ -14,6 +14,9 @@ class StickyLeaderboardTests(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertIn("data-table--sticky-leader", resp.get_data(as_text=True))
         self.assertIn("stickyLeaderboardColumns", resp.get_data(as_text=True))
+        html = resp.get_data(as_text=True)
+        self.assertIn("Ohio State</a>", html)
+        self.assertNotIn("Ohio State Buckeyes</a>", html)
 
 
 if __name__ == "__main__":
