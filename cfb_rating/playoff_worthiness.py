@@ -59,6 +59,7 @@ def hypothetical_resume_margin(
     team_games = [
         g for g in week_games if team_id in (g.home_team_id, g.away_team_id)
     ]
+    # Always append four synthetic wins; rematches vs anchors still count separately.
     augmented = list(team_games) + synthetic_quality_wins(team_id, anchor_ids)
     wins, games_played = team_record_from_games(augmented, team_id)
     overall = overall_by_team[team_id]

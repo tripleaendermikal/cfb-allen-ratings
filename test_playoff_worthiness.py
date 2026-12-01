@@ -11,6 +11,7 @@ from cfb_rating.playoff_worthiness import (
     synthetic_quality_wins,
 )
 from cfb_rating.rating_algorithm import GameRecord
+from cfb_rating.resume import _sides_for_team, bayesian_win_pct, team_record_from_games
 
 
 class PlayoffWorthinessTests(unittest.TestCase):
@@ -28,6 +29,28 @@ class PlayoffWorthinessTests(unittest.TestCase):
         self.assertCountEqual(
             [g.away_team_id for g in games],
             ["1", "4", "8", "12"],
+        )
+
+    def test_repeat_opponent_real_and_synthetic_both_count(self) -> None:
+        """A real game vs an anchor plus the synthetic rematch are separate games."""
+        overall = {str(i): float(13 - i) for i in (1, 4, 8, 12)}
+        anchors = ["1", "4", "8", "12"]
+        real = GameRecord("12", "4", 10.0, 17.0, 100.0, 100.0, neutral_site=False)
+        augmented = [real] + synthetic_quality_wins("12", anchors)
+        wins, gp = team_record_from_games(augmented, "12")
+        self.assertEqual(gp, 5)
+        self.assertEqual(wins, 4)
+        sides = _sides_for_team("12", augmented, overall)
+        vs_four = sum(1 for _is_home, opp, _a in sides if opp == overall["4"])
+        self.assertEqual(vs_four, 2)
+
+        w_no_real, gp_no_real = team_record_from_games(
+            synthetic_quality_wins("12", anchors), "12"
+        )
+        self.assertEqual(gp_no_real, 4)
+        self.assertLess(
+            bayesian_win_pct(wins, gp),
+            bayesian_win_pct(w_no_real, gp_no_real),
         )
 
     def test_worthiness_rank_improves_with_quality_wins(self) -> None:
