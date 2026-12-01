@@ -102,7 +102,7 @@
     <tr>
       <td class="num" data-value="{{ row.display_rank }}">{{ row.display_rank }}</td>
       <td data-value="{{ row.team_name }}">
-        <a href="{{ url_for('team_detail', team_id=row.team_id) }}">{{ row.team_name }}</a>
+        <a href="{{ url_for('team_detail', team_id=row.team_id) }}">{{ row.team_name | team_school }}</a>
       </td>
       <td data-value="{{ row.conference }}">
         {% if row.conference %}

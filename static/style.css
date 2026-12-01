@@ -401,6 +401,11 @@ table.data-table tbody tr:nth-child(even) td {
 table.data-table tr:hover td { background: var(--surface2); }
 
 /* Rankings: pin # and team on horizontal scroll; header row stays pinned vertically in pane */
+table.data-table.data-table--sticky-leader,
+table.data-table.data-table--rankings {
+  font-size: 0.82rem;
+}
+
 table.data-table.data-table--sticky-leader {
   border-collapse: separate;
   border-spacing: 0;
@@ -423,8 +428,8 @@ table.data-table.data-table--sticky-leader {
   z-index: 1;
   background: var(--surface);
   box-shadow: 4px 0 8px rgba(0, 0, 0, 0.25);
-  min-width: 8.5rem;
-  max-width: 11rem;
+  min-width: 7rem;
+  max-width: 9.5rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
