@@ -34,13 +34,17 @@ class VizHubTests(unittest.TestCase):
             payload = build_viz_payload(store, week)
         for key in (
             "timeline",
-            "blend",
-            "equity",
             "wins",
             "resume_scatter",
             "playoff_worthiness",
         ):
             self.assertIn(key, payload)
+
+    def test_removed_views_fallback_to_timeline(self):
+        for view in ("blend", "equity"):
+            resp = self.client.get(f"/charts?view={view}")
+            self.assertEqual(resp.status_code, 200)
+            self.assertIn('value="timeline"', resp.get_data(as_text=True))
 
 
 if __name__ == "__main__":

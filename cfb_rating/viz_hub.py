@@ -63,43 +63,6 @@ def build_viz_payload(store: "DataStore", week: int) -> dict:
             "resume": resume,
         }
 
-    blend_points: list[dict] = []
-    for r in fbs_rows:
-        g = int(r.get("fbs_games_played") or 0)
-        pre_wt = (10 - min(g, 10)) / 10.0
-        blend_points.append(
-            {
-                "team_id": r["team_id"],
-                "team_name": r["team_name"],
-                "games": g,
-                "preseason_weight": round(pre_wt, 3),
-                "overall": r.get("overall_margin"),
-                "algorithm": r.get("algorithm_margin"),
-                "some_preseason": r.get("some_preseason_margin"),
-            }
-        )
-
-    conf_agg: dict[str, dict] = {}
-    for r in fbs_rows:
-        conf = r.get("conference") or "Other"
-        bucket = conf_agg.setdefault(
-            conf,
-            {
-                "conference": conf,
-                "color": CONFERENCE_COLORS.get(conf, "#555555"),
-                "title_pct": 0.0,
-                "playoff_pct": 0.0,
-                "conf_champ_pct": 0.0,
-                "teams": 0,
-            },
-        )
-        bucket["teams"] += 1
-        bucket["title_pct"] += float(r.get("title_odds_pct") or 0)
-        bucket["playoff_pct"] += float(r.get("eligibility_pct") or 0)
-        bucket["conf_champ_pct"] += float(r.get("conf_champ_odds_pct") or 0)
-
-    equity = sorted(conf_agg.values(), key=lambda x: -x["title_pct"])
-
     win_teams: dict[str, dict] = {}
     for t in store.fbs_teams:
         tid = t["team_id"]
@@ -164,8 +127,6 @@ def build_viz_payload(store: "DataStore", week: int) -> dict:
             "team_ids": timeline_ids,
             "series": timeline_series,
         },
-        "blend": {"points": blend_points},
-        "equity": {"conferences": equity},
         "wins": {"teams": win_teams, "labels": [str(i) for i in range(13)]},
         "resume_scatter": {"points": scatter_pts},
         "playoff_worthiness": {"points": pw_pts[:40]},

@@ -22,14 +22,6 @@
             <span>Season timeline</span>
           </label>
           <label class="segmented-item">
-            <input type="radio" name="view" value="blend" {% if view == 'blend' %}checked{% endif %} onchange="this.form.submit()">
-            <span>Rating blend</span>
-          </label>
-          <label class="segmented-item">
-            <input type="radio" name="view" value="equity" {% if view == 'equity' %}checked{% endif %} onchange="this.form.submit()">
-            <span>Conference equity</span>
-          </label>
-          <label class="segmented-item">
             <input type="radio" name="view" value="wins" {% if view == 'wins' %}checked{% endif %} onchange="this.form.submit()">
             <span>Win distribution</span>
           </label>
@@ -60,43 +52,6 @@
     <div class="viz-timeline-toggles" id="timeline-toggles" role="group" aria-label="Teams on chart"></div>
     <div class="viz-chart-wrap viz-chart-wrap--tall">
       <canvas id="chart-timeline" aria-label="Season timeline chart"></canvas>
-    </div>
-  </section>
-
-  <section class="card viz-panel" id="panel-blend" data-viz-panel="blend" {% if view != 'blend' %}hidden{% endif %}>
-    <h2 class="viz-panel-title">How preseason fades into the algorithm</h2>
-    <p class="viz-panel-desc">Preseason weight is (10 − min(games, 10)) / 10. Compare one team or the FBS field average by games played.</p>
-    <label class="viz-inline-label">
-      Team
-      <select id="blend-team-select"></select>
-    </label>
-    <div class="viz-chart-wrap">
-      <canvas id="chart-blend" aria-label="Rating blend chart"></canvas>
-    </div>
-  </section>
-
-  <section class="card viz-panel" id="panel-equity" data-viz-panel="equity" {% if view != 'equity' %}hidden{% endif %}>
-    <h2 class="viz-panel-title">Conference equity (summed across member teams)</h2>
-    <p class="viz-panel-desc">Totals of title odds, playoff eligibility %, and conference-championship odds % across each conference’s FBS teams.</p>
-    <div class="viz-equity-charts">
-      <div class="viz-equity-block">
-        <h3>National title</h3>
-        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-title-wrap">
-          <canvas id="chart-equity-title"></canvas>
-        </div>
-      </div>
-      <div class="viz-equity-block">
-        <h3>Playoff field</h3>
-        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-playoff-wrap">
-          <canvas id="chart-equity-playoff"></canvas>
-        </div>
-      </div>
-      <div class="viz-equity-block">
-        <h3>Conf championship</h3>
-        <div class="viz-chart-wrap viz-chart-wrap--equity" id="equity-conf-wrap">
-          <canvas id="chart-equity-conf"></canvas>
-        </div>
-      </div>
     </div>
   </section>
 

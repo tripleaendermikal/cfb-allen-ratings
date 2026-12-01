@@ -1577,8 +1577,6 @@ def create_app() -> Flask:
         view_raw = request.args.get("view", "timeline").strip().lower()
         views = (
             "timeline",
-            "blend",
-            "equity",
             "wins",
             "scatter",
             "playoff_worthiness",

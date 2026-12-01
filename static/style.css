@@ -1556,11 +1556,6 @@ table.data-table.compact-table { font-size: 0.85rem; }
   height: 440px;
 }
 
-.viz-chart-wrap--equity {
-  height: auto;
-  min-height: 160px;
-}
-
 .viz-timeline-toggles {
   display: flex;
   flex-wrap: wrap;
@@ -1599,21 +1594,3 @@ table.data-table.compact-table { font-size: 0.85rem; }
   font-size: 0.92rem;
 }
 
-.viz-equity-charts {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.viz-equity-block h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-@media (min-width: 900px) {
-  .viz-equity-charts {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: start;
-  }
-}
