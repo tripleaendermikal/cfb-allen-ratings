@@ -411,13 +411,6 @@ table.data-table tr:hover td { background: var(--surface2); }
   color: #fff;
 }
 
-.badge.conf-badge {
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--conf-color, var(--border));
-  font-weight: 500;
-}
-
 .chart-wrap,
 .season-chart-wrap {
   position: relative;

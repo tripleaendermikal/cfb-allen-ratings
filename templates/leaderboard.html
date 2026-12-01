@@ -106,7 +106,7 @@
       </td>
       <td data-value="{{ row.conference }}">
         {% if row.conference %}
-        <span class="badge conf-badge" style="--conf-color: {{ row.conference | conf_color }}">{{ row.conference }}</span>
+        <span class="badge" style="background:{{ row.conference | conf_color }}">{{ row.conference }}</span>
         {% endif %}
       </td>
       {% if ranking_mode not in ('resume', 'forecast_resume', 'playoff_worthiness') %}
