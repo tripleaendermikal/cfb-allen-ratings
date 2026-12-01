@@ -34,6 +34,22 @@
     Opponents still use Overall. For each traditional sim, that yield is averaged across sims for the displayed
     Forecast Resume margin.
   </p>
+  <p>
+    <strong>Playoff Worthiness</strong> asks how strong a team’s <strong>resume</strong> would look if it also had
+    four extra <strong>neutral FBS wins</strong> against a fixed quality bar: the teams at Overall ranks
+    <strong>1, 4, 8, and 12</strong> that week. Those wins are added on top of the real schedule (not substituted
+    for it). If the team is one of those anchors, it still gets a synthetic win in that slot (a rematch against
+    itself on a neutral field). If it already played an anchor during the season, the synthetic meeting counts as a
+    <strong>second game</strong>—both results feed wins, games played, and resume calibration.
+  </p>
+  <p>
+    On that augmented schedule, each team’s rating is calibrated the same way as <strong>Resume</strong>
+    (expected win% vs Clopper–Pearson midpoint; opponents fixed at Overall). The resulting
+    <strong>hypothetical resume margin</strong> is what the Playoff Worthiness leaderboard sorts by
+    (column <strong>Hypo Resume</strong>). Rank <strong>#</strong> is where that hypothetical rating would place the
+    team if everyone else kept their <strong>actual</strong> resume—so you can compare “resume with four quality
+    wins” across the field. <strong>Actual Resume</strong> is shown alongside for context.
+  </p>
 </div>
 
 <div class="card prose">
@@ -61,6 +77,8 @@
     <dd>Overall adjusted to align sim-style expected win% on completed FBS games with the Clopper–Pearson 50% midpoint (see In-season rankings above).</dd>
     <dt>Forecast Resume margin</dt>
     <dd>Mean end-of-season Resume margin across in-season sims (same CP midpoint target on each sim’s FBS record).</dd>
+    <dt>Playoff Worthiness (hypothetical resume)</dt>
+    <dd>Resume margin after adding four neutral wins vs Overall #1, #4, #8, and #12; leaderboard ranks by this hypo resume vs others’ actual resume.</dd>
     <dt>No Preseason</dt>
     <dd>Algorithm-only margin rating from completed FBS-vs-FBS results.</dd>
     <dt>Record</dt>
