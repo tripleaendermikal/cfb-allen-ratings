@@ -79,6 +79,11 @@ def win_probability(margin: float, home_flag_val: float) -> float:
     return math.exp(x) / (1.0 + math.exp(x))
 
 
+def _game_week(row: dict[str, str]) -> int | None:
+    raw = (row.get("week") or "").strip()
+    return int(raw) if raw.isdigit() else None
+
+
 def win_probability_for_game(
     margin: float,
     home_row: dict[str, str],
@@ -91,6 +96,7 @@ def win_probability_for_game(
         neutral_site=home_row.get("neutral_site", ""),
         home_team_id=home_row.get("team_id", ""),
         away_team_id=away_row.get("team_id", ""),
+        game_week=_game_week(home_row) or _game_week(away_row),
     )
 
 

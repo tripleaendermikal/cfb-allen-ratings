@@ -17,17 +17,37 @@ def site_home_flag(neutral_site: bool, home_away: str) -> float:
     return 0.0
 
 
-def win_probability_from_margin(margin: float, home_flag_val: float) -> float:
-    """P(home win) from fitted preseason logistic (matches in-season sim)."""
-    x = 0.175 * margin + 0.475 * home_flag_val
+def win_probability_from_margin(
+    margin: float,
+    home_flag_val: float,
+    *,
+    game_week: int | None = None,
+) -> float:
+    """P(home win) with diff-state HFA flag (1=full, 0=neutral); uses weekly β when set."""
+    from cfb_rating.weekly_logistic_coeffs import (
+        beta_margin_for_week,
+        global_hfa_log_odds,
+    )
+
+    beta_m = beta_margin_for_week(game_week)
+    beta_diff, _ = global_hfa_log_odds()
+    x = beta_m * margin + beta_diff * float(home_flag_val)
     return math.exp(x) / (1.0 + math.exp(x))
 
 
-def equivalent_opponent_margin(team_margin: float, mean_win_pct: float) -> float:
-    """Neutral-site opponent margin with the same logistic as ``win_probability_from_margin``."""
+def equivalent_opponent_margin(
+    team_margin: float,
+    mean_win_pct: float,
+    *,
+    game_week: int | None = None,
+) -> float:
+    """Neutral-site opponent margin with the same logistic as in-season sim."""
+    from cfb_rating.weekly_logistic_coeffs import beta_margin_for_week
+
+    beta_m = beta_margin_for_week(game_week)
     p = min(max(float(mean_win_pct), 1e-9), 1.0 - 1e-9)
     logit = math.log(p / (1.0 - p))
-    return float(team_margin) - logit / 0.175
+    return float(team_margin) - logit / beta_m
 
 
 def team_win_probability(
@@ -38,6 +58,7 @@ def team_win_probability(
     away_rating: float,
     *,
     neutral_site: bool = False,
+    game_week: int | None = None,
 ) -> float:
     """P(team_id wins) given home/away ratings on the game."""
     margin_home = home_rating - away_rating
@@ -46,6 +67,7 @@ def team_win_probability(
         neutral_site=neutral_site,
         home_team_id=home_team_id,
         away_team_id=away_team_id,
+        game_week=game_week,
     )
     if team_id == home_team_id:
         return p_home

@@ -98,6 +98,18 @@ class WeeklyLogisticWinTests(unittest.TestCase):
             self.assertEqual(row["intercept"], 0.0)
             self.assertAlmostEqual(row["beta_hfa_diff"], g["beta_hfa_diff"], places=5)
             self.assertAlmostEqual(row["beta_hfa_same"], g["beta_hfa_same"], places=5)
+            self.assertIn("beta_margin_smoothed", row)
+
+    def test_smoothing_reduces_week10_spike(self) -> None:
+        from cfb_rating.weekly_logistic_coeffs import attach_smoothed_margin
+
+        rows = [
+            {"week": 9, "beta_margin": 0.10, "se_beta_margin": 0.015},
+            {"week": 10, "beta_margin": 0.072, "se_beta_margin": 0.010},
+            {"week": 11, "beta_margin": 0.078, "se_beta_margin": 0.011},
+        ]
+        attach_smoothed_margin(rows, sigma=1.25)
+        self.assertGreater(rows[1]["beta_margin_smoothed"], rows[1]["beta_margin"])
 
 
 if __name__ == "__main__":
