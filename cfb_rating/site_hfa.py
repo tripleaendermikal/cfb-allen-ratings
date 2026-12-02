@@ -9,8 +9,8 @@ from cfb_rating.fbs_team_us_states import state_for_team
 DEFAULT_SITE_HFA = 3.0
 SAME_STATE_SITE_HFA = 1.56
 
-def _logistic_p_home(margin_home: float, home_flag_val: float) -> float:
-    x = 0.175 * margin_home + 0.475 * home_flag_val
+
+def _logistic_p_from_logit(x: float) -> float:
     return math.exp(x) / (1.0 + math.exp(x))
 
 
@@ -55,10 +55,21 @@ def win_probability_home(
     neutral_site: object,
     home_team_id: str,
     away_team_id: str,
+    game_week: int | None = None,
 ) -> float:
-    """P(home wins) with full logistic home_flag or same-state margin bump."""
+    """P(home wins) using calibrated global HFA and smoothed weekly β_margin."""
+    from cfb_rating.weekly_logistic_coeffs import (
+        beta_margin_for_week,
+        global_hfa_log_odds,
+    )
+
+    beta_m = beta_margin_for_week(game_week)
+    beta_diff, beta_same = global_hfa_log_odds()
+    m = float(margin_home)
     if _is_neutral_site(neutral_site):
-        return _logistic_p_home(float(margin_home), 0.0)
-    if same_state_home_game(home_team_id, away_team_id):
-        return _logistic_p_home(float(margin_home) + SAME_STATE_SITE_HFA, 0.0)
-    return _logistic_p_home(float(margin_home), 1.0)
+        x = beta_m * m
+    elif same_state_home_game(home_team_id, away_team_id):
+        x = beta_m * m + beta_same
+    else:
+        x = beta_m * m + beta_diff
+    return _logistic_p_from_logit(x)

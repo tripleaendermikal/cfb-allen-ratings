@@ -9,7 +9,7 @@
   const labels = c.weeks.map(function (w) { return 'W' + w; });
   const ref = payload.production_reference || {};
 
-  function makeBandChart(canvasId, key, refKey, color, label) {
+  function makeBandChart(canvasId, key, refKey, color, label, overlayKey) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const loKey = key + '_ci_lo';
@@ -48,9 +48,21 @@
         fill: '-1',
       },
     ];
+    if (overlayKey && c[overlayKey]) {
+      datasets.push({
+        label: 'β margin (smoothed — in sim)',
+        data: c[overlayKey],
+        borderColor: '#c084fc',
+        borderDash: [6, 3],
+        borderWidth: 2.5,
+        pointRadius: 3,
+        tension: 0.2,
+        fill: false,
+      });
+    }
     if (refLine != null) {
       datasets.push({
-        label: 'Production sim',
+        label: 'Legacy constant (0.175)',
         data: labels.map(function () { return refLine; }),
         borderColor: '#94a3b8',
         borderDash: [8, 4],
@@ -81,7 +93,14 @@
   }
 
   if (window.__WEEKLY_LOGISTIC_PAGE__) {
-    makeBandChart('wl-chart-margin', 'beta_margin', 'beta_margin', '#3d8bfd', 'β margin');
+    makeBandChart(
+      'wl-chart-margin',
+      'beta_margin',
+      'beta_margin',
+      '#3d8bfd',
+      'β margin (raw fit)',
+      'beta_margin_smoothed'
+    );
     makeBandChart('wl-chart-hfa-diff', 'beta_hfa_diff', 'beta_hfa_diff', '#22c55e', 'β HFA diff');
     makeBandChart('wl-chart-hfa-same', 'beta_hfa_same', null, '#f97316', 'β HFA same');
     return;

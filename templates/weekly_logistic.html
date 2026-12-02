@@ -21,7 +21,9 @@
       (pooled once across all seasons/weeks: diff-state
       {{ '%.3f'|format(payload.global_hfa.beta_hfa_diff) }},
       same-state {{ '%.3f'|format(payload.global_hfa.beta_hfa_same) }}).
-      Shaded bands on the margin chart are 95% intervals for that week’s β<sub>margin</sub>.
+      Raw fits are Gaussian-smoothed (inverse-variance weights; σ=1.25 weeks) for
+      <strong>in-season sims</strong> — see the purple dashed line on the margin chart.
+      Shaded bands are 95% intervals on the raw weekly β<sub>margin</sub>.
     </p>
   </div>
 
@@ -52,7 +54,8 @@
           <tr>
             <th>Week</th>
             <th>n</th>
-            <th>β margin</th>
+            <th>β margin (raw)</th>
+            <th>β margin (smooth)</th>
             <th>β HFA diff</th>
             <th>β HFA same</th>
             <th>Intercept</th>
@@ -65,6 +68,7 @@
             <td>W{{ row.week }}</td>
             <td>{{ row.n_games }}</td>
             <td>{{ '%.4f'|format(row.beta_margin) }}</td>
+            <td>{{ '%.4f'|format(row.beta_margin_smoothed) }}</td>
             <td>{{ '%.4f'|format(row.beta_hfa_diff) }}</td>
             <td>{{ '%.4f'|format(row.beta_hfa_same) }}</td>
             <td>{{ '%.4f'|format(row.intercept) }}</td>

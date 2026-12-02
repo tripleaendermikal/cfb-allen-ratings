@@ -14,6 +14,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from cfb_paths import REPO_ROOT as ROOT
+from cfb_rating.weekly_logistic_coeffs import (  # noqa: E402
+    DEFAULT_SMOOTH_SIGMA,
+    attach_smoothed_margin,
+)
 from cfb_rating.weekly_logistic_win import (  # noqa: E402
     DEFAULT_MAX_WEEK,
     DEFAULT_SEASONS,
@@ -64,6 +68,12 @@ def main() -> int:
     )
     parser.add_argument("--csv-out", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--json-out", type=Path, default=DEFAULT_JSON)
+    parser.add_argument(
+        "--smooth-sigma",
+        type=float,
+        default=DEFAULT_SMOOTH_SIGMA,
+        help="Gaussian σ (weeks) for production β_margin smoothing",
+    )
     args = parser.parse_args()
     seasons = tuple(args.seasons or DEFAULT_SEASONS)
 
@@ -95,6 +105,7 @@ def main() -> int:
         beta_hfa_same=beta_hfa_same,
     )
     week_rows = [fit_result_to_dict(f) for f in by_week]
+    margin_smoothed = attach_smoothed_margin(week_rows, sigma=args.smooth_sigma)
     write_csv(args.csv_out, week_rows)
 
     payload = {
@@ -115,6 +126,11 @@ def main() -> int:
             "intercept": 0,
             "hfa_constant_all_weeks": True,
             "beta_margin_varies_by_week": True,
+            "production_uses_smoothed_beta_margin": True,
+        },
+        "smoothing": {
+            "method": "gaussian_inverse_variance",
+            "sigma_weeks": args.smooth_sigma,
         },
         "global_hfa": global_hfa,
         "ridge_hfa": 1.0,
@@ -125,7 +141,11 @@ def main() -> int:
             "implied_margin_units_diff_hfa": round(0.475 / 0.175, 4),
         },
         "by_week": week_rows,
-        "chart": build_chart_payload(by_week, global_hfa=global_hfa),
+        "chart": build_chart_payload(
+            by_week,
+            global_hfa=global_hfa,
+            beta_margin_smoothed=margin_smoothed,
+        ),
     }
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

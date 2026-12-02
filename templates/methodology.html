@@ -94,7 +94,7 @@
     Global HFA (constant every week, intercept 0): diff-state
     {{ '%.3f'|format(weekly_logistic.global_hfa.beta_hfa_diff) }},
     same-state {{ '%.3f'|format(weekly_logistic.global_hfa.beta_hfa_same) }}
-    · only β<sub>margin</sub> varies by week · production ref 0.175 / 0.475
+    · sims use <strong>smoothed</strong> β<sub>margin</sub> by week + global HFA above (legacy 0.175 / 0.475 in JSON reference only)
   </p>
   <p><a href="{{ url_for('weekly_logistic') }}">Per-week coefficients, separate charts &amp; table →</a></p>
 </div>

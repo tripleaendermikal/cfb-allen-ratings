@@ -22,7 +22,12 @@
   "model_spec": {
     "intercept": 0,
     "hfa_constant_all_weeks": true,
-    "beta_margin_varies_by_week": true
+    "beta_margin_varies_by_week": true,
+    "production_uses_smoothed_beta_margin": true
+  },
+  "smoothing": {
+    "method": "gaussian_inverse_variance",
+    "sigma_weeks": 1.25
   },
   "global_hfa": {
     "intercept": 0.0,
@@ -57,7 +62,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.014925,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.103396
     },
     {
       "week": 2,
@@ -76,7 +82,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.014981,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.10253
     },
     {
       "week": 3,
@@ -95,7 +102,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.01438,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.10275
     },
     {
       "week": 4,
@@ -114,7 +122,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.015354,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.103649
     },
     {
       "week": 5,
@@ -133,7 +142,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.016535,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.103534
     },
     {
       "week": 6,
@@ -152,7 +162,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.01732,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.099471
     },
     {
       "week": 7,
@@ -171,7 +182,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.015007,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.092533
     },
     {
       "week": 8,
@@ -190,7 +202,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.013445,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.087517
     },
     {
       "week": 9,
@@ -209,7 +222,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.014073,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.08407
     },
     {
       "week": 10,
@@ -228,7 +242,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.010743,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.081559
     },
     {
       "week": 11,
@@ -247,7 +262,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.011025,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.082945
     },
     {
       "week": 12,
@@ -266,7 +282,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.011501,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.088721
     },
     {
       "week": 13,
@@ -285,7 +302,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.012028,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.096275
     },
     {
       "week": 14,
@@ -304,7 +322,8 @@
       "se_intercept": 0.0,
       "se_beta_margin": 0.021293,
       "se_beta_hfa_diff": 0.0,
-      "se_beta_hfa_same": 0.0
+      "se_beta_hfa_same": 0.0,
+      "beta_margin_smoothed": 0.103757
     }
   ],
   "chart": {
@@ -467,6 +486,22 @@
       0.421938,
       0.421938,
       0.421938
+    ],
+    "beta_margin_smoothed": [
+      0.103396,
+      0.10253,
+      0.10275,
+      0.103649,
+      0.103534,
+      0.099471,
+      0.092533,
+      0.087517,
+      0.08407,
+      0.081559,
+      0.082945,
+      0.088721,
+      0.096275,
+      0.103757
     ]
   }
 }

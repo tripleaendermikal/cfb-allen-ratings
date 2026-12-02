@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 from collections import defaultdict
 from typing import Mapping, Sequence
 
@@ -11,7 +10,7 @@ from cfb_rating.clopper_pearson import (
     clopper_pearson_midpoint,
 )
 from cfb_rating.rating_algorithm import GameRecord
-from cfb_rating.site_hfa import SAME_STATE_SITE_HFA, same_state_home_game
+from cfb_rating.site_hfa import win_probability_home
 
 RESUME_STEP = 0.01
 MAX_RESUME_ITERATIONS = 1000
@@ -73,20 +72,6 @@ def _games_by_team(
     return by_team
 
 
-def _home_logit_addend(game: GameRecord) -> float:
-    """Additive term so logistic(0.175 * margin_home + addend) matches site HFA."""
-    if game.neutral_site:
-        return 0.0
-    if same_state_home_game(game.home_team_id, game.away_team_id):
-        return 0.175 * SAME_STATE_SITE_HFA
-    return 0.475
-
-
-def _logistic_p_home(margin_home: float, addend: float) -> float:
-    x = 0.175 * margin_home + addend
-    return math.exp(x) / (1.0 + math.exp(x))
-
-
 def _rating_for_side(
     team_id: str,
     subject_id: str,
@@ -114,8 +99,12 @@ def expected_win_pct(
         away_r = _rating_for_side(
             game.away_team_id, team_id, resume_rating, overall_by_team
         )
-        p_home = _logistic_p_home(
-            home_r - away_r, _home_logit_addend(game)
+        p_home = win_probability_home(
+            home_r - away_r,
+            neutral_site=game.neutral_site,
+            home_team_id=game.home_team_id,
+            away_team_id=game.away_team_id,
+            game_week=game.week,
         )
         if team_id == game.home_team_id:
             probs.append(p_home)
@@ -130,17 +119,23 @@ def _expected_from_sides(
     resume: float,
     sides: Sequence[tuple[bool, float, float]],
 ) -> float:
-    """sides: (is_home, opponent_overall, home_logit_addend)."""
+    """sides: (is_home, opponent_overall, game)."""
     if not sides:
         return 0.0
     total = 0.0
-    for is_home, opp, addend in sides:
+    for is_home, opp, game in sides:
         if is_home:
-            p_home = _logistic_p_home(resume - opp, addend)
-            total += p_home
+            margin_home = resume - opp
         else:
-            p_home = _logistic_p_home(opp - resume, addend)
-            total += 1.0 - p_home
+            margin_home = opp - resume
+        p_home = win_probability_home(
+            margin_home,
+            neutral_site=game.neutral_site,
+            home_team_id=game.home_team_id,
+            away_team_id=game.away_team_id,
+            game_week=game.week,
+        )
+        total += p_home if is_home else 1.0 - p_home
     return total / len(sides)
 
 
@@ -175,17 +170,15 @@ def _sides_for_team(
     team_id: str,
     team_games: Sequence[GameRecord],
     overall_by_team: Mapping[str, float],
-) -> list[tuple[bool, float, float]]:
-    sides: list[tuple[bool, float, float]] = []
-    addend_by_game = {id(game): _home_logit_addend(game) for game in team_games}
+) -> list[tuple[bool, float, GameRecord]]:
+    sides: list[tuple[bool, float, GameRecord]] = []
     for game in team_games:
-        addend = addend_by_game[id(game)]
         if team_id == game.home_team_id:
             opp = overall_by_team.get(game.away_team_id, 0.0)
-            sides.append((True, opp, addend))
+            sides.append((True, opp, game))
         elif team_id == game.away_team_id:
             opp = overall_by_team.get(game.home_team_id, 0.0)
-            sides.append((False, opp, addend))
+            sides.append((False, opp, game))
     return sides
 
 

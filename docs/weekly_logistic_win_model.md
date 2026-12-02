@@ -28,11 +28,22 @@ Outputs:
 
 The **How it works** page includes a combined chart; **[`/weekly-logistic`](/weekly-logistic)** has separate charts (with 95% bands) and a full coefficient table per week.
 
-Fits use mild ridge (λ=1) on intercept and HFA terms to limit early-season separation artifacts; margin is unpenalized.
+Fits use mild ridge (λ=1) on HFA terms when estimating the global HFA pair; per-week margin is unpenalized.
 
-## Comparison to in-season sim
+### Smoothing & production
 
-Production sims use fixed values in [`cfb_rating/win_prob.py`](../cfb_rating/win_prob.py) and [`cfb_rating/site_hfa.py`](../cfb_rating/site_hfa.py):
+Raw weekly **β_margin** is smoothed with a Gaussian kernel in week space (default **σ = 1.25**), weighting each week by **1/SE²**. The result **`beta_margin_smoothed`** is what in-season code loads from this JSON via [`cfb_rating/weekly_logistic_coeffs.py`](../cfb_rating/weekly_logistic_coeffs.py).
+
+**Sims and resume** call [`cfb_rating/site_hfa.py`](../cfb_rating/site_hfa.py) `win_probability_home(..., game_week=W)`:
+
+- **β_margin** = smoothed value for week `W` (weeks &gt; max week clamp to 14; missing week → average smoothed β).
+- **HFA** = global fitted `beta_hfa_diff` / `beta_hfa_same` (log-odds indicators).
+
+Refit with `python3 scripts/fit_weekly_logistic_win_model.py` after archive updates.
+
+## Comparison to legacy constants
+
+Pre-calibration sims used fixed values (still listed as `production_reference` in JSON):
 
 | Term | Production | Typical pooled fit |
 |------|------------|-------------------|

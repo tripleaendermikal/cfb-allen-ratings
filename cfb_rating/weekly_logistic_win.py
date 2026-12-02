@@ -541,6 +541,7 @@ def build_chart_payload(
     fits: Sequence[FitResult],
     *,
     global_hfa: dict[str, float] | None = None,
+    beta_margin_smoothed: Sequence[float] | None = None,
 ) -> dict:
     weeks = [f.week for f in fits]
 
@@ -579,7 +580,12 @@ def build_chart_payload(
         s_lo, s_hi = ci_series("beta_hfa_same", 1.96)
         hfa_diff = series("beta_hfa_diff")
         hfa_same = series("beta_hfa_same")
-    return {
+    margin_smoothed = (
+        [round(float(v), 6) for v in beta_margin_smoothed]
+        if beta_margin_smoothed is not None
+        else None
+    )
+    out = {
         "weeks": weeks,
         "beta_margin": series("beta_margin"),
         "beta_margin_ci_lo": m_lo,
@@ -591,3 +597,6 @@ def build_chart_payload(
         "beta_hfa_same_ci_lo": s_lo,
         "beta_hfa_same_ci_hi": s_hi,
     }
+    if margin_smoothed is not None:
+        out["beta_margin_smoothed"] = margin_smoothed
+    return out
