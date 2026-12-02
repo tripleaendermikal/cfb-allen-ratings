@@ -8,6 +8,7 @@ from cfb_rating.rating_algorithm import GameRecord
 from cfb_rating.resume import calibrate_resume_rating, team_record_from_games
 
 QUALITY_ANCHOR_OVERALL_RANKS = (1, 4, 8, 12)
+PLAYOFF_WORTHINESS_MAX_RESUME_ITERATIONS = 3000
 
 
 def overall_anchor_team_ids(
@@ -72,6 +73,7 @@ def hypothetical_resume_margin(
         games_played,
         overall_by_team,
         augmented,
+        max_iterations=PLAYOFF_WORTHINESS_MAX_RESUME_ITERATIONS,
     )
 
 

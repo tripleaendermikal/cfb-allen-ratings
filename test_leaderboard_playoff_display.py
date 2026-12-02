@@ -31,6 +31,9 @@ class LeaderboardPlayoffDisplayTests(unittest.TestCase):
         self.assertEqual(_leaderboard_playoff_pct(self.row, "overall"), 73.9)
         self.assertEqual(_leaderboard_title_pct(self.row, "overall"), 10.3)
 
+    def test_playoff_worthiness_averages_playoff_pct(self) -> None:
+        self.assertEqual(_leaderboard_playoff_pct(self.row, "playoff_worthiness"), 73.9)
+
     def test_resume_modes_use_resume_metrics(self) -> None:
         for mode in ("resume", "forecast_resume"):
             self.assertEqual(_leaderboard_playoff_pct(self.row, mode), 63.7)
