@@ -52,19 +52,26 @@ def main() -> int:
     parser.add_argument("--max-week", type=int, default=DEFAULT_MAX_WEEK)
     parser.add_argument("--min-n", type=int, default=MIN_GAMES_DEFAULT)
     parser.add_argument(
+        "--same-week-ratings",
+        action="store_true",
+        help="Use Overall through game week W (includes that week's games; not pre-game)",
+    )
+    parser.add_argument(
         "--ratings-week-offset",
         type=int,
         default=0,
-        help="Add to game week when looking up Overall (e.g. -1 for pre-week)",
+        help="Extra week offset when --same-week-ratings (legacy)",
     )
     parser.add_argument("--csv-out", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--json-out", type=Path, default=DEFAULT_JSON)
     args = parser.parse_args()
     seasons = tuple(args.seasons or DEFAULT_SEASONS)
 
+    pregame = not args.same_week_ratings
     obs, build_stats = build_observations(
         seasons,
         max_week=args.max_week,
+        pregame=pregame,
         ratings_week_offset=args.ratings_week_offset,
     )
     if not obs:
@@ -80,12 +87,15 @@ def main() -> int:
         "seasons": list(seasons),
         "max_week": args.max_week,
         "min_n": args.min_n,
+        "pregame_ratings": pregame,
         "ratings_week_offset": args.ratings_week_offset,
         "build_stats": build_stats,
         "n_observations": len(obs),
         "notes": (
-            "Weekly Overall from previous_years.json is computed through that week's games; "
-            "same-week games share the in-week snapshot. Ties count as home losses."
+            "Pre-game mode: week W games use Overall through week W-1 from previous_years.json; "
+            "week 1 uses preseason_blended. Ties count as home losses."
+            if pregame
+            else "Same-week Overall (includes that week's results). Ties count as home losses."
         ),
         "ridge_hfa": 1.0,
         "production_reference": {
