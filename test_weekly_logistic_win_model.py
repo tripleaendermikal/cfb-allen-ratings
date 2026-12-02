@@ -66,7 +66,7 @@ class WeeklyLogisticWinTests(unittest.TestCase):
                     home_win=win,
                 )
             )
-        fit = fit_week(obs, week=5, min_n=80)
+        fit = fit_week(obs, week=5, min_n=80, beta_hfa_diff=0.5, beta_hfa_same=0.35)
         self.assertIsNotNone(fit)
         assert fit is not None
         self.assertGreater(fit.params["beta_margin"], 0.02)
@@ -84,10 +84,20 @@ class WeeklyLogisticWinTests(unittest.TestCase):
         self.assertEqual(w5.rating_week, 4)
 
     def test_committed_json_present(self) -> None:
+        import json
         from pathlib import Path
 
         path = Path(__file__).resolve().parent / "data" / "weekly_logistic_win_model.json"
         self.assertTrue(path.is_file(), "run scripts/fit_weekly_logistic_win_model.py")
+        payload = json.loads(path.read_text())
+        self.assertEqual(payload["model_spec"]["intercept"], 0)
+        self.assertTrue(payload["model_spec"]["hfa_constant_all_weeks"])
+        g = payload["global_hfa"]
+        by_week = payload["by_week"]
+        for row in by_week:
+            self.assertEqual(row["intercept"], 0.0)
+            self.assertAlmostEqual(row["beta_hfa_diff"], g["beta_hfa_diff"], places=5)
+            self.assertAlmostEqual(row["beta_hfa_same"], g["beta_hfa_same"], places=5)
 
 
 if __name__ == "__main__":

@@ -18,10 +18,10 @@ from cfb_rating.weekly_logistic_win import (  # noqa: E402
     DEFAULT_MAX_WEEK,
     DEFAULT_SEASONS,
     MIN_GAMES_DEFAULT,
-    build_observations,
     build_chart_payload,
+    build_observations,
     fit_all_weeks,
-    fit_pooled,
+    fit_pooled_hfa_zero_intercept,
     fit_result_to_dict,
 )
 
@@ -78,8 +78,22 @@ def main() -> int:
         print("No observations; check games CSVs and previous_years.json", file=sys.stderr)
         return 1
 
-    by_week = fit_all_weeks(obs, max_week=args.max_week, min_n=args.min_n)
-    pooled = fit_pooled(obs)
+    beta_hfa_diff, beta_hfa_same, hfa_se, hfa_ok = fit_pooled_hfa_zero_intercept(obs)
+    global_hfa = {
+        "intercept": 0.0,
+        "beta_hfa_diff": beta_hfa_diff,
+        "beta_hfa_same": beta_hfa_same,
+        "se_beta_hfa_diff": hfa_se["beta_hfa_diff"],
+        "se_beta_hfa_same": hfa_se["beta_hfa_same"],
+        "converged": hfa_ok,
+    }
+    by_week = fit_all_weeks(
+        obs,
+        max_week=args.max_week,
+        min_n=args.min_n,
+        beta_hfa_diff=beta_hfa_diff,
+        beta_hfa_same=beta_hfa_same,
+    )
     week_rows = [fit_result_to_dict(f) for f in by_week]
     write_csv(args.csv_out, week_rows)
 
@@ -97,6 +111,12 @@ def main() -> int:
             if pregame
             else "Same-week Overall (includes that week's results). Ties count as home losses."
         ),
+        "model_spec": {
+            "intercept": 0,
+            "hfa_constant_all_weeks": True,
+            "beta_margin_varies_by_week": True,
+        },
+        "global_hfa": global_hfa,
         "ridge_hfa": 1.0,
         "production_reference": {
             "beta_margin": 0.175,
@@ -105,8 +125,7 @@ def main() -> int:
             "implied_margin_units_diff_hfa": round(0.475 / 0.175, 4),
         },
         "by_week": week_rows,
-        "pooled_all_weeks": fit_result_to_dict(pooled) if pooled else None,
-        "chart": build_chart_payload(by_week),
+        "chart": build_chart_payload(by_week, global_hfa=global_hfa),
     }
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -118,17 +137,11 @@ def main() -> int:
     print(f"Fitted {len(by_week)} weeks (min_n={args.min_n})")
     print(f"Wrote {args.csv_out}")
     print(f"Wrote {args.json_out}")
-    if pooled:
-        bm = pooled.params["beta_margin"]
-        bd = pooled.params["beta_hfa_diff"]
-        bs = pooled.params["beta_hfa_same"]
-        print(
-            f"\nPooled (all weeks): margin={bm:.4f}, hfa_diff={bd:.4f}, "
-            f"hfa_same={bs:.4f} (n={pooled.n_games})"
-        )
-        if bm > 0:
-            print(f"  Implied diff-state HFA margin units: {bd / bm:.2f} (ref 2.71)")
-            print(f"  Implied same-state log-odds vs diff: {bs - bd:+.3f}")
+    print(
+        f"\nGlobal HFA (intercept 0, constant all weeks): "
+        f"hfa_diff={beta_hfa_diff:.4f}, hfa_same={beta_hfa_same:.4f}"
+    )
+    print("Per-week: only β_margin is estimated.")
     return 0
 
 

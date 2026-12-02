@@ -249,6 +249,19 @@ def observations_to_matrix(obs: Sequence[GameObservation]) -> tuple[np.ndarray, 
     return X, y
 
 
+def observations_to_hfa_matrix(obs: Sequence[GameObservation]) -> tuple[np.ndarray, np.ndarray]:
+    """Feature matrix with intercept fixed at zero: margin + HFA indicators only."""
+    n = len(obs)
+    X = np.zeros((n, 3), dtype=float)
+    y = np.empty(n, dtype=float)
+    for i, row in enumerate(obs):
+        X[i, 0] = row.margin_home
+        X[i, 1] = row.hfa_diff_state
+        X[i, 2] = row.hfa_same_state
+        y[i] = float(row.home_win)
+    return X, y
+
+
 def _logistic_prob(z: np.ndarray) -> np.ndarray:
     z = np.clip(z, -35.0, 35.0)
     return 1.0 / (1.0 + np.exp(-z))
@@ -260,6 +273,7 @@ def _nll_and_grad(
     y: np.ndarray,
     *,
     ridge_hfa: float = 0.0,
+    ridge_hfa_idxs: tuple[int, ...] = (2, 3),
 ) -> tuple[float, np.ndarray]:
     z = X @ beta
     p = _logistic_prob(z)
@@ -268,9 +282,9 @@ def _nll_and_grad(
     nll = float(-np.sum(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
     grad = X.T @ (p - y)
     if ridge_hfa > 0:
-        # Stabilize intercept + HFA when early-season home wins quasi-separate.
-        pen_idx = (0, 2, 3)
-        for i in pen_idx:
+        for i in ridge_hfa_idxs:
+            if i >= len(beta):
+                continue
             nll += 0.5 * ridge_hfa * beta[i] ** 2
             grad[i] += ridge_hfa * beta[i]
     return nll, grad
@@ -283,17 +297,18 @@ def fit_logistic_irls(
     max_iter: int = 100,
     tol: float = 1e-8,
     ridge_hfa: float = 1.0,
+    ridge_hfa_idxs: tuple[int, ...] = (2, 3),
 ) -> tuple[np.ndarray, np.ndarray, bool]:
-    """Logistic regression (L-BFGS), optional ridge on intercept + HFA terms."""
+    """Logistic regression (L-BFGS), optional ridge on selected coefficients."""
     from scipy.optimize import minimize
 
     beta0 = np.zeros(X.shape[1], dtype=float)
 
     def obj(b: np.ndarray) -> float:
-        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa)[0]
+        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa, ridge_hfa_idxs=ridge_hfa_idxs)[0]
 
     def jac(b: np.ndarray) -> np.ndarray:
-        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa)[1]
+        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa, ridge_hfa_idxs=ridge_hfa_idxs)[1]
 
     res = minimize(
         obj,
@@ -311,14 +326,78 @@ def fit_logistic_irls(
     xtw = X.T * w
     hess = xtw @ X
     if ridge_hfa > 0:
-        for i in (0, 2, 3):
-            hess[i, i] += ridge_hfa
+        for i in ridge_hfa_idxs:
+            if i < len(beta):
+                hess[i, i] += ridge_hfa
     try:
         cov = np.linalg.inv(hess)
         stderr = np.sqrt(np.maximum(np.diag(cov), 0.0))
     except np.linalg.LinAlgError:
         stderr = np.full(X.shape[1], float("nan"))
     return beta, stderr, converged
+
+
+def fit_pooled_hfa_zero_intercept(
+    obs: Sequence[GameObservation],
+    *,
+    ridge_hfa: float = 1.0,
+) -> tuple[float, float, dict[str, float], bool]:
+    """Pooled β_hfa_diff and β_hfa_same with intercept 0; margin included in same fit."""
+    X, y = observations_to_hfa_matrix(obs)
+    beta, stderr, converged = fit_logistic_irls(
+        X,
+        y,
+        ridge_hfa=ridge_hfa,
+        ridge_hfa_idxs=(1, 2),
+    )
+    params = {
+        "intercept": 0.0,
+        "beta_margin": float(beta[0]),
+        "beta_hfa_diff": float(beta[1]),
+        "beta_hfa_same": float(beta[2]),
+    }
+    se = {
+        "intercept": 0.0,
+        "beta_margin": float(stderr[0]),
+        "beta_hfa_diff": float(stderr[1]),
+        "beta_hfa_same": float(stderr[2]),
+    }
+    return params["beta_hfa_diff"], params["beta_hfa_same"], se, converged
+
+
+def fit_margin_only_week(
+    week_obs: Sequence[GameObservation],
+    *,
+    beta_hfa_diff: float,
+    beta_hfa_same: float,
+) -> tuple[float, float, bool]:
+    """Fit only β_margin with intercept 0 and fixed HFA coefficients."""
+    margins = np.array([r.margin_home for r in week_obs], dtype=float)
+    offset = np.array(
+        [
+            beta_hfa_diff * r.hfa_diff_state + beta_hfa_same * r.hfa_same_state
+            for r in week_obs
+        ],
+        dtype=float,
+    )
+    y = np.array([r.home_win for r in week_obs], dtype=float)
+    beta_m = 0.15
+    converged = False
+    for _ in range(80):
+        z = beta_m * margins + offset
+        p = _logistic_prob(z)
+        w = np.maximum(p * (1.0 - p), 1e-9)
+        grad = float(np.sum(margins * (p - y)))
+        hess = float(np.sum((margins**2) * w))
+        if hess < 1e-12:
+            break
+        step = grad / hess
+        beta_m -= step
+        if abs(step) < 1e-8:
+            converged = True
+            break
+    se = math.sqrt(1.0 / hess) if hess >= 1e-12 else float("nan")
+    return beta_m, se, converged
 
 
 def _log_loss(y: np.ndarray, p: np.ndarray) -> float:
@@ -332,20 +411,43 @@ def fit_week(
     *,
     week: int,
     min_n: int = MIN_GAMES_DEFAULT,
+    beta_hfa_diff: float,
+    beta_hfa_same: float,
 ) -> FitResult | None:
     week_obs = [r for r in obs if r.week == week]
     n = len(week_obs)
     if n < min_n:
         return None
-    X, y = observations_to_matrix(week_obs)
-    beta, stderr, converged = fit_logistic_irls(X, y)
-    p = _logistic_prob(X @ beta)
+    beta_m, se_m, converged = fit_margin_only_week(
+        week_obs,
+        beta_hfa_diff=beta_hfa_diff,
+        beta_hfa_same=beta_hfa_same,
+    )
+    margins = np.array([r.margin_home for r in week_obs])
+    offset = np.array(
+        [
+            beta_hfa_diff * r.hfa_diff_state + beta_hfa_same * r.hfa_same_state
+            for r in week_obs
+        ]
+    )
+    y = np.array([r.home_win for r in week_obs], dtype=float)
+    p = _logistic_prob(beta_m * margins + offset)
     ll = _log_loss(y, p)
     p_null = float(np.mean(y))
     ll_null = _log_loss(y, np.full_like(y, p_null))
     pseudo_r2 = 1.0 - (ll / ll_null) if ll_null > 0 else float("nan")
-    params = {name: float(beta[i]) for i, name in enumerate(PARAM_NAMES)}
-    se = {name: float(stderr[i]) for i, name in enumerate(PARAM_NAMES)}
+    params = {
+        "intercept": 0.0,
+        "beta_margin": beta_m,
+        "beta_hfa_diff": beta_hfa_diff,
+        "beta_hfa_same": beta_hfa_same,
+    }
+    se = {
+        "intercept": 0.0,
+        "beta_margin": se_m,
+        "beta_hfa_diff": 0.0,
+        "beta_hfa_same": 0.0,
+    }
     n_neutral = sum(1 for r in week_obs if r.hfa_diff_state == 0 and r.hfa_same_state == 0)
     n_same = sum(1 for r in week_obs if r.hfa_same_state > 0)
     n_diff = sum(1 for r in week_obs if r.hfa_diff_state > 0)
@@ -368,10 +470,18 @@ def fit_all_weeks(
     *,
     max_week: int = DEFAULT_MAX_WEEK,
     min_n: int = MIN_GAMES_DEFAULT,
+    beta_hfa_diff: float,
+    beta_hfa_same: float,
 ) -> list[FitResult]:
     results: list[FitResult] = []
     for week in range(1, max_week + 1):
-        fit = fit_week(obs, week=week, min_n=min_n)
+        fit = fit_week(
+            obs,
+            week=week,
+            min_n=min_n,
+            beta_hfa_diff=beta_hfa_diff,
+            beta_hfa_same=beta_hfa_same,
+        )
         if fit is not None:
             results.append(fit)
     return results
@@ -427,7 +537,11 @@ def fit_result_to_dict(fit: FitResult) -> dict:
     }
 
 
-def build_chart_payload(fits: Sequence[FitResult]) -> dict:
+def build_chart_payload(
+    fits: Sequence[FitResult],
+    *,
+    global_hfa: dict[str, float] | None = None,
+) -> dict:
     weeks = [f.week for f in fits]
 
     def series(key: str) -> list[float | None]:
@@ -451,17 +565,29 @@ def build_chart_payload(fits: Sequence[FitResult]) -> dict:
         return lo, hi
 
     m_lo, m_hi = ci_series("beta_margin", 1.96)
-    d_lo, d_hi = ci_series("beta_hfa_diff", 1.96)
-    s_lo, s_hi = ci_series("beta_hfa_same", 1.96)
+    if global_hfa:
+        bd = round(global_hfa["beta_hfa_diff"], 6)
+        bs = round(global_hfa["beta_hfa_same"], 6)
+        hfa_diff = [bd] * len(weeks)
+        hfa_same = [bs] * len(weeks)
+        d_lo = [round(bd - 1.96 * global_hfa.get("se_beta_hfa_diff", 0.0), 6)] * len(weeks)
+        d_hi = [round(bd + 1.96 * global_hfa.get("se_beta_hfa_diff", 0.0), 6)] * len(weeks)
+        s_lo = [round(bs - 1.96 * global_hfa.get("se_beta_hfa_same", 0.0), 6)] * len(weeks)
+        s_hi = [round(bs + 1.96 * global_hfa.get("se_beta_hfa_same", 0.0), 6)] * len(weeks)
+    else:
+        d_lo, d_hi = ci_series("beta_hfa_diff", 1.96)
+        s_lo, s_hi = ci_series("beta_hfa_same", 1.96)
+        hfa_diff = series("beta_hfa_diff")
+        hfa_same = series("beta_hfa_same")
     return {
         "weeks": weeks,
         "beta_margin": series("beta_margin"),
         "beta_margin_ci_lo": m_lo,
         "beta_margin_ci_hi": m_hi,
-        "beta_hfa_diff": series("beta_hfa_diff"),
+        "beta_hfa_diff": hfa_diff,
         "beta_hfa_diff_ci_lo": d_lo,
         "beta_hfa_diff_ci_hi": d_hi,
-        "beta_hfa_same": series("beta_hfa_same"),
+        "beta_hfa_same": hfa_same,
         "beta_hfa_same_ci_lo": s_lo,
         "beta_hfa_same_ci_hi": s_hi,
     }
