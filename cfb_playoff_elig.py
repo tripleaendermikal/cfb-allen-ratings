@@ -561,8 +561,25 @@ def compute_column_eligibility(
     g6_points_by_team_id,
     h2h_wins_by_col=None,
     h2h_games_by_col=None,
+    revealed_schools: list[str] | None = None,
 ):
     _ = sim_fpi_by_team_id  # retained for API compatibility
+    if revealed_schools:
+        from cfb_playoff_revealed_field import compute_column_eligibility_revealed
+
+        compute_column_eligibility_revealed(
+            output_rows,
+            source_rows,
+            col,
+            conf_champions_by_sim,
+            revealed_schools,
+            sos_by_team_id=sos_by_team_id,
+            g6_points_by_team_id=g6_points_by_team_id,
+            h2h_wins_by_col=h2h_wins_by_col,
+            h2h_games_by_col=h2h_games_by_col,
+        )
+        return
+
     g6_pts = g6_points_by_team_id or {}
     h2h_w = h2h_wins_by_col or {}
     h2h_g = h2h_games_by_col or {}
@@ -624,6 +641,7 @@ def compute_playoff_eligibility(
     g6_points_by_team_id=None,
     h2h_wins_by_col=None,
     h2h_games_by_col=None,
+    revealed_schools: list[str] | None = None,
 ):
     sim_cols = sim_columns(fieldnames)
     if conf_champions_by_sim is None:
@@ -651,6 +669,7 @@ def compute_playoff_eligibility(
             g6_points_by_team_id,
             h2h_wins_by_col,
             h2h_games_by_col,
+            revealed_schools=revealed_schools,
         )
 
     return output_rows
@@ -698,6 +717,19 @@ def write_playoff_eligibility(
         )
         conf_champions_by_sim = results["champions"]
 
+    revealed_schools = None
+    try:
+        from cfb_playoff_revealed_field import (
+            load_revealed_field_config,
+            revealed_schools_for_source_rows,
+        )
+
+        revealed_schools = revealed_schools_for_source_rows(
+            rows, load_revealed_field_config()
+        )
+    except Exception:
+        revealed_schools = None
+
     if g6_points_by_team_id is None:
         if g6_points_path and Path(g6_points_path).is_file():
             from cfb_g6_playoff_points import load_g6_points_by_team_id
@@ -726,6 +758,7 @@ def write_playoff_eligibility(
         g6_points_by_team_id,
         h2h_wins_by_col,
         h2h_games_by_col,
+        revealed_schools=revealed_schools,
     )
 
     with output_path.open("w", newline="", encoding="utf-8-sig") as outfile:
