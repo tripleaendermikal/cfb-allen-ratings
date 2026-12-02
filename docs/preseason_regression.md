@@ -94,3 +94,14 @@ python3 scripts/analyze_coaching_vs_preseason_model.py
 ```
 
 Output: `data/coaching_change_vs_preseason_model.csv`. The **2020** lag uses ESPN pre-season **FPI** from `data/espn_fpi_2020_by_team_id.json` (refresh: `python3 scripts/build_espn_fpi_2020_proxy.py`).
+
+To backfill **Previous Years** preseason anchors (2021–2025) from Model B with coaching bumps:
+
+```bash
+python3 scripts/write_preseason_model_blended.py
+python3 update_previous_years_archive.py --seasons 2021 2022 2023 2024 2025 --model-preseason
+
+Do not use `--skip-yards` when bootstrapping archive seasons. Use `--refetch-games` to replace bad game CSVs.
+```
+
+CSV copies live under `data/preseason_blended/`; `export_previous_years.py` prefers those files over gitignored `CFB_DATA_ROOT` preseason files.

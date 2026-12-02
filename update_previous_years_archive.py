@@ -33,9 +33,14 @@ DEFAULT_SEASONS = [
 ]
 
 
-def season_inputs_ready(season: int, data_root: Path) -> bool:
+def season_inputs_ready(season: int, data_root: Path, *, model_preseason: bool) -> bool:
     games = data_root / f"cfb_{season}_espn_games.csv"
-    pre = data_root / f"Preseason_{season}_blended.csv"
+    if model_preseason:
+        from export_previous_years import default_paths_for_season
+
+        pre = default_paths_for_season(season)["preseason"]
+    else:
+        pre = data_root / f"Preseason_{season}_blended.csv"
     return games.is_file() and pre.is_file()
 
 
@@ -49,6 +54,16 @@ def main() -> int:
         help="Years to export (default: 2007-2019, 2021-2025)",
     )
     parser.add_argument("--skip-bootstrap", action="store_true")
+    parser.add_argument(
+        "--model-preseason",
+        action="store_true",
+        help="Use Model B preseason CSV (2020 ESPN FPI lag) instead of bootstrap ESPN FPI",
+    )
+    parser.add_argument(
+        "--refetch-games",
+        action="store_true",
+        help="Re-download ESPN games (and yards) even when game CSVs already exist",
+    )
     parser.add_argument(
         "--skip-yards",
         action="store_true",
@@ -70,17 +85,36 @@ def main() -> int:
     run_env = {**os.environ, "CFB_DATA_ROOT": str(root)}
 
     for season in args.seasons:
-        if not args.skip_bootstrap and not season_inputs_ready(season, root):
+        ready = season_inputs_ready(season, root, model_preseason=args.model_preseason)
+        need_bootstrap = not ready or args.refetch_games
+        if not args.skip_bootstrap and need_bootstrap:
             cmd = [PYTHON, str(REPO_ROOT / "bootstrap_prior_season_data.py"), "--season", str(season)]
             if args.skip_yards:
                 cmd.append("--skip-yards")
+            if args.model_preseason:
+                cmd.append("--skip-preseason")
             print(f"\n=== Bootstrap {season} ===")
             rc = subprocess.call(cmd, env=run_env)
             if rc != 0:
                 print(f"Bootstrap failed for {season}")
                 return rc
 
-        if not season_inputs_ready(season, root):
+        if args.model_preseason:
+            print(f"\n=== Model B preseason {season} ===")
+            cmd = [
+                PYTHON,
+                str(REPO_ROOT / "scripts" / "write_preseason_model_blended.py"),
+                "--seasons",
+                str(season),
+                "--data-root",
+                str(root),
+            ]
+            rc = subprocess.call(cmd, env=run_env)
+            if rc != 0:
+                print(f"Model preseason write failed for {season}")
+                return rc
+
+        if not season_inputs_ready(season, root, model_preseason=args.model_preseason):
             print(f"Missing inputs for {season} after bootstrap")
             return 1
 
