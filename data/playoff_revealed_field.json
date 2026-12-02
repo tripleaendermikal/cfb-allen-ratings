@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "season_year": 2026,
+  "announced_schools": [
+    "Georgia",
+    "Utah",
+    "Texas",
+    "Notre Dame",
+    "Tennessee",
+    "Wake Forest",
+    "Texas Tech",
+    "BYU",
+    "Iowa",
+    "Miami"
+  ],
+  "remaining_slots": ["big_ten_champion", "top_g6"]
+}

@@ -108,7 +108,24 @@ def compute_column_eligibility_resume(
     sos_by_team_id: dict,
     game_sim_col: str,
     losses_by_team_id: Mapping[str, int] | None = None,
+    revealed_schools: list[str] | None = None,
 ) -> None:
+    if revealed_schools:
+        from cfb_playoff_revealed_field import compute_column_eligibility_revealed
+
+        compute_column_eligibility_revealed(
+            output_rows,
+            source_rows,
+            col,
+            conf_champions_by_sim,
+            revealed_schools,
+            sos_by_team_id=sos_by_team_id,
+            resume_margins=resume_margins,
+            game_sim_col=game_sim_col,
+            losses_by_team_id=losses_by_team_id,
+        )
+        return
+
     losses_map = losses_by_team_id or {}
 
     def blocked(i: int) -> bool:

@@ -20,6 +20,10 @@ from cfb_playoff_elig import (
     load_sos_by_team_id,
     sim_columns,
 )
+from cfb_playoff_revealed_field import (
+    load_revealed_field_config,
+    revealed_schools_for_source_rows,
+)
 from cfb_playoff_resume_elig import (
     compute_column_eligibility_resume,
     paired_resume_elig_col,
@@ -107,6 +111,10 @@ def append_resume_columns(
         for row in elig_rows:
             row.setdefault(resume_col, "0")
 
+    revealed_schools = revealed_schools_for_source_rows(
+        source_rows, load_revealed_field_config()
+    )
+
     ok = 0
     failed = 0
     for game_col in game_sim_cols:
@@ -128,6 +136,7 @@ def append_resume_columns(
             sos_by_team_id,
             game_col,
             losses_by_team_id,
+            revealed_schools=revealed_schools,
         )
         count = sum(int(row.get(resume_col) or 0) for row in elig_rows)
         if count == 12:
