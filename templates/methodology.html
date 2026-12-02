@@ -91,11 +91,10 @@
     <canvas id="weekly-logistic-chart" aria-label="Weekly logistic regression coefficients"></canvas>
   </div>
   <p class="subtitle" style="margin-top: 0.75rem;">
-    Pooled all weeks (n={{ weekly_logistic.n_observations }}):
-    margin={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_margin) }},
-    diff-state HFA={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_hfa_diff) }},
-    same-state HFA={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_hfa_same) }}
-    · production ref: 0.175 / 0.475 margin scale
+    Global HFA (constant every week, intercept 0): diff-state
+    {{ '%.3f'|format(weekly_logistic.global_hfa.beta_hfa_diff) }},
+    same-state {{ '%.3f'|format(weekly_logistic.global_hfa.beta_hfa_same) }}
+    · only β<sub>margin</sub> varies by week · production ref 0.175 / 0.475
   </p>
   <p><a href="{{ url_for('weekly_logistic') }}">Per-week coefficients, separate charts &amp; table →</a></p>
 </div>

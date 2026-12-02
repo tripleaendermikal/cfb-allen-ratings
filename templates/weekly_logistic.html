@@ -17,7 +17,11 @@
       Each week has its own β’s from a logistic model: home win vs the <strong>pre-game</strong> Overall margin
       differential (ratings through the week before the game; week 1 = preseason),
       with different-state and same-state home indicators (neutrals: both HFA = 0).
-      Shaded bands are approximate 95% intervals. Dashed lines show production sim constants (margin 0.175, HFA diff 0.475).
+      Intercept is fixed at 0. <strong>β<sub>margin</sub></strong> is fit per week; <strong>HFA coefficients are constant</strong>
+      (pooled once across all seasons/weeks: diff-state
+      {{ '%.3f'|format(payload.global_hfa.beta_hfa_diff) }},
+      same-state {{ '%.3f'|format(payload.global_hfa.beta_hfa_same) }}).
+      Shaded bands on the margin chart are 95% intervals for that week’s β<sub>margin</sub>.
     </p>
   </div>
 
