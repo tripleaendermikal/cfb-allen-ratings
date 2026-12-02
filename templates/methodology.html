@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% from 'macros.html' import chart_assets %}
 {% block title %}How This Works — CFB Allen Ratings{% endblock %}
+{% if weekly_logistic %}{% block head %}{{ chart_assets() }}{% endblock %}{% endif %}
 {% block content %}
 <h1>How This Works</h1>
 <p class="subtitle">
@@ -73,6 +75,33 @@
     <dd>Chance of making the 12-team playoff or winning the national title from the current state of the season.</dd>
   </dl>
 </div>
+
+{% if weekly_logistic %}
+<div class="card prose">
+  <h2>Weekly logistic win model (2021–2025)</h2>
+  <p>
+    For each regular-season week, FBS-vs-FBS games from 2021–2025 are pooled and fit to a logistic model for
+    <strong>home win</strong>: log-odds depend on that week’s <strong>Overall margin differential</strong>
+    (home minus away), plus indicators for <strong>different-state</strong> home sites and
+    <strong>same-state</strong> home sites (neutral games keep both indicators at zero).
+    Simulations still use the fixed coefficients documented above; this chart is a diagnostic fit on archived ratings.
+  </p>
+  <div class="chart-wrap" style="height: 320px; position: relative;">
+    <canvas id="weekly-logistic-chart" aria-label="Weekly logistic regression coefficients"></canvas>
+  </div>
+  <p class="subtitle" style="margin-top: 0.75rem;">
+    Pooled all weeks (n={{ weekly_logistic.n_observations }}):
+    margin={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_margin) }},
+    diff-state HFA={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_hfa_diff) }},
+    same-state HFA={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_hfa_same) }}
+    · production ref: 0.175 / 0.475 margin scale
+  </p>
+</div>
+<script>
+  window.__WEEKLY_LOGISTIC__ = {{ weekly_logistic | tojson }};
+</script>
+<script src="{{ url_for('static', filename='weekly_logistic_chart.js') }}"></script>
+{% endif %}
 
 <div class="card prose">
   <h2>Playoff selection &amp; bracket</h2>

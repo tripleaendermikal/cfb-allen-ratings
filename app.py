@@ -1132,7 +1132,15 @@ def create_app() -> Flask:
 
     @app.route("/methodology")
     def methodology():
-        return render_template("methodology.html", active="methodology")
+        weekly_logistic = None
+        wl_path = Path(__file__).resolve().parent / "data" / "weekly_logistic_win_model.json"
+        if wl_path.is_file():
+            weekly_logistic = json.loads(wl_path.read_text(encoding="utf-8"))
+        return render_template(
+            "methodology.html",
+            active="methodology",
+            weekly_logistic=weekly_logistic,
+        )
 
     @app.route("/game/<game_key>")
     def game_detail(game_key: str):

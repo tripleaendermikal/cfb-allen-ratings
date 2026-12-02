@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Fit pooled-by-week logistic win models (Overall margin + split site HFA)."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from cfb_paths import REPO_ROOT as ROOT
+from cfb_rating.weekly_logistic_win import (  # noqa: E402
+    DEFAULT_MAX_WEEK,
+    DEFAULT_SEASONS,
+    MIN_GAMES_DEFAULT,
+    build_observations,
+    build_chart_payload,
+    fit_all_weeks,
+    fit_pooled,
+    fit_result_to_dict,
+)
+
+DEFAULT_CSV = ROOT / "data" / "weekly_logistic_win_model.csv"
+DEFAULT_JSON = ROOT / "data" / "weekly_logistic_win_model.json"
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    if not rows:
+        return
+    fieldnames = list(rows[0].keys())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--season",
+        type=int,
+        action="append",
+        dest="seasons",
+        help="Season year (repeat). Default 2021–2025",
+    )
+    parser.add_argument("--max-week", type=int, default=DEFAULT_MAX_WEEK)
+    parser.add_argument("--min-n", type=int, default=MIN_GAMES_DEFAULT)
+    parser.add_argument(
+        "--ratings-week-offset",
+        type=int,
+        default=0,
+        help="Add to game week when looking up Overall (e.g. -1 for pre-week)",
+    )
+    parser.add_argument("--csv-out", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--json-out", type=Path, default=DEFAULT_JSON)
+    args = parser.parse_args()
+    seasons = tuple(args.seasons or DEFAULT_SEASONS)
+
+    obs, build_stats = build_observations(
+        seasons,
+        max_week=args.max_week,
+        ratings_week_offset=args.ratings_week_offset,
+    )
+    if not obs:
+        print("No observations; check games CSVs and previous_years.json", file=sys.stderr)
+        return 1
+
+    by_week = fit_all_weeks(obs, max_week=args.max_week, min_n=args.min_n)
+    pooled = fit_pooled(obs)
+    week_rows = [fit_result_to_dict(f) for f in by_week]
+    write_csv(args.csv_out, week_rows)
+
+    payload = {
+        "seasons": list(seasons),
+        "max_week": args.max_week,
+        "min_n": args.min_n,
+        "ratings_week_offset": args.ratings_week_offset,
+        "build_stats": build_stats,
+        "n_observations": len(obs),
+        "notes": (
+            "Weekly Overall from previous_years.json is computed through that week's games; "
+            "same-week games share the in-week snapshot. Ties count as home losses."
+        ),
+        "production_reference": {
+            "beta_margin": 0.175,
+            "beta_hfa_diff": 0.475,
+            "beta_hfa_same_margin_bump": 1.56,
+            "implied_margin_units_diff_hfa": round(0.475 / 0.175, 4),
+        },
+        "by_week": week_rows,
+        "pooled_all_weeks": fit_result_to_dict(pooled) if pooled else None,
+        "chart": build_chart_payload(by_week),
+    }
+    args.json_out.parent.mkdir(parents=True, exist_ok=True)
+    args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    print(f"Observations: {len(obs)} (seasons {min(seasons)}–{max(seasons)})")
+    for k, v in build_stats.items():
+        if v:
+            print(f"  {k}: {v}")
+    print(f"Fitted {len(by_week)} weeks (min_n={args.min_n})")
+    print(f"Wrote {args.csv_out}")
+    print(f"Wrote {args.json_out}")
+    if pooled:
+        bm = pooled.params["beta_margin"]
+        bd = pooled.params["beta_hfa_diff"]
+        bs = pooled.params["beta_hfa_same"]
+        print(
+            f"\nPooled (all weeks): margin={bm:.4f}, hfa_diff={bd:.4f}, "
+            f"hfa_same={bs:.4f} (n={pooled.n_games})"
+        )
+        if bm > 0:
+            print(f"  Implied diff-state HFA margin units: {bd / bm:.2f} (ref 2.71)")
+            print(f"  Implied same-state log-odds vs diff: {bs - bd:+.3f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
