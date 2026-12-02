@@ -1,0 +1,966 @@
+﻿game_id,season,week,game_date_utc,neutral_site,home_team_id,home_team,home_points,home_total_yards,away_team_id,away_team,away_points,away_total_yards
+401635525,2024,1,2024-08-24,true,59,Georgia Tech Yellow Jackets,24,336,52,Florida State Seminoles,21,291
+401643697,2024,1,2024-08-24,false,167,New Mexico Lobos,31,324,147,Montana State Bobcats,35,567
+401643696,2024,1,2024-08-25,false,2440,Nevada Wolf Pack,24,298,2567,SMU Mustangs,29,408
+401643858,2024,1,2024-08-25,false,62,Hawai'i Rainbow Warriors,35,331,2169,Delaware State Hornets,14,260
+401628320,2024,1,2024-08-29,true,8,Arkansas Razorbacks,70,687,2029,Arkansas-Pine Bluff Golden Lions,0,130
+401628458,2024,1,2024-08-29,false,164,Rutgers Scarlet Knights,44,476,47,Howard Bison,7,261
+401628579,2024,1,2024-08-29,false,48,Delaware Blue Hens,48,428,2803,Bryant Bulldogs,17,319
+401628581,2024,1,2024-08-29,false,154,Wake Forest Demon Deacons,45,513,2448,North Carolina A&T Aggies,13,337
+401628582,2024,1,2024-08-29,false,2116,UCF Knights,57,639,160,New Hampshire Wildcats,3,162
+401634299,2024,1,2024-08-29,false,152,NC State Wolfpack,38,522,2717,Western Carolina Catamounts,21,361
+401644727,2024,1,2024-08-29,false,2084,Buffalo Bulls,30,403,322,Lafayette Leopards,13,223
+401644728,2024,1,2024-08-29,false,2649,Toledo Rockets,49,446,2184,Duquesne Dukes,10,284
+401644729,2024,1,2024-08-29,false,189,Bowling Green Falcons,41,475,2230,Fordham Rams,17,401
+401644730,2024,1,2024-08-29,false,2117,Central Michigan Chippewas,66,491,2115,Central Connecticut Blue Devils,10,285
+401628327,2024,1,2024-08-30,false,142,Missouri Tigers,51,489,93,Murray State Racers,0,85
+401628328,2024,1,2024-08-30,false,201,Oklahoma Sooners,51,378,218,Temple Owls,3,197
+401628448,2024,1,2024-08-30,false,135,Minnesota Golden Gophers,17,244,153,North Carolina Tar Heels,19,252
+401628453,2024,1,2024-08-30,false,127,Michigan State Spartans,16,293,2226,Florida Atlantic Owls,10,248
+401628584,2024,1,2024-08-30,false,150,Duke Blue Devils,26,350,2210,Elon Phoenix,3,140
+401634206,2024,1,2024-08-30,false,38,Colorado Buffaloes,31,504,2449,North Dakota State Bison,26,449
+401636387,2024,1,2024-08-30,false,2433,UL Monroe Warhawks,30,336,2296,Jackson State Tigers,14,286
+401636606,2024,1,2024-08-30,false,2305,Kansas Jayhawks,48,530,2815,Lindenwood Lions,3,202
+401636607,2024,1,2024-08-30,false,254,Utah Utes,49,513,253,Southern Utah Thunderbirds,0,150
+401640998,2024,1,2024-08-30,false,55,Jacksonville State Gamecocks,27,357,324,Coastal Carolina Chanticleers,55,552
+401643698,2024,1,2024-08-30,false,23,San José State Spartans,42,387,16,Sacramento State Hornets,24,356
+401645316,2024,1,2024-08-30,false,5,UAB Blazers,41,517,2016,Alcorn State Braves,3,177
+401645317,2024,1,2024-08-30,false,2655,Tulane Green Wave,52,472,2545,SE Louisiana Lions,0,201
+401645318,2024,1,2024-08-30,false,202,Tulsa Golden Hurricane,62,622,2466,Northwestern State Demons,28,226
+401645319,2024,1,2024-08-30,false,349,Army Black Knights,42,432,2329,Lehigh Mountain Hawks,7,282
+401654845,2024,1,2024-08-30,false,356,Illinois Fighting Illini,45,486,2197,Eastern Illinois Panthers,0,196
+401628319,2024,1,2024-08-31,false,333,Alabama Crimson Tide,63,600,98,Western Kentucky Hilltoppers,0,145
+401628321,2024,1,2024-08-31,false,2,Auburn Tigers,73,628,2010,Alabama A&M Bulldogs,3,240
+401628322,2024,1,2024-08-31,false,57,Florida Gators,17,261,2390,Miami Hurricanes,41,529
+401628323,2024,1,2024-08-31,true,61,Georgia Bulldogs,34,447,228,Clemson Tigers,3,188
+401628324,2024,1,2024-08-31,false,96,Kentucky Wildcats,31,317,2572,Southern Miss Golden Eagles,0,131
+401628325,2024,1,2024-08-31,false,145,Ole Miss Rebels,76,772,231,Furman Paladins,0,172
+401628326,2024,1,2024-08-31,false,344,Mississippi State Bulldogs,56,450,2198,Eastern Kentucky Colonels,7,295
+401628329,2024,1,2024-08-31,false,2579,South Carolina Gamecocks,23,288,295,Old Dominion Monarchs,19,305
+401628330,2024,1,2024-08-31,false,2633,Tennessee Volunteers,69,718,236,Chattanooga Mocs,3,227
+401628331,2024,1,2024-08-31,false,251,Texas Longhorns,52,545,36,Colorado State Rams,0,192
+401628332,2024,1,2024-08-31,false,245,Texas A&M Aggies,13,246,87,Notre Dame Fighting Irish,23,356
+401628333,2024,1,2024-08-31,false,238,Vanderbilt Commodores,34,371,259,Virginia Tech Hokies,27,397
+401628449,2024,1,2024-08-31,false,84,Indiana Hoosiers,31,414,2229,Florida International Panthers,7,182
+401628450,2024,1,2024-08-31,false,2294,Iowa Hawkeyes,40,492,2287,Illinois State Redbirds,0,189
+401628451,2024,1,2024-08-31,false,120,Maryland Terrapins,50,629,41,UConn Huskies,7,310
+401628452,2024,1,2024-08-31,false,130,Michigan Wolverines,30,269,278,Fresno State Bulldogs,10,244
+401628454,2024,1,2024-08-31,false,158,Nebraska Cornhuskers,40,507,2638,UTEP Miners,7,205
+401628455,2024,1,2024-08-31,false,194,Ohio State Buckeyes,52,404,2006,Akron Zips,6,177
+401628456,2024,1,2024-08-31,false,2483,Oregon Ducks,24,487,70,Idaho Vandals,14,217
+401628457,2024,1,2024-08-31,false,277,West Virginia Mountaineers,12,246,213,Penn State Nittany Lions,34,457
+401628459,2024,1,2024-08-31,false,62,Hawai'i Rainbow Warriors,13,278,26,UCLA Bruins,16,343
+401628461,2024,1,2024-08-31,false,275,Wisconsin Badgers,28,388,2711,Western Michigan Broncos,14,261
+401628586,2024,1,2024-08-31,false,2335,Liberty Flames,41,533,2097,Campbell Fighting Camels,24,310
+401628589,2024,1,2024-08-31,false,258,Virginia Cavaliers,34,497,257,Richmond Spiders,13,257
+401628590,2024,1,2024-08-31,false,276,Marshall Thundering Herd,45,549,2619,Stony Brook Seawolves,3,252
+401628591,2024,1,2024-08-31,false,2132,Cincinnati Bearcats,38,658,119,Towson Tigers,20,438
+401629039,2024,1,2024-08-31,false,113,Massachusetts Minutemen,14,329,2199,Eastern Michigan Eagles,28,375
+401632062,2024,1,2024-08-31,false,97,Louisville Cardinals,62,571,2046,Austin Peay Governors,0,106
+401632064,2024,1,2024-08-31,false,2032,Arkansas State Red Wolves,34,457,2110,Central Arkansas Bears,31,432
+401634133,2024,1,2024-08-31,false,2026,App State Mountaineers,38,500,2193,East Tennessee State Buccaneers,10,305
+401634169,2024,1,2024-08-31,false,2509,Purdue Boilermakers,49,583,282,Indiana State Sycamores,0,154
+401634197,2024,1,2024-08-31,false,66,Iowa State Cyclones,21,353,155,North Dakota Fighting Hawks,3,295
+401634212,2024,1,2024-08-31,false,197,Oklahoma State Cowboys,44,394,2571,South Dakota State Jackrabbits,20,388
+401634300,2024,1,2024-08-31,false,24,Stanford Cardinal,27,286,2628,TCU Horned Frogs,34,457
+401634301,2024,1,2024-08-31,false,25,California Golden Bears,31,281,302,UC Davis Aggies,13,304
+401634304,2024,1,2024-08-31,false,183,Syracuse Orange,38,480,195,Ohio Bobcats,22,443
+401634305,2024,1,2024-08-31,false,221,Pittsburgh Panthers,55,567,2309,Kent State Golden Flashes,24,212
+401636363,2024,1,2024-08-31,false,58,South Florida Bulls,48,403,2065,Bethune-Cookman Wildcats,3,170
+401636610,2024,1,2024-08-31,false,239,Baylor Bears,45,442,2627,Tarleton State Texans,3,181
+401636611,2024,1,2024-08-31,false,248,Houston Cougars,7,247,2439,UNLV Rebels,27,308
+401636612,2024,1,2024-08-31,false,2306,Kansas State Wildcats,41,449,2630,UT Martin Skyhawks,6,134
+401636613,2024,1,2024-08-31,false,2641,Texas Tech Red Raiders,52,539,2000,Abilene Christian Wildcats,51,615
+401637159,2024,1,2024-08-31,false,265,Washington State Cougars,70,637,2502,Portland State Vikings,30,449
+401641015,2024,1,2024-08-31,false,2636,UTSA Roadrunners,28,416,338,Kennesaw State Owls,16,253
+401641023,2024,1,2024-08-31,false,2393,Middle Tennessee Blue Raiders,32,328,2635,Tennessee Tech Golden Eagles,25,341
+401641039,2024,1,2024-08-31,false,242,Rice Owls,14,274,2534,Sam Houston Bearkats,34,407
+401643699,2024,1,2024-08-31,false,2005,Air Force Falcons,21,237,2771,Merrimack Warriors,6,217
+401643700,2024,1,2024-08-31,false,290,Georgia Southern Eagles,45,461,68,Boise State Broncos,56,651
+401643701,2024,1,2024-08-31,false,2653,Troy Trojans,26,391,2440,Nevada Wolf Pack,28,393
+401643704,2024,1,2024-08-31,false,204,Oregon State Beavers,38,510,304,Idaho State Bengals,15,311
+401643775,2024,1,2024-08-31,false,6,South Alabama Jaguars,38,582,249,North Texas Mean Green,52,550
+401644683,2024,1,2024-08-31,false,77,Northwestern Wildcats,13,328,193,Miami (OH) RedHawks,6,267
+401644731,2024,1,2024-08-31,false,2459,Northern Illinois Huskies,54,706,2710,Western Illinois Leathernecks,15,298
+401645320,2024,1,2024-08-31,false,151,East Carolina Pirates,42,506,2450,Norfolk State Spartans,3,114
+401645321,2024,1,2024-08-31,false,235,Memphis Tigers,40,367,2453,North Alabama Lions,0,185
+401645322,2024,1,2024-08-31,false,2426,Navy Midshipmen,49,437,2083,Bucknell Bison,21,337
+401628334,2024,1,2024-09-01,true,99,LSU Tigers,20,421,30,USC Trojans,27,447
+401628460,2024,1,2024-09-01,false,264,Washington Huskies,35,482,2692,Weber State Wildcats,3,253
+401634180,2024,1,2024-09-01,false,149,Montana Grizzlies,29,347,2623,Missouri State Bears,24,356
+401634240,2024,1,2024-09-01,false,252,BYU Cougars,41,527,79,Southern Illinois Salukis,13,231
+401634302,2024,1,2024-09-01,false,59,Georgia Tech Yellow Jackets,35,499,2247,Georgia State Panthers,12,360
+401634303,2024,1,2024-09-01,false,2567,SMU Mustangs,59,595,2277,Houston Christian Huskies,7,157
+401636380,2024,1,2024-09-01,false,309,Louisiana Ragin' Cajuns,40,481,2755,Grambling Tigers,10,241
+401636608,2024,1,2024-09-01,false,12,Arizona Wildcats,61,627,167,New Mexico Lobos,39,470
+401636609,2024,1,2024-09-01,false,9,Arizona State Sun Devils,48,499,2751,Wyoming Cowboys,7,118
+401641007,2024,1,2024-09-01,false,2348,Louisiana Tech Bulldogs,25,386,2447,Nicholls Colonels,17,200
+401641032,2024,1,2024-09-01,false,166,New Mexico State Aggies,23,270,2546,Southeast Missouri State Redhawks,16,352
+401643702,2024,1,2024-09-01,false,21,San Diego State Aztecs,45,468,2837,East Texas A&M Lions,14,180
+401643703,2024,1,2024-09-01,false,328,Utah State Aggies,36,646,2523,Robert Morris Colonials,14,362
+401643774,2024,1,2024-09-01,false,2429,Charlotte 49ers,7,324,256,James Madison Dukes,30,413
+401643776,2024,1,2024-09-01,false,326,Texas State Bobcats,34,486,2320,Lamar Cardinals,27,288
+401634306,2024,1,2024-09-02,false,52,Florida State Seminoles,13,293,103,Boston College Eagles,28,369
+401628463,2024,2,2024-09-06,false,84,Indiana Hoosiers,77,701,2710,Western Illinois Leathernecks,3,121
+401634765,2024,2,2024-09-06,false,2567,SMU Mustangs,15,261,252,BYU Cougars,18,336
+401628335,2024,2,2024-09-07,false,333,Alabama Crimson Tide,42,393,58,South Florida Bulls,16,309
+401628336,2024,2,2024-09-07,false,197,Oklahoma State Cowboys,39,385,8,Arkansas Razorbacks,31,648
+401628337,2024,2,2024-09-07,false,2,Auburn Tigers,14,286,25,California Golden Bears,21,332
+401628338,2024,2,2024-09-07,false,57,Florida Gators,45,632,2535,Samford Bulldogs,7,205
+401628339,2024,2,2024-09-07,false,61,Georgia Bulldogs,48,498,2635,Tennessee Tech Golden Eagles,3,134
+401628340,2024,2,2024-09-07,false,96,Kentucky Wildcats,6,183,2579,South Carolina Gamecocks,31,252
+401628341,2024,2,2024-09-07,false,99,LSU Tigers,44,382,2447,Nicholls Colonels,21,295
+401628342,2024,2,2024-09-07,false,145,Ole Miss Rebels,52,655,2393,Middle Tennessee Blue Raiders,3,278
+401628344,2024,2,2024-09-07,false,142,Missouri Tigers,38,518,2084,Buffalo Bulls,0,169
+401628345,2024,2,2024-09-07,false,201,Oklahoma Sooners,16,249,248,Houston Cougars,12,318
+401628346,2024,2,2024-09-07,true,152,NC State Wolfpack,10,143,2633,Tennessee Volunteers,51,460
+401628347,2024,2,2024-09-07,false,130,Michigan Wolverines,12,284,251,Texas Longhorns,31,389
+401628348,2024,2,2024-09-07,false,245,Texas A&M Aggies,52,529,2377,McNeese Cowboys,10,279
+401628349,2024,2,2024-09-07,false,238,Vanderbilt Commodores,55,342,2016,Alcorn State Braves,0,71
+401628462,2024,2,2024-09-07,false,356,Illinois Fighting Illini,23,271,2305,Kansas Jayhawks,17,327
+401628464,2024,2,2024-09-07,false,2294,Iowa Hawkeyes,19,303,66,Iowa State Cyclones,20,361
+401628465,2024,2,2024-09-07,false,120,Maryland Terrapins,24,339,127,Michigan State Spartans,27,484
+401628466,2024,2,2024-09-07,false,135,Minnesota Golden Gophers,48,422,227,Rhode Island Rams,0,135
+401628467,2024,2,2024-09-07,false,158,Nebraska Cornhuskers,28,334,38,Colorado Buffaloes,10,260
+401628468,2024,2,2024-09-07,false,194,Ohio State Buckeyes,56,683,2711,Western Michigan Broncos,0,99
+401628470,2024,2,2024-09-07,false,213,Penn State Nittany Lions,34,438,189,Bowling Green Falcons,27,375
+401628471,2024,2,2024-09-07,false,164,Rutgers Scarlet Knights,49,515,2006,Akron Zips,17,307
+401628473,2024,2,2024-09-07,false,264,Washington Huskies,30,501,2199,Eastern Michigan Eagles,9,204
+401628474,2024,2,2024-09-07,false,275,Wisconsin Badgers,27,385,233,South Dakota Coyotes,13,237
+401628593,2024,2,2024-09-07,false,277,West Virginia Mountaineers,49,553,399,UAlbany Great Danes,14,374
+401628603,2024,2,2024-09-07,false,324,Coastal Carolina Chanticleers,40,456,2729,William & Mary Tribe,21,319
+401628977,2024,2,2024-09-07,false,87,Notre Dame Fighting Irish,14,286,2459,Northern Illinois Huskies,16,388
+401629040,2024,2,2024-09-07,false,2649,Toledo Rockets,38,258,113,Massachusetts Minutemen,23,384
+401632068,2024,2,2024-09-07,false,98,Western Kentucky Hilltoppers,31,467,2198,Eastern Kentucky Colonels,0,266
+401632071,2024,2,2024-09-07,false,2439,UNLV Rebels,72,695,3101,Utah Tech Trailblazers,14,293
+401632459,2024,2,2024-09-07,false,2247,Georgia State Panthers,24,391,236,Chattanooga Mocs,21,308
+401634181,2024,2,2024-09-07,false,2050,Ball State Cardinals,42,435,2623,Missouri State Bears,34,320
+401634207,2024,2,2024-09-07,false,2449,North Dakota State Bison,52,436,2634,Tennessee State Tigers,3,200
+401635531,2024,2,2024-09-07,false,103,Boston College Eagles,56,563,2184,Duquesne Dukes,0,135
+401635533,2024,2,2024-09-07,false,77,Northwestern Wildcats,20,288,150,Duke Blue Devils,26,343
+401635534,2024,2,2024-09-07,false,183,Syracuse Orange,31,515,59,Georgia Tech Yellow Jackets,28,378
+401635535,2024,2,2024-09-07,false,97,Louisville Cardinals,49,610,55,Jacksonville State Gamecocks,14,290
+401635536,2024,2,2024-09-07,false,2390,Miami Hurricanes,56,549,50,Florida A&M Rattlers,9,190
+401635537,2024,2,2024-09-07,false,153,North Carolina Tar Heels,38,490,2429,Charlotte 49ers,20,358
+401635538,2024,2,2024-09-07,false,2132,Cincinnati Bearcats,27,449,221,Pittsburgh Panthers,28,498
+401635539,2024,2,2024-09-07,false,24,Stanford Cardinal,41,437,13,Cal Poly Mustangs,7,229
+401635540,2024,2,2024-09-07,false,259,Virginia Tech Hokies,31,338,276,Marshall Thundering Herd,14,278
+401635639,2024,2,2024-09-07,false,154,Wake Forest Demon Deacons,30,544,258,Virginia Cavaliers,31,430
+401636616,2024,2,2024-09-07,false,2655,Tulane Green Wave,27,491,2306,Kansas State Wildcats,34,396
+401636617,2024,2,2024-09-07,false,2116,UCF Knights,45,554,2534,Sam Houston Bearkats,14,286
+401636618,2024,2,2024-09-07,false,254,Utah Utes,23,292,239,Baylor Bears,12,223
+401636999,2024,2,2024-09-07,false,41,UConn Huskies,63,624,2771,Merrimack Warriors,17,279
+401640979,2024,2,2024-09-07,false,2229,Florida International Panthers,52,309,2117,Central Michigan Chippewas,16,369
+401641016,2024,2,2024-09-07,false,338,Kennesaw State Owls,10,204,309,Louisiana Ragin' Cajuns,34,454
+401643705,2024,2,2024-09-07,false,2005,Air Force Falcons,7,197,23,San José State Spartans,17,312
+401643706,2024,2,2024-09-07,false,36,Colorado State Rams,38,426,2458,Northern Colorado Bears,17,298
+401643708,2024,2,2024-09-07,false,2440,Nevada Wolf Pack,17,498,290,Georgia Southern Eagles,20,285
+401643710,2024,2,2024-09-07,false,2751,Wyoming Cowboys,13,270,70,Idaho Vandals,17,225
+401643777,2024,2,2024-09-07,false,256,James Madison Dukes,13,285,2241,Gardner-Webb Runnin' Bulldogs,6,269
+401643778,2024,2,2024-09-07,false,295,Old Dominion Monarchs,14,287,151,East Carolina Pirates,20,466
+401643779,2024,2,2024-09-07,false,2032,Arkansas State Red Wolves,28,396,202,Tulsa Golden Hurricane,24,362
+401643780,2024,2,2024-09-07,false,2433,UL Monroe Warhawks,32,296,5,UAB Blazers,6,259
+401643781,2024,2,2024-09-07,false,195,Ohio Bobcats,27,404,6,South Alabama Jaguars,20,342
+401643782,2024,2,2024-09-07,false,2572,Southern Miss Golden Eagles,35,359,2545,SE Louisiana Lions,10,274
+401643783,2024,2,2024-09-07,false,326,Texas State Bobcats,49,504,2636,UTSA Roadrunners,10,334
+401643784,2024,2,2024-09-07,false,235,Memphis Tigers,38,372,2653,Troy Trojans,17,251
+401644732,2024,2,2024-09-07,false,2309,Kent State Golden Flashes,17,280,2598,St. Francis (PA) Red Flash,23,402
+401645323,2024,2,2024-09-07,false,2226,Florida Atlantic Owls,7,235,349,Army Black Knights,24,449
+401645324,2024,2,2024-09-07,false,2426,Navy Midshipmen,38,409,218,Temple Owls,11,312
+401645325,2024,2,2024-09-07,false,249,North Texas Mean Green,35,504,2617,Stephen F. Austin Lumberjacks,20,248
+401645326,2024,2,2024-09-07,false,242,Rice Owls,69,533,2640,Texas Southern Tigers,7,87
+401628343,2024,2,2024-09-08,false,9,Arizona State Sun Devils,30,415,344,Mississippi State Bulldogs,23,292
+401628469,2024,2,2024-09-08,false,2483,Oregon Ducks,37,352,68,Boise State Broncos,34,369
+401628472,2024,2,2024-09-08,false,30,USC Trojans,48,544,328,Utah State Aggies,0,190
+401632072,2024,2,2024-09-08,false,2638,UTEP Miners,24,423,253,Southern Utah Thunderbirds,27,383
+401635532,2024,2,2024-09-08,false,228,Clemson Tigers,66,712,2026,App State Mountaineers,20,363
+401636614,2024,2,2024-09-08,false,12,Arizona Wildcats,22,361,2464,Northern Arizona Lumberjacks,10,198
+401636615,2024,2,2024-09-08,false,2628,TCU Horned Frogs,45,425,2341,Long Island University Sharks,0,127
+401636859,2024,2,2024-09-08,false,265,Washington State Cougars,37,416,2641,Texas Tech Red Raiders,16,491
+401640989,2024,2,2024-09-08,false,166,New Mexico State Aggies,24,285,2335,Liberty Flames,30,473
+401643707,2024,2,2024-09-08,false,278,Fresno State Bulldogs,46,513,16,Sacramento State Hornets,30,469
+401643709,2024,2,2024-09-08,false,21,San Diego State Aztecs,0,179,204,Oregon State Beavers,21,420
+401636867,2024,3,2024-09-12,false,326,Texas State Bobcats,28,400,9,Arizona State Sun Devils,31,347
+401643788,2024,3,2024-09-12,false,6,South Alabama Jaguars,87,620,2466,Northwestern State Demons,10,237
+401636863,2024,3,2024-09-13,false,2305,Kansas Jayhawks,20,352,2439,UNLV Rebels,23,267
+401628350,2024,3,2024-09-14,false,275,Wisconsin Badgers,10,290,333,Alabama Crimson Tide,42,407
+401628351,2024,3,2024-09-14,false,8,Arkansas Razorbacks,37,427,5,UAB Blazers,27,354
+401628352,2024,3,2024-09-14,false,2,Auburn Tigers,45,503,167,New Mexico Lobos,19,448
+401628353,2024,3,2024-09-14,false,57,Florida Gators,20,301,245,Texas A&M Aggies,33,488
+401628354,2024,3,2024-09-14,false,96,Kentucky Wildcats,12,284,61,Georgia Bulldogs,13,262
+401628355,2024,3,2024-09-14,false,154,Wake Forest Demon Deacons,6,311,145,Ole Miss Rebels,40,649
+401628356,2024,3,2024-09-14,false,344,Mississippi State Bulldogs,17,385,2649,Toledo Rockets,41,454
+401628357,2024,3,2024-09-14,false,142,Missouri Tigers,27,440,103,Boston College Eagles,21,298
+401628358,2024,3,2024-09-14,false,201,Oklahoma Sooners,34,349,2655,Tulane Green Wave,19,279
+401628359,2024,3,2024-09-14,false,2579,South Carolina Gamecocks,33,398,99,LSU Tigers,36,417
+401628360,2024,3,2024-09-14,false,2633,Tennessee Volunteers,71,740,2309,Kent State Golden Flashes,0,112
+401628361,2024,3,2024-09-14,false,251,Texas Longhorns,56,614,2636,UTSA Roadrunners,7,260
+401628362,2024,3,2024-09-14,false,2247,Georgia State Panthers,36,426,238,Vanderbilt Commodores,32,380
+401628475,2024,3,2024-09-14,false,356,Illinois Fighting Illini,30,379,2117,Central Michigan Chippewas,9,309
+401628476,2024,3,2024-09-14,false,26,UCLA Bruins,13,238,84,Indiana Hoosiers,42,430
+401628477,2024,3,2024-09-14,false,2294,Iowa Hawkeyes,38,462,2653,Troy Trojans,21,253
+401628479,2024,3,2024-09-14,false,130,Michigan Wolverines,28,435,2032,Arkansas State Red Wolves,18,280
+401628480,2024,3,2024-09-14,false,127,Michigan State Spartans,40,458,2504,Prairie View A&M Panthers,0,140
+401628481,2024,3,2024-09-14,false,135,Minnesota Golden Gophers,27,386,2440,Nevada Wolf Pack,0,172
+401628482,2024,3,2024-09-14,false,158,Nebraska Cornhuskers,34,423,2460,Northern Iowa Panthers,3,301
+401628483,2024,3,2024-09-14,false,204,Oregon State Beavers,14,309,2483,Oregon Ducks,49,546
+401628484,2024,3,2024-09-14,true,264,Washington Huskies,19,452,265,Washington State Cougars,24,381
+401628609,2024,3,2024-09-14,false,2448,North Carolina A&T Aggies,13,264,48,Delaware Blue Hens,42,526
+401628978,2024,3,2024-09-14,false,2509,Purdue Boilermakers,7,162,87,Notre Dame Fighting Irish,66,578
+401629030,2024,3,2024-09-14,false,150,Duke Blue Devils,26,409,41,UConn Huskies,21,314
+401629041,2024,3,2024-09-14,false,2084,Buffalo Bulls,34,314,113,Massachusetts Minutemen,3,193
+401634135,2024,3,2024-09-14,false,2193,East Tennessee State Buccaneers,35,383,2449,North Dakota State Bison,38,481
+401634182,2024,3,2024-09-14,false,2623,Missouri State Bears,28,476,2815,Lindenwood Lions,14,328
+401635542,2024,3,2024-09-14,false,52,Florida State Seminoles,12,238,235,Memphis Tigers,20,337
+401635543,2024,3,2024-09-14,false,59,Georgia Tech Yellow Jackets,59,572,2678,VMI Keydets,7,104
+401635544,2024,3,2024-09-14,false,2390,Miami Hurricanes,62,750,2050,Ball State Cardinals,0,115
+401635545,2024,3,2024-09-14,false,153,North Carolina Tar Heels,45,513,2428,North Carolina Central Eagles,10,167
+401635546,2024,3,2024-09-14,false,152,NC State Wolfpack,30,361,2348,Louisiana Tech Bulldogs,20,324
+401635547,2024,3,2024-09-14,false,221,Pittsburgh Panthers,38,379,277,West Virginia Mountaineers,34,398
+401635548,2024,3,2024-09-14,false,295,Old Dominion Monarchs,17,293,259,Virginia Tech Hokies,37,465
+401636364,2024,3,2024-09-14,false,2711,Western Michigan Broncos,59,677,2065,Bethune-Cookman Wildcats,31,255
+401636860,2024,3,2024-09-14,false,239,Baylor Bears,31,478,2005,Air Force Falcons,3,218
+401636861,2024,3,2024-09-14,false,36,Colorado State Rams,9,340,38,Colorado Buffaloes,28,419
+401636864,2024,3,2024-09-14,false,2306,Kansas State Wildcats,31,391,12,Arizona Wildcats,7,324
+401636865,2024,3,2024-09-14,false,193,Miami (OH) RedHawks,16,380,2132,Cincinnati Bearcats,27,401
+401636866,2024,3,2024-09-14,false,2628,TCU Horned Frogs,34,460,2116,UCF Knights,35,519
+401636868,2024,3,2024-09-14,false,2641,Texas Tech Red Raiders,66,586,249,North Texas Mean Green,21,353
+401636869,2024,3,2024-09-14,false,202,Tulsa Golden Hurricane,10,352,197,Oklahoma State Cowboys,45,560
+401636870,2024,3,2024-09-14,false,328,Utah State Aggies,21,385,254,Utah Utes,38,460
+401640980,2024,3,2024-09-14,false,2226,Florida Atlantic Owls,38,420,2229,Florida International Panthers,20,368
+401640990,2024,3,2024-09-14,false,2335,Liberty Flames,28,415,2638,UTEP Miners,10,335
+401640999,2024,3,2024-09-14,false,2199,Eastern Michigan Eagles,37,447,55,Jacksonville State Gamecocks,34,423
+401641017,2024,3,2024-09-14,false,23,San José State Spartans,31,417,338,Kennesaw State Owls,10,192
+401641024,2024,3,2024-09-14,false,2393,Middle Tennessee Blue Raiders,21,514,98,Western Kentucky Hilltoppers,49,631
+401641040,2024,3,2024-09-14,false,2534,Sam Houston Bearkats,31,422,62,Hawai'i Rainbow Warriors,13,308
+401643785,2024,3,2024-09-14,false,151,East Carolina Pirates,19,324,2026,App State Mountaineers,21,505
+401643786,2024,3,2024-09-14,false,218,Temple Owls,20,314,324,Coastal Carolina Chanticleers,28,287
+401643787,2024,3,2024-09-14,false,290,Georgia Southern Eagles,42,351,2569,South Carolina State Bulldogs,14,318
+401643789,2024,3,2024-09-14,false,2572,Southern Miss Golden Eagles,24,487,58,South Florida Bulls,49,562
+401644733,2024,3,2024-09-14,false,2006,Akron Zips,31,416,2142,Colgate Raiders,20,243
+401644734,2024,3,2024-09-14,false,195,Ohio Bobcats,21,335,2415,Morgan State Bears,6,211
+401645327,2024,3,2024-09-14,false,2429,Charlotte 49ers,27,349,2241,Gardner-Webb Runnin' Bulldogs,26,390
+401655632,2024,3,2024-09-14,false,77,Northwestern Wildcats,31,450,2197,Eastern Illinois Panthers,7,207
+401628478,2024,3,2024-09-15,false,258,Virginia Cavaliers,13,370,120,Maryland Terrapins,27,391
+401635541,2024,3,2024-09-15,false,25,California Golden Bears,31,473,21,San Diego State Aztecs,10,276
+401636862,2024,3,2024-09-15,false,248,Houston Cougars,33,379,242,Rice Owls,7,159
+401636871,2024,3,2024-09-15,false,2751,Wyoming Cowboys,14,217,252,BYU Cougars,34,458
+401641033,2024,3,2024-09-15,false,278,Fresno State Bulldogs,48,525,166,New Mexico State Aggies,0,138
+401655618,2024,3,2024-09-15,false,16,Sacramento State Hornets,34,408,2447,Nicholls Colonels,7,171
+401643790,2024,4,2024-09-19,false,2026,App State Mountaineers,14,385,6,South Alabama Jaguars,48,474
+401634766,2024,4,2024-09-20,false,183,Syracuse Orange,24,365,24,Stanford Cardinal,26,351
+401628363,2024,4,2024-09-21,false,2,Auburn Tigers,14,431,8,Arkansas Razorbacks,24,334
+401628364,2024,4,2024-09-21,false,96,Kentucky Wildcats,41,488,195,Ohio Bobcats,6,223
+401628365,2024,4,2024-09-21,false,99,LSU Tigers,34,454,26,UCLA Bruins,17,295
+401628366,2024,4,2024-09-21,false,145,Ole Miss Rebels,52,607,290,Georgia Southern Eagles,13,195
+401628367,2024,4,2024-09-21,false,344,Mississippi State Bulldogs,28,480,57,Florida Gators,45,503
+401628368,2024,4,2024-09-21,false,142,Missouri Tigers,30,442,238,Vanderbilt Commodores,27,324
+401628369,2024,4,2024-09-21,false,201,Oklahoma Sooners,15,222,2633,Tennessee Volunteers,25,345
+401628370,2024,4,2024-09-21,false,2579,South Carolina Gamecocks,50,549,2006,Akron Zips,7,154
+401628372,2024,4,2024-09-21,false,245,Texas A&M Aggies,26,408,189,Bowling Green Falcons,20,339
+401628485,2024,4,2024-09-21,false,158,Nebraska Cornhuskers,24,345,356,Illinois Fighting Illini,31,381
+401628486,2024,4,2024-09-21,false,84,Indiana Hoosiers,52,510,2429,Charlotte 49ers,14,256
+401628487,2024,4,2024-09-21,false,135,Minnesota Golden Gophers,14,288,2294,Iowa Hawkeyes,31,334
+401628488,2024,4,2024-09-21,false,120,Maryland Terrapins,38,497,222,Villanova Wildcats,20,231
+401628489,2024,4,2024-09-21,false,130,Michigan Wolverines,27,322,30,USC Trojans,24,379
+401628491,2024,4,2024-09-21,false,264,Washington Huskies,24,391,77,Northwestern Wildcats,5,112
+401628492,2024,4,2024-09-21,false,194,Ohio State Buckeyes,49,569,276,Marshall Thundering Herd,14,264
+401628493,2024,4,2024-09-21,false,213,Penn State Nittany Lions,56,718,2309,Kent State Golden Flashes,0,66
+401628494,2024,4,2024-09-21,false,259,Virginia Tech Hokies,23,320,164,Rutgers Scarlet Knights,26,422
+401628621,2024,4,2024-09-21,false,48,Delaware Blue Hens,29,375,219,Pennsylvania Quakers,22,393
+401628625,2024,4,2024-09-21,false,2229,Florida International Panthers,42,475,2405,Monmouth Hawks,45,540
+401628629,2024,4,2024-09-21,false,2449,North Dakota State Bison,41,407,119,Towson Tigers,24,366
+401628979,2024,4,2024-09-21,false,87,Notre Dame Fighting Irish,28,428,193,Miami (OH) RedHawks,3,229
+401629031,2024,4,2024-09-21,false,41,UConn Huskies,48,542,2226,Florida Atlantic Owls,14,250
+401629042,2024,4,2024-09-21,false,113,Massachusetts Minutemen,35,450,2115,Central Connecticut Blue Devils,31,247
+401634183,2024,4,2024-09-21,false,2630,UT Martin Skyhawks,24,308,2623,Missouri State Bears,31,403
+401634247,2024,4,2024-09-21,false,221,Pittsburgh Panthers,73,644,2754,Youngstown State Penguins,17,309
+401635551,2024,4,2024-09-21,false,52,Florida State Seminoles,14,284,25,California Golden Bears,9,410
+401635552,2024,4,2024-09-21,false,228,Clemson Tigers,59,523,152,NC State Wolfpack,35,436
+401635553,2024,4,2024-09-21,false,2393,Middle Tennessee Blue Raiders,17,295,150,Duke Blue Devils,45,340
+401635554,2024,4,2024-09-21,false,97,Louisville Cardinals,31,326,59,Georgia Tech Yellow Jackets,19,410
+401635555,2024,4,2024-09-21,false,58,South Florida Bulls,15,365,2390,Miami Hurricanes,50,592
+401635556,2024,4,2024-09-21,false,153,North Carolina Tar Heels,50,616,256,James Madison Dukes,70,611
+401635557,2024,4,2024-09-21,false,2567,SMU Mustangs,66,375,2628,TCU Horned Frogs,42,480
+401635558,2024,4,2024-09-21,false,324,Coastal Carolina Chanticleers,24,384,258,Virginia Cavaliers,43,525
+401636374,2024,4,2024-09-21,false,2653,Troy Trojans,34,507,50,Florida A&M Rattlers,12,343
+401636873,2024,4,2024-09-21,false,2132,Cincinnati Bearcats,34,362,248,Houston Cougars,0,233
+401636875,2024,4,2024-09-21,false,66,Iowa State Cyclones,52,490,2032,Arkansas State Red Wolves,7,182
+401636876,2024,4,2024-09-21,false,197,Oklahoma State Cowboys,19,285,254,Utah Utes,22,456
+401636877,2024,4,2024-09-21,false,2641,Texas Tech Red Raiders,30,334,9,Arizona State Sun Devils,22,376
+401636879,2024,4,2024-09-21,false,277,West Virginia Mountaineers,32,443,2305,Kansas Jayhawks,28,431
+401640991,2024,4,2024-09-21,false,2335,Liberty Flames,35,414,151,East Carolina Pirates,24,331
+401641000,2024,4,2024-09-21,false,55,Jacksonville State Gamecocks,44,509,2572,Southern Miss Golden Eagles,7,246
+401641008,2024,4,2024-09-21,false,2348,Louisiana Tech Bulldogs,20,284,202,Tulsa Golden Hurricane,23,333
+401641028,2024,4,2024-09-21,false,36,Colorado State Rams,27,356,2638,UTEP Miners,17,324
+401641034,2024,4,2024-09-21,false,2534,Sam Houston Bearkats,31,382,166,New Mexico State Aggies,11,152
+401641037,2024,4,2024-09-21,false,98,Western Kentucky Hilltoppers,26,313,2649,Toledo Rockets,21,325
+401643713,2024,4,2024-09-21,false,2440,Nevada Wolf Pack,49,534,331,Eastern Washington Eagles,16,348
+401643714,2024,4,2024-09-21,false,265,Washington State Cougars,54,627,23,San José State Spartans,52,491
+401643715,2024,4,2024-09-21,false,218,Temple Owls,45,451,328,Utah State Aggies,29,479
+401643716,2024,4,2024-09-21,false,249,North Texas Mean Green,44,534,2751,Wyoming Cowboys,17,244
+401643791,2024,4,2024-09-21,false,309,Louisiana Ragin' Cajuns,33,413,2655,Tulane Green Wave,41,355
+401644735,2024,4,2024-09-21,false,2117,Central Michigan Chippewas,37,527,2050,Ball State Cardinals,34,431
+401644736,2024,4,2024-09-21,false,2459,Northern Illinois Huskies,20,359,2084,Buffalo Bulls,23,184
+401644737,2024,4,2024-09-21,false,2199,Eastern Michigan Eagles,36,327,2598,St. Francis (PA) Red Flash,0,154
+401645328,2024,4,2024-09-21,false,349,Army Black Knights,37,408,242,Rice Owls,14,297
+401645329,2024,4,2024-09-21,false,2426,Navy Midshipmen,56,566,235,Memphis Tigers,44,659
+401645330,2024,4,2024-09-21,false,2636,UTSA Roadrunners,45,536,2277,Houston Christian Huskies,7,177
+401654851,2024,4,2024-09-21,false,2837,East Texas A&M Lions,0,197,16,Sacramento State Hornets,34,414
+401628371,2024,4,2024-09-22,false,251,Texas Longhorns,51,497,2433,UL Monroe Warhawks,3,111
+401628490,2024,4,2024-09-22,false,103,Boston College Eagles,23,292,127,Michigan State Spartans,19,368
+401636872,2024,4,2024-09-22,false,252,BYU Cougars,38,241,2306,Kansas State Wildcats,9,367
+401636874,2024,4,2024-09-22,false,38,Colorado Buffaloes,38,432,239,Baylor Bears,31,314
+401637162,2024,4,2024-09-22,false,68,Boise State Broncos,56,609,2502,Portland State Vikings,14,277
+401643711,2024,4,2024-09-22,false,167,New Mexico Lobos,21,485,278,Fresno State Bulldogs,38,345
+401643712,2024,4,2024-09-22,false,62,Hawai'i Rainbow Warriors,36,528,2460,Northern Iowa Panthers,7,199
+401643717,2024,4,2024-09-22,false,204,Oregon State Beavers,38,445,2509,Purdue Boilermakers,21,319
+401645331,2024,5,2024-09-26,false,218,Temple Owls,14,219,349,Army Black Knights,42,489
+401634767,2024,5,2024-09-27,false,2390,Miami Hurricanes,38,508,259,Virginia Tech Hokies,34,394
+401628373,2024,5,2024-09-28,true,245,Texas A&M Aggies,21,297,8,Arkansas Razorbacks,17,379
+401628374,2024,5,2024-09-28,false,333,Alabama Crimson Tide,41,551,61,Georgia Bulldogs,34,519
+401628375,2024,5,2024-09-28,false,2,Auburn Tigers,21,482,201,Oklahoma Sooners,27,291
+401628376,2024,5,2024-09-28,false,99,LSU Tigers,42,667,6,South Alabama Jaguars,10,333
+401628377,2024,5,2024-09-28,false,145,Ole Miss Rebels,17,353,96,Kentucky Wildcats,20,336
+401628378,2024,5,2024-09-28,false,251,Texas Longhorns,35,523,344,Mississippi State Bulldogs,13,294
+401628495,2024,5,2024-09-28,false,213,Penn State Nittany Lions,21,374,356,Illinois Fighting Illini,7,219
+401628496,2024,5,2024-09-28,false,84,Indiana Hoosiers,42,510,120,Maryland Terrapins,28,401
+401628497,2024,5,2024-09-28,false,130,Michigan Wolverines,27,241,135,Minnesota Golden Gophers,24,296
+401628498,2024,5,2024-09-28,false,127,Michigan State Spartans,7,246,194,Ohio State Buckeyes,38,483
+401628499,2024,5,2024-09-28,false,2509,Purdue Boilermakers,10,224,158,Nebraska Cornhuskers,28,418
+401628501,2024,5,2024-09-28,false,164,Rutgers Scarlet Knights,21,299,264,Washington Huskies,18,521
+401628502,2024,5,2024-09-28,false,30,USC Trojans,38,469,275,Wisconsin Badgers,21,286
+401628635,2024,5,2024-09-28,false,48,Delaware Blue Hens,49,414,2529,Sacred Heart Pioneers,0,129
+401628980,2024,5,2024-09-28,false,87,Notre Dame Fighting Irish,31,280,97,Louisville Cardinals,24,395
+401629032,2024,5,2024-09-28,false,41,UConn Huskies,47,537,2084,Buffalo Bulls,3,198
+401629043,2024,5,2024-09-28,false,193,Miami (OH) RedHawks,23,349,113,Massachusetts Minutemen,20,344
+401634050,2024,5,2024-09-28,false,2464,Northern Arizona Lumberjacks,34,355,16,Sacramento State Hornets,16,221
+401634161,2024,5,2024-09-28,false,2287,Illinois State Redbirds,10,206,2449,North Dakota State Bison,42,544
+401634184,2024,5,2024-09-28,false,2623,Missouri State Bears,38,464,2754,Youngstown State Penguins,31,424
+401635560,2024,5,2024-09-28,false,103,Boston College Eagles,21,279,98,Western Kentucky Hilltoppers,20,355
+401635561,2024,5,2024-09-28,false,228,Clemson Tigers,40,405,24,Stanford Cardinal,14,361
+401635562,2024,5,2024-09-28,false,150,Duke Blue Devils,21,394,153,North Carolina Tar Heels,20,407
+401635564,2024,5,2024-09-28,false,152,NC State Wolfpack,24,171,2459,Northern Illinois Huskies,17,279
+401635565,2024,5,2024-09-28,false,183,Syracuse Orange,42,541,107,Holy Cross Crusaders,14,203
+401635659,2024,5,2024-09-28,false,154,Wake Forest Demon Deacons,38,472,309,Louisiana Ragin' Cajuns,41,466
+401636880,2024,5,2024-09-28,false,239,Baylor Bears,28,387,252,BYU Cougars,34,367
+401636881,2024,5,2024-09-28,false,248,Houston Cougars,0,241,66,Iowa State Cyclones,20,393
+401636882,2024,5,2024-09-28,false,2305,Kansas Jayhawks,27,346,2628,TCU Horned Frogs,38,507
+401636883,2024,5,2024-09-28,false,2306,Kansas State Wildcats,42,559,197,Oklahoma State Cowboys,20,490
+401636885,2024,5,2024-09-28,false,2116,UCF Knights,21,461,38,Colorado Buffaloes,48,418
+401640981,2024,5,2024-09-28,false,2229,Florida International Panthers,17,304,2348,Louisiana Tech Bulldogs,10,297
+401641018,2024,5,2024-09-28,false,338,Kennesaw State Owls,13,215,2630,UT Martin Skyhawks,24,284
+401641025,2024,5,2024-09-28,false,235,Memphis Tigers,24,413,2393,Middle Tennessee Blue Raiders,7,312
+401641041,2024,5,2024-09-28,true,2534,Sam Houston Bearkats,40,393,326,Texas State Bobcats,39,417
+401643720,2024,5,2024-09-28,false,2439,UNLV Rebels,59,450,278,Fresno State Bulldogs,14,346
+401643721,2024,5,2024-09-28,false,2117,Central Michigan Chippewas,22,452,21,San Diego State Aztecs,21,364
+401643792,2024,5,2024-09-28,false,2247,Georgia State Panthers,21,385,290,Georgia Southern Eagles,38,498
+401643793,2024,5,2024-09-28,false,256,James Madison Dukes,63,506,2050,Ball State Cardinals,7,250
+401643794,2024,5,2024-09-28,false,276,Marshall Thundering Herd,27,420,2711,Western Michigan Broncos,20,318
+401643795,2024,5,2024-09-28,false,189,Bowling Green Falcons,27,399,295,Old Dominion Monarchs,30,333
+401643796,2024,5,2024-09-28,false,2653,Troy Trojans,9,260,2433,UL Monroe Warhawks,13,247
+401644738,2024,5,2024-09-28,false,195,Ohio Bobcats,30,440,2006,Akron Zips,10,178
+401644739,2024,5,2024-09-28,false,2309,Kent State Golden Flashes,33,422,2199,Eastern Michigan Eagles,52,486
+401645332,2024,5,2024-09-28,false,5,UAB Blazers,18,395,2426,Navy Midshipmen,41,452
+401645333,2024,5,2024-09-28,false,242,Rice Owls,20,463,2429,Charlotte 49ers,21,304
+401645334,2024,5,2024-09-28,false,151,East Carolina Pirates,30,341,2636,UTSA Roadrunners,20,456
+401645335,2024,5,2024-09-28,false,2226,Florida Atlantic Owls,41,572,2681,Wagner Seahawks,10,132
+401645336,2024,5,2024-09-28,false,249,North Texas Mean Green,52,618,202,Tulsa Golden Hurricane,20,415
+401645337,2024,5,2024-09-28,false,2655,Tulane Green Wave,45,528,58,South Florida Bulls,10,201
+401628500,2024,5,2024-09-29,false,26,UCLA Bruins,13,172,2483,Oregon Ducks,34,431
+401635563,2024,5,2024-09-29,false,2567,SMU Mustangs,42,458,52,Florida State Seminoles,16,285
+401636884,2024,5,2024-09-29,false,2641,Texas Tech Red Raiders,44,482,2132,Cincinnati Bearcats,41,555
+401636886,2024,5,2024-09-29,false,254,Utah Utes,10,364,12,Arizona Wildcats,23,358
+401641035,2024,5,2024-09-29,false,166,New Mexico State Aggies,40,474,167,New Mexico Lobos,50,579
+401643718,2024,5,2024-09-29,false,2751,Wyoming Cowboys,31,361,2005,Air Force Falcons,19,320
+401643719,2024,5,2024-09-29,false,68,Boise State Broncos,45,460,265,Washington State Cougars,24,416
+401643797,2024,6,2024-10-03,false,2653,Troy Trojans,17,331,326,Texas State Bobcats,38,467
+401636891,2024,6,2024-10-04,false,2628,TCU Horned Frogs,19,299,248,Houston Cougars,30,361
+401641001,2024,6,2024-10-04,false,338,Kennesaw State Owls,24,270,55,Jacksonville State Gamecocks,63,577
+401641029,2024,6,2024-10-04,false,2638,UTEP Miners,21,323,2534,Sam Houston Bearkats,41,517
+401628379,2024,6,2024-10-05,false,8,Arkansas Razorbacks,19,431,2633,Tennessee Volunteers,14,332
+401628380,2024,6,2024-10-05,false,57,Florida Gators,24,359,2116,UCF Knights,13,273
+401628381,2024,6,2024-10-05,false,61,Georgia Bulldogs,31,381,2,Auburn Tigers,13,337
+401628382,2024,6,2024-10-05,false,2579,South Carolina Gamecocks,3,313,145,Ole Miss Rebels,27,425
+401628383,2024,6,2024-10-05,false,245,Texas A&M Aggies,41,512,142,Missouri Tigers,10,254
+401628384,2024,6,2024-10-05,false,238,Vanderbilt Commodores,40,418,333,Alabama Crimson Tide,35,394
+401628503,2024,6,2024-10-05,false,77,Northwestern Wildcats,24,336,84,Indiana Hoosiers,41,529
+401628504,2024,6,2024-10-05,false,194,Ohio State Buckeyes,35,412,2294,Iowa Hawkeyes,7,226
+401628505,2024,6,2024-10-05,false,264,Washington Huskies,27,429,130,Michigan Wolverines,17,287
+401628506,2024,6,2024-10-05,false,2483,Oregon Ducks,31,477,127,Michigan State Spartans,10,250
+401628507,2024,6,2024-10-05,false,135,Minnesota Golden Gophers,24,362,30,USC Trojans,17,373
+401628508,2024,6,2024-10-05,false,158,Nebraska Cornhuskers,14,261,164,Rutgers Scarlet Knights,7,264
+401628509,2024,6,2024-10-05,false,275,Wisconsin Badgers,52,589,2509,Purdue Boilermakers,6,216
+401628510,2024,6,2024-10-05,false,213,Penn State Nittany Lions,27,322,26,UCLA Bruins,11,260
+401628640,2024,6,2024-10-05,false,2405,Monmouth Hawks,35,473,48,Delaware Blue Hens,42,607
+401629033,2024,6,2024-10-05,false,41,UConn Huskies,29,371,218,Temple Owls,20,270
+401629044,2024,6,2024-10-05,false,2459,Northern Illinois Huskies,34,402,113,Massachusetts Minutemen,20,378
+401634201,2024,6,2024-10-05,false,2449,North Dakota State Bison,41,429,155,North Dakota Fighting Hawks,17,267
+401634779,2024,6,2024-10-05,false,2439,UNLV Rebels,41,354,183,Syracuse Orange,44,492
+401635567,2024,6,2024-10-05,false,258,Virginia Cavaliers,24,339,103,Boston College Eagles,14,319
+401635569,2024,6,2024-10-05,false,52,Florida State Seminoles,13,250,228,Clemson Tigers,29,500
+401635571,2024,6,2024-10-05,false,97,Louisville Cardinals,27,461,2567,SMU Mustangs,34,481
+401635572,2024,6,2024-10-05,false,153,North Carolina Tar Heels,24,416,221,Pittsburgh Panthers,34,520
+401635573,2024,6,2024-10-05,false,24,Stanford Cardinal,7,258,259,Virginia Tech Hokies,31,337
+401635638,2024,6,2024-10-05,false,152,NC State Wolfpack,30,419,154,Wake Forest Demon Deacons,34,315
+401636889,2024,6,2024-10-05,false,66,Iowa State Cyclones,43,542,239,Baylor Bears,21,337
+401636890,2024,6,2024-10-05,false,197,Oklahoma State Cowboys,14,227,277,West Virginia Mountaineers,38,558
+401643722,2024,6,2024-10-05,false,2005,Air Force Falcons,7,273,2426,Navy Midshipmen,34,463
+401643723,2024,6,2024-10-05,false,68,Boise State Broncos,62,599,328,Utah State Aggies,30,507
+401643724,2024,6,2024-10-05,false,204,Oregon State Beavers,39,398,36,Colorado State Rams,31,439
+401643726,2024,6,2024-10-05,false,23,San José State Spartans,35,441,2440,Nevada Wolf Pack,31,416
+401643798,2024,6,2024-10-05,false,324,Coastal Carolina Chanticleers,45,515,295,Old Dominion Monarchs,37,462
+401643799,2024,6,2024-10-05,false,276,Marshall Thundering Herd,52,365,2026,App State Mountaineers,37,473
+401643800,2024,6,2024-10-05,false,2032,Arkansas State Red Wolves,18,411,6,South Alabama Jaguars,16,453
+401643801,2024,6,2024-10-05,false,2433,UL Monroe Warhawks,21,257,256,James Madison Dukes,19,399
+401643802,2024,6,2024-10-05,false,2572,Southern Miss Golden Eagles,13,177,309,Louisiana Ragin' Cajuns,23,410
+401644684,2024,6,2024-10-05,false,2649,Toledo Rockets,30,396,193,Miami (OH) RedHawks,20,350
+401644740,2024,6,2024-10-05,false,2006,Akron Zips,20,321,189,Bowling Green Falcons,27,386
+401644741,2024,6,2024-10-05,false,2050,Ball State Cardinals,42,397,2711,Western Michigan Broncos,45,461
+401645338,2024,6,2024-10-05,false,5,UAB Blazers,20,305,2655,Tulane Green Wave,71,497
+401645339,2024,6,2024-10-05,false,202,Tulsa Golden Hurricane,7,268,349,Army Black Knights,49,481
+401645340,2024,6,2024-10-05,false,2429,Charlotte 49ers,55,517,151,East Carolina Pirates,24,343
+401635568,2024,6,2024-10-06,false,25,California Golden Bears,38,370,2390,Miami Hurricanes,39,575
+401635570,2024,6,2024-10-06,false,59,Georgia Tech Yellow Jackets,24,412,150,Duke Blue Devils,14,279
+401636887,2024,6,2024-10-06,false,12,Arizona Wildcats,22,422,2641,Texas Tech Red Raiders,28,331
+401636888,2024,6,2024-10-06,false,9,Arizona State Sun Devils,35,481,2305,Kansas Jayhawks,31,411
+401643725,2024,6,2024-10-06,false,21,San Diego State Aztecs,27,323,62,Hawai'i Rainbow Warriors,24,356
+401640982,2024,7,2024-10-08,false,2335,Liberty Flames,31,406,2229,Florida International Panthers,24,344
+401641002,2024,7,2024-10-09,false,55,Jacksonville State Gamecocks,54,530,166,New Mexico State Aggies,13,350
+401643803,2024,7,2024-10-10,false,256,James Madison Dukes,39,421,324,Coastal Carolina Chanticleers,7,181
+401641009,2024,7,2024-10-11,false,2348,Louisiana Tech Bulldogs,48,551,2393,Middle Tennessee Blue Raiders,21,336
+401641030,2024,7,2024-10-11,false,98,Western Kentucky Hilltoppers,44,482,2638,UTEP Miners,17,330
+401628385,2024,7,2024-10-12,false,333,Alabama Crimson Tide,27,313,2579,South Carolina Gamecocks,25,374
+401628386,2024,7,2024-10-12,false,61,Georgia Bulldogs,41,605,344,Mississippi State Bulldogs,31,385
+401628387,2024,7,2024-10-12,false,96,Kentucky Wildcats,13,322,238,Vanderbilt Commodores,20,288
+401628388,2024,7,2024-10-12,false,99,LSU Tigers,29,421,145,Ole Miss Rebels,26,464
+401628389,2024,7,2024-10-12,false,113,Massachusetts Minutemen,3,237,142,Missouri Tigers,45,461
+401628390,2024,7,2024-10-12,true,201,Oklahoma Sooners,3,237,251,Texas Longhorns,34,406
+401628391,2024,7,2024-10-12,false,2633,Tennessee Volunteers,23,312,57,Florida Gators,17,361
+401628511,2024,7,2024-10-12,false,356,Illinois Fighting Illini,50,556,2509,Purdue Boilermakers,49,536
+401628512,2024,7,2024-10-12,false,2294,Iowa Hawkeyes,40,328,264,Washington Huskies,16,393
+401628513,2024,7,2024-10-12,false,120,Maryland Terrapins,10,355,77,Northwestern Wildcats,37,283
+401628515,2024,7,2024-10-12,false,2483,Oregon Ducks,32,496,194,Ohio State Buckeyes,31,467
+401628516,2024,7,2024-10-12,false,30,USC Trojans,30,409,213,Penn State Nittany Lions,33,518
+401628517,2024,7,2024-10-12,false,164,Rutgers Scarlet Knights,7,271,275,Wisconsin Badgers,42,549
+401628650,2024,7,2024-10-12,false,48,Delaware Blue Hens,44,458,311,Maine Black Bears,21,229
+401628981,2024,7,2024-10-12,false,87,Notre Dame Fighting Irish,49,477,24,Stanford Cardinal,7,200
+401634163,2024,7,2024-10-12,false,2287,Illinois State Redbirds,7,362,2623,Missouri State Bears,41,468
+401634208,2024,7,2024-10-12,false,79,Southern Illinois Salukis,3,187,2449,North Dakota State Bison,24,363
+401635575,2024,7,2024-10-12,false,221,Pittsburgh Panthers,17,277,25,California Golden Bears,15,335
+401635576,2024,7,2024-10-12,false,154,Wake Forest Demon Deacons,14,233,228,Clemson Tigers,49,566
+401635577,2024,7,2024-10-12,false,153,North Carolina Tar Heels,34,417,59,Georgia Tech Yellow Jackets,41,505
+401635578,2024,7,2024-10-12,false,258,Virginia Cavaliers,20,449,97,Louisville Cardinals,24,408
+401636892,2024,7,2024-10-12,false,9,Arizona State Sun Devils,27,343,254,Utah Utes,19,349
+401636893,2024,7,2024-10-12,false,252,BYU Cougars,41,398,12,Arizona Wildcats,19,389
+401636895,2024,7,2024-10-12,false,2116,UCF Knights,13,397,2132,Cincinnati Bearcats,19,338
+401643727,2024,7,2024-10-12,false,167,New Mexico Lobos,52,434,2005,Air Force Falcons,37,474
+401643729,2024,7,2024-10-12,false,36,Colorado State Rams,31,455,23,San José State Spartans,24,448
+401643730,2024,7,2024-10-12,false,278,Fresno State Bulldogs,17,338,265,Washington State Cougars,25,295
+401643731,2024,7,2024-10-12,false,2440,Nevada Wolf Pack,42,422,204,Oregon State Beavers,37,562
+401643732,2024,7,2024-10-12,false,2751,Wyoming Cowboys,24,381,21,San Diego State Aztecs,27,356
+401643733,2024,7,2024-10-12,false,328,Utah State Aggies,34,584,2439,UNLV Rebels,50,546
+401643805,2024,7,2024-10-12,false,2247,Georgia State Panthers,14,317,295,Old Dominion Monarchs,21,343
+401643806,2024,7,2024-10-12,false,309,Louisiana Ragin' Cajuns,34,364,2026,App State Mountaineers,24,391
+401643807,2024,7,2024-10-12,false,2433,UL Monroe Warhawks,38,432,2572,Southern Miss Golden Eagles,21,347
+401643808,2024,7,2024-10-12,false,326,Texas State Bobcats,41,591,2032,Arkansas State Red Wolves,9,384
+401644685,2024,7,2024-10-12,false,2199,Eastern Michigan Eagles,14,332,193,Miami (OH) RedHawks,38,421
+401644742,2024,7,2024-10-12,false,2711,Western Michigan Broncos,34,387,2006,Akron Zips,24,501
+401644743,2024,7,2024-10-12,false,2309,Kent State Golden Flashes,35,461,2050,Ball State Cardinals,37,406
+401644744,2024,7,2024-10-12,false,189,Bowling Green Falcons,7,205,2459,Northern Illinois Huskies,17,278
+401644745,2024,7,2024-10-12,false,2084,Buffalo Bulls,30,357,2649,Toledo Rockets,15,418
+401644746,2024,7,2024-10-12,false,2117,Central Michigan Chippewas,25,292,195,Ohio Bobcats,27,424
+401645341,2024,7,2024-10-12,false,58,South Florida Bulls,3,258,235,Memphis Tigers,21,345
+401645342,2024,7,2024-10-12,false,349,Army Black Knights,44,515,5,UAB Blazers,10,303
+401645343,2024,7,2024-10-12,false,2226,Florida Atlantic Owls,37,519,249,North Texas Mean Green,41,484
+401645344,2024,7,2024-10-12,false,242,Rice Owls,29,389,2636,UTSA Roadrunners,27,394
+401628514,2024,7,2024-10-13,false,26,UCLA Bruins,17,329,135,Minnesota Golden Gophers,21,234
+401634057,2024,7,2024-10-13,false,16,Sacramento State Hornets,28,365,331,Eastern Washington Eagles,35,441
+401635574,2024,7,2024-10-13,false,152,NC State Wolfpack,17,411,183,Syracuse Orange,24,424
+401636894,2024,7,2024-10-13,false,38,Colorado Buffaloes,28,359,2306,Kansas State Wildcats,31,423
+401636896,2024,7,2024-10-13,false,277,West Virginia Mountaineers,16,354,66,Iowa State Cyclones,28,394
+401643728,2024,7,2024-10-13,false,62,Hawai'i Rainbow Warriors,7,279,68,Boise State Broncos,28,450
+401643804,2024,7,2024-10-13,false,290,Georgia Southern Eagles,24,422,276,Marshall Thundering Herd,23,389
+401643809,2024,8,2024-10-15,false,6,South Alabama Jaguars,25,318,2653,Troy Trojans,9,167
+401641010,2024,8,2024-10-16,false,166,New Mexico State Aggies,33,364,2348,Louisiana Tech Bulldogs,30,360
+401641019,2024,8,2024-10-16,false,2393,Middle Tennessee Blue Raiders,14,284,338,Kennesaw State Owls,5,234
+401641038,2024,8,2024-10-16,false,2534,Sam Houston Bearkats,14,400,98,Western Kentucky Hilltoppers,31,411
+401634768,2024,8,2024-10-17,false,259,Virginia Tech Hokies,42,532,103,Boston College Eagles,21,372
+401640983,2024,8,2024-10-17,false,2638,UTEP Miners,30,372,2229,Florida International Panthers,21,287
+401643810,2024,8,2024-10-17,false,276,Marshall Thundering Herd,35,427,2247,Georgia State Panthers,20,427
+401634769,2024,8,2024-10-18,false,150,Duke Blue Devils,23,180,52,Florida State Seminoles,16,291
+401628392,2024,8,2024-10-19,false,8,Arkansas Razorbacks,10,278,99,LSU Tigers,34,393
+401628393,2024,8,2024-10-19,false,57,Florida Gators,48,476,96,Kentucky Wildcats,20,309
+401628394,2024,8,2024-10-19,false,344,Mississippi State Bulldogs,24,367,245,Texas A&M Aggies,34,353
+401628395,2024,8,2024-10-19,false,142,Missouri Tigers,21,353,2,Auburn Tigers,17,286
+401628396,2024,8,2024-10-19,false,201,Oklahoma Sooners,9,291,2579,South Carolina Gamecocks,35,254
+401628397,2024,8,2024-10-19,false,2633,Tennessee Volunteers,24,408,333,Alabama Crimson Tide,17,314
+401628398,2024,8,2024-10-19,false,251,Texas Longhorns,15,259,61,Georgia Bulldogs,30,283
+401628399,2024,8,2024-10-19,false,238,Vanderbilt Commodores,24,420,2050,Ball State Cardinals,14,268
+401628518,2024,8,2024-10-19,false,356,Illinois Fighting Illini,21,267,130,Michigan Wolverines,7,322
+401628519,2024,8,2024-10-19,false,84,Indiana Hoosiers,56,495,158,Nebraska Cornhuskers,7,304
+401628520,2024,8,2024-10-19,false,127,Michigan State Spartans,32,468,2294,Iowa Hawkeyes,20,283
+401628521,2024,8,2024-10-19,false,120,Maryland Terrapins,29,429,30,USC Trojans,28,417
+401628522,2024,8,2024-10-19,false,77,Northwestern Wildcats,3,209,275,Wisconsin Badgers,23,359
+401628523,2024,8,2024-10-19,false,2509,Purdue Boilermakers,0,301,2483,Oregon Ducks,35,421
+401628524,2024,8,2024-10-19,false,164,Rutgers Scarlet Knights,32,422,26,UCLA Bruins,35,478
+401628658,2024,8,2024-10-19,false,257,Richmond Spiders,28,378,48,Delaware Blue Hens,9,324
+401628982,2024,8,2024-10-19,true,59,Georgia Tech Yellow Jackets,13,333,87,Notre Dame Fighting Irish,31,385
+401629034,2024,8,2024-10-19,false,41,UConn Huskies,20,304,154,Wake Forest Demon Deacons,23,391
+401634175,2024,8,2024-10-19,false,2623,Missouri State Bears,46,497,282,Indiana State Sycamores,21,249
+401635587,2024,8,2024-10-19,false,25,California Golden Bears,23,399,152,NC State Wolfpack,24,363
+401635588,2024,8,2024-10-19,false,228,Clemson Tigers,48,539,258,Virginia Cavaliers,31,346
+401635589,2024,8,2024-10-19,false,97,Louisville Cardinals,45,448,2390,Miami Hurricanes,52,538
+401636897,2024,8,2024-10-19,false,12,Arizona Wildcats,7,245,38,Colorado Buffaloes,34,398
+401636898,2024,8,2024-10-19,false,252,BYU Cougars,38,473,197,Oklahoma State Cowboys,35,421
+401636899,2024,8,2024-10-19,false,2132,Cincinnati Bearcats,24,397,9,Arizona State Sun Devils,14,346
+401636900,2024,8,2024-10-19,false,66,Iowa State Cyclones,38,530,2116,UCF Knights,35,416
+401636901,2024,8,2024-10-19,false,2305,Kansas Jayhawks,42,467,248,Houston Cougars,14,335
+401636902,2024,8,2024-10-19,false,2641,Texas Tech Red Raiders,35,455,239,Baylor Bears,59,529
+401636904,2024,8,2024-10-19,false,277,West Virginia Mountaineers,18,295,2306,Kansas State Wildcats,45,412
+401643735,2024,8,2024-10-19,false,2440,Nevada Wolf Pack,21,295,278,Fresno State Bulldogs,24,316
+401643736,2024,8,2024-10-19,false,265,Washington State Cougars,42,444,62,Hawai'i Rainbow Warriors,10,300
+401643737,2024,8,2024-10-19,false,328,Utah State Aggies,45,503,167,New Mexico Lobos,50,552
+401643738,2024,8,2024-10-19,false,23,San José State Spartans,24,498,2751,Wyoming Cowboys,14,366
+401643811,2024,8,2024-10-19,false,324,Coastal Carolina Chanticleers,24,400,309,Louisiana Ragin' Cajuns,34,516
+401643812,2024,8,2024-10-19,false,290,Georgia Southern Eagles,28,405,256,James Madison Dukes,14,253
+401643813,2024,8,2024-10-19,false,295,Old Dominion Monarchs,24,322,326,Texas State Bobcats,14,359
+401643814,2024,8,2024-10-19,false,2572,Southern Miss Golden Eagles,28,367,2032,Arkansas State Red Wolves,44,467
+401644686,2024,8,2024-10-19,false,193,Miami (OH) RedHawks,30,328,195,Ohio Bobcats,20,291
+401644748,2024,8,2024-10-19,false,189,Bowling Green Falcons,27,434,2309,Kent State Golden Flashes,6,204
+401644749,2024,8,2024-10-19,false,2084,Buffalo Bulls,41,551,2711,Western Michigan Broncos,48,489
+401644750,2024,8,2024-10-19,false,2199,Eastern Michigan Eagles,38,450,2117,Central Michigan Chippewas,34,383
+401644751,2024,8,2024-10-19,false,2459,Northern Illinois Huskies,6,391,2649,Toledo Rockets,13,285
+401645345,2024,8,2024-10-19,false,58,South Florida Bulls,35,355,5,UAB Blazers,25,485
+401645346,2024,8,2024-10-19,false,349,Army Black Knights,45,442,151,East Carolina Pirates,28,369
+401645347,2024,8,2024-10-19,false,2426,Navy Midshipmen,51,288,2429,Charlotte 49ers,17,350
+401645348,2024,8,2024-10-19,false,2636,UTSA Roadrunners,38,485,2226,Florida Atlantic Owls,24,203
+401645349,2024,8,2024-10-19,false,235,Memphis Tigers,52,526,249,North Texas Mean Green,44,653
+401645350,2024,8,2024-10-19,false,2655,Tulane Green Wave,24,306,242,Rice Owls,10,344
+401645351,2024,8,2024-10-19,false,218,Temple Owls,20,397,202,Tulsa Golden Hurricane,10,240
+401634106,2024,8,2024-10-20,false,16,Sacramento State Hornets,51,544,2692,Weber State Wildcats,48,527
+401634209,2024,8,2024-10-20,false,2449,North Dakota State Bison,13,275,2571,South Dakota State Jackrabbits,9,333
+401635590,2024,8,2024-10-20,false,24,Stanford Cardinal,10,206,2567,SMU Mustangs,40,501
+401636903,2024,8,2024-10-20,false,254,Utah Utes,7,267,2628,TCU Horned Frogs,13,395
+401643734,2024,8,2024-10-20,false,2005,Air Force Falcons,13,348,36,Colorado State Rams,21,406
+401643739,2024,8,2024-10-20,false,204,Oregon State Beavers,25,368,2439,UNLV Rebels,33,384
+401640984,2024,9,2024-10-22,false,2229,Florida International Panthers,7,199,2534,Sam Houston Bearkats,10,207
+401640993,2024,9,2024-10-23,false,338,Kennesaw State Owls,27,323,2335,Liberty Flames,24,386
+401641003,2024,9,2024-10-23,false,55,Jacksonville State Gamecocks,42,575,2393,Middle Tennessee Blue Raiders,20,364
+401641011,2024,9,2024-10-23,false,2348,Louisiana Tech Bulldogs,14,255,2638,UTEP Miners,10,251
+401634770,2024,9,2024-10-24,false,221,Pittsburgh Panthers,41,217,183,Syracuse Orange,13,327
+401643815,2024,9,2024-10-24,false,295,Old Dominion Monarchs,47,560,290,Georgia Southern Eagles,19,416
+401634771,2024,9,2024-10-25,false,103,Boston College Eagles,27,318,97,Louisville Cardinals,31,461
+401628400,2024,9,2024-10-26,false,333,Alabama Crimson Tide,34,486,142,Missouri Tigers,0,239
+401628401,2024,9,2024-10-26,false,96,Kentucky Wildcats,10,224,2,Auburn Tigers,24,498
+401628402,2024,9,2024-10-26,false,145,Ole Miss Rebels,26,380,201,Oklahoma Sooners,14,329
+401628403,2024,9,2024-10-26,false,344,Mississippi State Bulldogs,25,471,8,Arkansas Razorbacks,58,673
+401628404,2024,9,2024-10-26,false,245,Texas A&M Aggies,38,376,99,LSU Tigers,23,429
+401628405,2024,9,2024-10-26,false,238,Vanderbilt Commodores,24,269,251,Texas Longhorns,27,392
+401628525,2024,9,2024-10-26,false,2483,Oregon Ducks,38,527,356,Illinois Fighting Illini,9,293
+401628526,2024,9,2024-10-26,false,84,Indiana Hoosiers,31,312,264,Washington Huskies,17,318
+401628527,2024,9,2024-10-26,false,2294,Iowa Hawkeyes,40,355,77,Northwestern Wildcats,14,163
+401628528,2024,9,2024-10-26,false,135,Minnesota Golden Gophers,48,443,120,Maryland Terrapins,23,427
+401628529,2024,9,2024-10-26,false,130,Michigan Wolverines,24,265,127,Michigan State Spartans,17,352
+401628530,2024,9,2024-10-26,false,194,Ohio State Buckeyes,21,285,158,Nebraska Cornhuskers,17,273
+401628531,2024,9,2024-10-26,false,275,Wisconsin Badgers,13,298,213,Penn State Nittany Lions,28,419
+401628532,2024,9,2024-10-26,false,30,USC Trojans,42,443,164,Rutgers Scarlet Knights,20,434
+401628662,2024,9,2024-10-26,false,48,Delaware Blue Hens,28,353,399,UAlbany Great Danes,14,342
+401628983,2024,9,2024-10-26,true,2426,Navy Midshipmen,14,310,87,Notre Dame Fighting Irish,51,466
+401629035,2024,9,2024-10-26,false,41,UConn Huskies,17,309,242,Rice Owls,10,178
+401634108,2024,9,2024-10-26,false,304,Idaho State Bengals,30,422,16,Sacramento State Hornets,27,538
+401634185,2024,9,2024-10-26,false,2460,Northern Iowa Panthers,42,485,2623,Missouri State Bears,49,575
+401634194,2024,9,2024-10-26,false,93,Murray State Racers,6,308,2449,North Dakota State Bison,59,459
+401635594,2024,9,2024-10-26,false,25,California Golden Bears,44,478,204,Oregon State Beavers,7,200
+401635596,2024,9,2024-10-26,false,2390,Miami Hurricanes,36,445,52,Florida State Seminoles,14,248
+401635597,2024,9,2024-10-26,false,259,Virginia Tech Hokies,21,233,59,Georgia Tech Yellow Jackets,6,356
+401635598,2024,9,2024-10-26,false,258,Virginia Cavaliers,14,288,153,North Carolina Tar Heels,41,428
+401635599,2024,9,2024-10-26,false,24,Stanford Cardinal,24,346,154,Wake Forest Demon Deacons,27,418
+401636905,2024,9,2024-10-26,false,12,Arizona Wildcats,26,386,277,West Virginia Mountaineers,31,401
+401636906,2024,9,2024-10-26,false,239,Baylor Bears,38,565,197,Oklahoma State Cowboys,28,433
+401636908,2024,9,2024-10-26,false,248,Houston Cougars,17,289,254,Utah Utes,14,306
+401636910,2024,9,2024-10-26,false,2628,TCU Horned Frogs,35,461,2641,Texas Tech Red Raiders,34,438
+401636911,2024,9,2024-10-26,false,2116,UCF Knights,24,379,252,BYU Cougars,37,480
+401643740,2024,9,2024-10-26,false,2439,UNLV Rebels,24,367,68,Boise State Broncos,29,394
+401643741,2024,9,2024-10-26,false,36,Colorado State Rams,17,334,167,New Mexico Lobos,6,453
+401643745,2024,9,2024-10-26,false,2751,Wyoming Cowboys,25,470,328,Utah State Aggies,27,378
+401643816,2024,9,2024-10-26,false,2026,App State Mountaineers,33,479,2247,Georgia State Panthers,26,386
+401643817,2024,9,2024-10-26,false,256,James Madison Dukes,32,357,2572,Southern Miss Golden Eagles,15,319
+401643818,2024,9,2024-10-26,false,2032,Arkansas State Red Wolves,34,534,2653,Troy Trojans,31,466
+401643819,2024,9,2024-10-26,false,6,South Alabama Jaguars,46,523,2433,UL Monroe Warhawks,17,362
+401644687,2024,9,2024-10-26,false,193,Miami (OH) RedHawks,46,518,2117,Central Michigan Chippewas,7,168
+401644752,2024,9,2024-10-26,false,2006,Akron Zips,25,377,2199,Eastern Michigan Eagles,21,475
+401644753,2024,9,2024-10-26,false,2050,Ball State Cardinals,25,392,2459,Northern Illinois Huskies,23,374
+401644754,2024,9,2024-10-26,false,2649,Toledo Rockets,26,422,189,Bowling Green Falcons,41,402
+401644755,2024,9,2024-10-26,false,195,Ohio Bobcats,47,489,2084,Buffalo Bulls,16,383
+401644756,2024,9,2024-10-26,false,2711,Western Michigan Broncos,52,579,2309,Kent State Golden Flashes,21,250
+401645308,2024,9,2024-10-26,false,113,Massachusetts Minutemen,35,326,2681,Wagner Seahawks,7,218
+401645352,2024,9,2024-10-26,false,151,East Carolina Pirates,56,500,218,Temple Owls,34,405
+401645353,2024,9,2024-10-26,false,235,Memphis Tigers,33,424,2429,Charlotte 49ers,28,303
+401645354,2024,9,2024-10-26,false,249,North Texas Mean Green,37,525,2655,Tulane Green Wave,45,472
+401645355,2024,9,2024-10-26,false,202,Tulsa Golden Hurricane,46,433,2636,UTSA Roadrunners,45,546
+401635595,2024,9,2024-10-27,false,150,Duke Blue Devils,27,393,2567,SMU Mustangs,28,469
+401636907,2024,9,2024-10-27,false,38,Colorado Buffaloes,34,446,2132,Cincinnati Bearcats,23,351
+401636909,2024,9,2024-10-27,false,2306,Kansas State Wildcats,29,479,2305,Kansas Jayhawks,27,401
+401643742,2024,9,2024-10-27,false,278,Fresno State Bulldogs,33,401,23,San José State Spartans,10,385
+401643743,2024,9,2024-10-27,false,62,Hawai'i Rainbow Warriors,34,395,2440,Nevada Wolf Pack,13,380
+401643744,2024,9,2024-10-27,false,21,San Diego State Aztecs,26,414,265,Washington State Cougars,29,371
+401640985,2024,10,2024-10-29,false,2229,Florida International Panthers,34,438,166,New Mexico State Aggies,13,246
+401643820,2024,10,2024-10-29,false,326,Texas State Bobcats,17,378,309,Louisiana Ragin' Cajuns,23,423
+401640994,2024,10,2024-10-30,false,2335,Liberty Flames,21,420,55,Jacksonville State Gamecocks,31,458
+401641012,2024,10,2024-10-30,false,2534,Sam Houston Bearkats,9,268,2348,Louisiana Tech Bulldogs,3,312
+401641020,2024,10,2024-10-30,false,98,Western Kentucky Hilltoppers,31,462,338,Kennesaw State Owls,14,273
+401645356,2024,10,2024-10-31,false,2429,Charlotte 49ers,3,189,2655,Tulane Green Wave,34,431
+401629036,2024,10,2024-11-01,false,41,UConn Huskies,34,346,2247,Georgia State Panthers,27,374
+401645357,2024,10,2024-11-01,false,2226,Florida Atlantic Owls,21,485,58,South Florida Bulls,44,525
+401628406,2024,10,2024-11-02,false,8,Arkansas Razorbacks,31,492,145,Ole Miss Rebels,63,694
+401628407,2024,10,2024-11-02,false,2,Auburn Tigers,7,327,238,Vanderbilt Commodores,17,227
+401628408,2024,10,2024-11-02,true,61,Georgia Bulldogs,34,455,57,Florida Gators,20,228
+401628409,2024,10,2024-11-02,false,344,Mississippi State Bulldogs,45,463,113,Massachusetts Minutemen,20,335
+401628410,2024,10,2024-11-02,false,201,Oklahoma Sooners,59,665,311,Maine Black Bears,14,251
+401628411,2024,10,2024-11-02,false,2579,South Carolina Gamecocks,44,530,245,Texas A&M Aggies,20,350
+401628412,2024,10,2024-11-02,false,2633,Tennessee Volunteers,28,477,96,Kentucky Wildcats,18,360
+401628533,2024,10,2024-11-02,false,356,Illinois Fighting Illini,17,352,135,Minnesota Golden Gophers,25,361
+401628534,2024,10,2024-11-02,false,127,Michigan State Spartans,10,193,84,Indiana Hoosiers,47,385
+401628535,2024,10,2024-11-02,false,2294,Iowa Hawkeyes,42,422,275,Wisconsin Badgers,10,261
+401628536,2024,10,2024-11-02,false,130,Michigan Wolverines,17,270,2483,Oregon Ducks,38,470
+401628537,2024,10,2024-11-02,false,158,Nebraska Cornhuskers,20,322,26,UCLA Bruins,27,358
+401628538,2024,10,2024-11-02,false,2509,Purdue Boilermakers,20,337,77,Northwestern Wildcats,26,424
+401628539,2024,10,2024-11-02,false,213,Penn State Nittany Lions,13,270,194,Ohio State Buckeyes,20,358
+401628540,2024,10,2024-11-02,false,264,Washington Huskies,26,375,30,USC Trojans,21,459
+401634186,2024,10,2024-11-02,false,2623,Missouri State Bears,38,357,79,Southern Illinois Salukis,17,339
+401634210,2024,10,2024-11-02,false,2449,North Dakota State Bison,42,422,2460,Northern Iowa Panthers,19,344
+401635516,2024,10,2024-11-02,false,152,NC State Wolfpack,59,527,24,Stanford Cardinal,28,398
+401635600,2024,10,2024-11-02,false,228,Clemson Tigers,21,450,97,Louisville Cardinals,33,366
+401635601,2024,10,2024-11-02,false,2390,Miami Hurricanes,53,526,150,Duke Blue Devils,31,405
+401635602,2024,10,2024-11-02,false,52,Florida State Seminoles,11,201,153,North Carolina Tar Heels,35,500
+401635604,2024,10,2024-11-02,false,183,Syracuse Orange,38,410,259,Virginia Tech Hokies,31,455
+401636913,2024,10,2024-11-02,false,248,Houston Cougars,24,232,2306,Kansas State Wildcats,19,327
+401636914,2024,10,2024-11-02,false,66,Iowa State Cyclones,22,432,2641,Texas Tech Red Raiders,23,366
+401636915,2024,10,2024-11-02,false,197,Oklahoma State Cowboys,21,270,9,Arizona State Sun Devils,42,529
+401636916,2024,10,2024-11-02,false,2116,UCF Knights,56,602,12,Arizona Wildcats,12,261
+401641026,2024,10,2024-11-02,false,2638,UTEP Miners,13,305,2393,Middle Tennessee Blue Raiders,20,333
+401643746,2024,10,2024-11-02,false,349,Army Black Knights,20,255,2005,Air Force Falcons,3,209
+401643747,2024,10,2024-11-02,false,68,Boise State Broncos,56,541,21,San Diego State Aztecs,24,256
+401643749,2024,10,2024-11-02,false,278,Fresno State Bulldogs,20,176,62,Hawai'i Rainbow Warriors,21,346
+401643750,2024,10,2024-11-02,false,167,New Mexico Lobos,45,576,2751,Wyoming Cowboys,49,604
+401643821,2024,10,2024-11-02,false,2026,App State Mountaineers,28,396,295,Old Dominion Monarchs,20,498
+401643822,2024,10,2024-11-02,false,276,Marshall Thundering Herd,28,364,2433,UL Monroe Warhawks,23,388
+401643823,2024,10,2024-11-02,false,6,South Alabama Jaguars,30,458,290,Georgia Southern Eagles,34,337
+401643824,2024,10,2024-11-02,false,2653,Troy Trojans,38,511,324,Coastal Carolina Chanticleers,24,313
+401644757,2024,10,2024-11-02,false,2006,Akron Zips,30,452,2084,Buffalo Bulls,41,390
+401644758,2024,10,2024-11-02,false,2199,Eastern Michigan Eagles,28,433,2649,Toledo Rockets,29,418
+401645358,2024,10,2024-11-02,false,5,UAB Blazers,59,537,202,Tulsa Golden Hurricane,21,423
+401645359,2024,10,2024-11-02,false,2636,UTSA Roadrunners,44,408,235,Memphis Tigers,36,516
+401645360,2024,10,2024-11-02,false,242,Rice Owls,24,344,2426,Navy Midshipmen,10,260
+401634114,2024,10,2024-11-03,false,16,Sacramento State Hornets,38,484,2502,Portland State Vikings,58,544
+401635627,2024,10,2024-11-03,false,2567,SMU Mustangs,48,467,221,Pittsburgh Panthers,25,453
+401636912,2024,10,2024-11-03,false,239,Baylor Bears,37,499,2628,TCU Horned Frogs,34,444
+401643748,2024,10,2024-11-03,false,2440,Nevada Wolf Pack,21,441,36,Colorado State Rams,38,327
+401644688,2024,11,2024-11-06,false,2050,Ball State Cardinals,21,331,193,Miami (OH) RedHawks,27,333
+401644760,2024,11,2024-11-06,false,2117,Central Michigan Chippewas,13,250,189,Bowling Green Falcons,23,388
+401644761,2024,11,2024-11-07,false,2309,Kent State Golden Flashes,0,114,195,Ohio Bobcats,41,407
+401644762,2024,11,2024-11-07,false,2711,Western Michigan Broncos,28,390,2459,Northern Illinois Huskies,42,411
+401643825,2024,11,2024-11-08,false,324,Coastal Carolina Chanticleers,38,353,2026,App State Mountaineers,24,376
+401645361,2024,11,2024-11-08,false,151,East Carolina Pirates,49,581,2226,Florida Atlantic Owls,14,399
+401628414,2024,11,2024-11-09,false,145,Ole Miss Rebels,28,397,61,Georgia Bulldogs,10,245
+401628417,2024,11,2024-11-09,false,251,Texas Longhorns,49,562,57,Florida Gators,17,329
+401628418,2024,11,2024-11-09,false,238,Vanderbilt Commodores,7,274,2579,South Carolina Gamecocks,28,452
+401628541,2024,11,2024-11-09,false,84,Indiana Hoosiers,20,246,130,Michigan Wolverines,15,206
+401628542,2024,11,2024-11-09,false,26,UCLA Bruins,20,414,2294,Iowa Hawkeyes,17,265
+401628544,2024,11,2024-11-09,false,164,Rutgers Scarlet Knights,26,349,135,Minnesota Golden Gophers,19,297
+401628545,2024,11,2024-11-09,false,194,Ohio State Buckeyes,45,433,2509,Purdue Boilermakers,0,206
+401628680,2024,11,2024-11-09,false,48,Delaware Blue Hens,24,390,227,Rhode Island Rams,21,300
+401629037,2024,11,2024-11-09,false,5,UAB Blazers,23,403,41,UConn Huskies,31,365
+401629045,2024,11,2024-11-09,false,249,North Texas Mean Green,3,283,349,Army Black Knights,14,308
+401634120,2024,11,2024-11-09,false,147,Montana State Bobcats,49,604,16,Sacramento State Hornets,7,255
+401634187,2024,11,2024-11-09,false,93,Murray State Racers,31,401,2623,Missouri State Bears,59,579
+401634773,2024,11,2024-11-09,false,154,Wake Forest Demon Deacons,36,386,25,California Golden Bears,46,500
+401635606,2024,11,2024-11-09,false,103,Boston College Eagles,37,378,183,Syracuse Orange,31,431
+401635607,2024,11,2024-11-09,false,259,Virginia Tech Hokies,14,228,228,Clemson Tigers,24,378
+401635608,2024,11,2024-11-09,false,152,NC State Wolfpack,19,268,150,Duke Blue Devils,29,276
+401635609,2024,11,2024-11-09,false,59,Georgia Tech Yellow Jackets,28,370,2390,Miami Hurricanes,23,436
+401636918,2024,11,2024-11-09,false,2132,Cincinnati Bearcats,24,436,277,West Virginia Mountaineers,31,248
+401636919,2024,11,2024-11-09,false,2305,Kansas Jayhawks,45,532,66,Iowa State Cyclones,36,461
+401636921,2024,11,2024-11-09,false,2641,Texas Tech Red Raiders,27,388,38,Colorado Buffaloes,41,351
+401640995,2024,11,2024-11-09,false,2393,Middle Tennessee Blue Raiders,17,351,2335,Liberty Flames,37,500
+401641004,2024,11,2024-11-09,false,2348,Louisiana Tech Bulldogs,37,410,55,Jacksonville State Gamecocks,44,391
+401641021,2024,11,2024-11-09,false,2638,UTEP Miners,43,453,338,Kennesaw State Owls,35,300
+401641036,2024,11,2024-11-09,false,166,New Mexico State Aggies,28,460,98,Western Kentucky Hilltoppers,41,414
+401643754,2024,11,2024-11-09,false,21,San Diego State Aztecs,16,341,167,New Mexico Lobos,21,475
+401643755,2024,11,2024-11-09,false,204,Oregon State Beavers,13,474,23,San José State Spartans,24,463
+401643826,2024,11,2024-11-09,false,256,James Madison Dukes,38,452,2247,Georgia State Panthers,7,259
+401643827,2024,11,2024-11-09,false,309,Louisiana Ragin' Cajuns,55,579,2032,Arkansas State Red Wolves,19,401
+401643828,2024,11,2024-11-09,false,2433,UL Monroe Warhawks,17,282,326,Texas State Bobcats,38,398
+401643829,2024,11,2024-11-09,false,2572,Southern Miss Golden Eagles,3,183,276,Marshall Thundering Herd,37,526
+401645362,2024,11,2024-11-09,false,235,Memphis Tigers,27,366,242,Rice Owls,20,367
+401645363,2024,11,2024-11-09,false,58,South Florida Bulls,7,342,2426,Navy Midshipmen,28,379
+401645364,2024,11,2024-11-09,false,2655,Tulane Green Wave,52,589,218,Temple Owls,6,158
+401628413,2024,11,2024-11-10,false,99,LSU Tigers,13,343,333,Alabama Crimson Tide,42,420
+401628415,2024,11,2024-11-10,false,142,Missouri Tigers,30,278,201,Oklahoma Sooners,23,257
+401628416,2024,11,2024-11-10,false,2633,Tennessee Volunteers,33,452,344,Mississippi State Bulldogs,14,271
+401628543,2024,11,2024-11-10,false,2483,Oregon Ducks,39,363,120,Maryland Terrapins,18,289
+401628546,2024,11,2024-11-10,false,213,Penn State Nittany Lions,35,486,264,Washington Huskies,6,193
+401628984,2024,11,2024-11-10,false,87,Notre Dame Fighting Irish,52,453,52,Florida State Seminoles,3,208
+401635610,2024,11,2024-11-10,false,221,Pittsburgh Panthers,19,292,258,Virginia Cavaliers,24,340
+401636917,2024,11,2024-11-10,false,9,Arizona State Sun Devils,35,260,2116,UCF Knights,31,406
+401636920,2024,11,2024-11-10,false,2628,TCU Horned Frogs,38,468,197,Oklahoma State Cowboys,13,368
+401636922,2024,11,2024-11-10,false,254,Utah Utes,21,259,252,BYU Cougars,22,339
+401643751,2024,11,2024-11-10,false,2005,Air Force Falcons,36,358,278,Fresno State Bulldogs,28,284
+401643752,2024,11,2024-11-10,false,68,Boise State Broncos,28,393,2440,Nevada Wolf Pack,21,319
+401643753,2024,11,2024-11-10,false,62,Hawai'i Rainbow Warriors,27,374,2439,UNLV Rebels,29,465
+401643756,2024,11,2024-11-10,false,265,Washington State Cougars,49,482,328,Utah State Aggies,28,395
+401644763,2024,12,2024-11-13,false,2084,Buffalo Bulls,51,470,2050,Ball State Cardinals,48,520
+401644764,2024,12,2024-11-13,false,189,Bowling Green Falcons,31,402,2711,Western Michigan Broncos,13,292
+401644765,2024,12,2024-11-13,false,2649,Toledo Rockets,37,299,2117,Central Michigan Chippewas,10,236
+401644689,2024,12,2024-11-14,false,193,Miami (OH) RedHawks,34,477,2309,Kent State Golden Flashes,7,189
+401644766,2024,12,2024-11-14,false,2459,Northern Illinois Huskies,29,439,2006,Akron Zips,16,255
+401644767,2024,12,2024-11-14,false,195,Ohio Bobcats,35,433,2199,Eastern Michigan Eagles,10,266
+401645365,2024,12,2024-11-15,false,202,Tulsa Golden Hurricane,31,399,151,East Carolina Pirates,38,536
+401628419,2024,12,2024-11-16,false,8,Arkansas Razorbacks,10,231,251,Texas Longhorns,20,315
+401628420,2024,12,2024-11-16,false,57,Florida Gators,27,339,99,LSU Tigers,16,392
+401628422,2024,12,2024-11-16,false,96,Kentucky Wildcats,48,582,93,Murray State Racers,6,259
+401628423,2024,12,2024-11-16,false,2579,South Carolina Gamecocks,34,462,142,Missouri Tigers,30,381
+401628425,2024,12,2024-11-16,false,333,Alabama Crimson Tide,52,508,2382,Mercer Bears,7,202
+401628426,2024,12,2024-11-16,false,2,Auburn Tigers,48,507,2433,UL Monroe Warhawks,14,218
+401628547,2024,12,2024-11-16,false,356,Illinois Fighting Illini,38,369,127,Michigan State Spartans,16,343
+401628548,2024,12,2024-11-16,false,120,Maryland Terrapins,17,457,164,Rutgers Scarlet Knights,31,370
+401628549,2024,12,2024-11-16,false,30,USC Trojans,28,441,158,Nebraska Cornhuskers,20,310
+401628550,2024,12,2024-11-16,false,77,Northwestern Wildcats,7,259,194,Ohio State Buckeyes,31,420
+401628552,2024,12,2024-11-16,false,2509,Purdue Boilermakers,10,302,213,Penn State Nittany Lions,49,539
+401628553,2024,12,2024-11-16,false,264,Washington Huskies,31,305,26,UCLA Bruins,19,319
+401628691,2024,12,2024-11-16,false,48,Delaware Blue Hens,41,529,2097,Campbell Fighting Camels,22,327
+401628985,2024,12,2024-11-16,false,87,Notre Dame Fighting Irish,35,448,258,Virginia Cavaliers,14,300
+401629046,2024,12,2024-11-16,false,113,Massachusetts Minutemen,34,426,2335,Liberty Flames,35,423
+401634121,2024,12,2024-11-16,false,13,Cal Poly Mustangs,26,369,16,Sacramento State Hornets,23,347
+401634188,2024,12,2024-11-16,false,2449,North Dakota State Bison,59,575,2623,Missouri State Bears,21,382
+401635517,2024,12,2024-11-16,false,24,Stanford Cardinal,38,406,97,Louisville Cardinals,35,432
+401635580,2024,12,2024-11-16,false,2567,SMU Mustangs,38,438,103,Boston College Eagles,28,417
+401635581,2024,12,2024-11-16,false,25,California Golden Bears,25,391,183,Syracuse Orange,33,471
+401635582,2024,12,2024-11-16,false,221,Pittsburgh Panthers,20,438,228,Clemson Tigers,24,346
+401636923,2024,12,2024-11-16,false,12,Arizona Wildcats,27,337,248,Houston Cougars,3,326
+401636925,2024,12,2024-11-16,false,38,Colorado Buffaloes,49,405,254,Utah Utes,24,272
+401636929,2024,12,2024-11-16,false,277,West Virginia Mountaineers,35,499,239,Baylor Bears,49,512
+401640986,2024,12,2024-11-16,false,55,Jacksonville State Gamecocks,34,445,2229,Florida International Panthers,31,431
+401641013,2024,12,2024-11-16,false,98,Western Kentucky Hilltoppers,7,215,2348,Louisiana Tech Bulldogs,12,275
+401641022,2024,12,2024-11-16,false,338,Kennesaw State Owls,17,243,2534,Sam Houston Bearkats,23,382
+401643757,2024,12,2024-11-16,false,2005,Air Force Falcons,28,409,204,Oregon State Beavers,0,175
+401643759,2024,12,2024-11-16,false,36,Colorado State Rams,24,446,2751,Wyoming Cowboys,10,237
+401643760,2024,12,2024-11-16,false,328,Utah State Aggies,55,580,62,Hawai'i Rainbow Warriors,10,309
+401643830,2024,12,2024-11-16,false,290,Georgia Southern Eagles,20,246,2653,Troy Trojans,28,441
+401643831,2024,12,2024-11-16,false,2247,Georgia State Panthers,20,411,2032,Arkansas State Red Wolves,27,358
+401643832,2024,12,2024-11-16,false,276,Marshall Thundering Herd,31,254,324,Coastal Carolina Chanticleers,19,391
+401643833,2024,12,2024-11-16,false,295,Old Dominion Monarchs,32,479,256,James Madison Dukes,35,431
+401645366,2024,12,2024-11-16,false,2636,UTSA Roadrunners,48,681,249,North Texas Mean Green,27,480
+401645368,2024,12,2024-11-16,false,2429,Charlotte 49ers,24,347,58,South Florida Bulls,59,551
+401645369,2024,12,2024-11-16,false,218,Temple Owls,18,348,2226,Florida Atlantic Owls,15,317
+401645370,2024,12,2024-11-16,false,2426,Navy Midshipmen,0,113,2655,Tulane Green Wave,35,358
+401628421,2024,12,2024-11-17,false,61,Georgia Bulldogs,31,453,2633,Tennessee Volunteers,17,313
+401628424,2024,12,2024-11-17,false,245,Texas A&M Aggies,38,565,166,New Mexico State Aggies,3,214
+401628551,2024,12,2024-11-17,false,275,Wisconsin Badgers,13,226,2483,Oregon Ducks,16,354
+401635583,2024,12,2024-11-17,false,153,North Carolina Tar Heels,31,362,154,Wake Forest Demon Deacons,24,354
+401636924,2024,12,2024-11-17,false,252,BYU Cougars,13,354,2305,Kansas Jayhawks,17,242
+401636926,2024,12,2024-11-17,false,66,Iowa State Cyclones,34,386,2132,Cincinnati Bearcats,17,353
+401636927,2024,12,2024-11-17,false,2306,Kansas State Wildcats,14,412,9,Arizona State Sun Devils,24,398
+401643758,2024,12,2024-11-17,false,23,San José State Spartans,21,483,68,Boise State Broncos,42,456
+401643761,2024,12,2024-11-17,false,167,New Mexico Lobos,38,534,265,Washington State Cougars,35,547
+401643762,2024,12,2024-11-17,false,2439,UNLV Rebels,41,515,21,San Diego State Aztecs,20,270
+401643834,2024,12,2024-11-17,false,309,Louisiana Ragin' Cajuns,22,413,6,South Alabama Jaguars,24,353
+401643835,2024,12,2024-11-17,false,326,Texas State Bobcats,58,703,2572,Southern Miss Golden Eagles,3,194
+401645367,2024,12,2024-11-17,false,235,Memphis Tigers,53,526,5,UAB Blazers,18,352
+401644690,2024,13,2024-11-20,false,193,Miami (OH) RedHawks,20,324,2459,Northern Illinois Huskies,9,242
+401644769,2024,13,2024-11-20,false,2309,Kent State Golden Flashes,17,281,2006,Akron Zips,38,527
+401644770,2024,13,2024-11-20,false,2117,Central Michigan Chippewas,16,307,2711,Western Michigan Broncos,14,184
+401644772,2024,13,2024-11-21,false,2199,Eastern Michigan Eagles,20,445,2084,Buffalo Bulls,37,396
+401644773,2024,13,2024-11-21,false,2649,Toledo Rockets,7,212,195,Ohio Bobcats,24,367
+401634772,2024,13,2024-11-22,false,59,Georgia Tech Yellow Jackets,30,391,152,NC State Wolfpack,29,400
+401628427,2024,13,2024-11-23,false,8,Arkansas Razorbacks,35,454,2348,Louisiana Tech Bulldogs,14,229
+401628429,2024,13,2024-11-23,false,57,Florida Gators,24,344,145,Ole Miss Rebels,17,464
+401628430,2024,13,2024-11-23,false,61,Georgia Bulldogs,59,550,113,Massachusetts Minutemen,21,351
+401628432,2024,13,2024-11-23,false,344,Mississippi State Bulldogs,20,338,142,Missouri Tigers,39,472
+401628434,2024,13,2024-11-23,false,2579,South Carolina Gamecocks,56,608,2747,Wofford Terriers,12,247
+401628435,2024,13,2024-11-23,false,2633,Tennessee Volunteers,56,460,2638,UTEP Miners,0,230
+401628436,2024,13,2024-11-23,false,251,Texas Longhorns,31,442,96,Kentucky Wildcats,14,232
+401628554,2024,13,2024-11-23,false,164,Rutgers Scarlet Knights,31,387,356,Illinois Fighting Illini,38,431
+401628555,2024,13,2024-11-23,false,194,Ohio State Buckeyes,38,316,84,Indiana Hoosiers,15,153
+401628556,2024,13,2024-11-23,false,120,Maryland Terrapins,13,227,2294,Iowa Hawkeyes,29,344
+401628557,2024,13,2024-11-23,false,130,Michigan Wolverines,50,396,77,Northwestern Wildcats,6,127
+401628558,2024,13,2024-11-23,false,127,Michigan State Spartans,24,293,2509,Purdue Boilermakers,17,338
+401628559,2024,13,2024-11-23,false,135,Minnesota Golden Gophers,25,281,213,Penn State Nittany Lions,26,361
+401628560,2024,13,2024-11-23,false,158,Nebraska Cornhuskers,44,473,275,Wisconsin Badgers,25,407
+401628694,2024,13,2024-11-23,false,222,Villanova Wildcats,38,362,48,Delaware Blue Hens,28,409
+401634132,2024,13,2024-11-23,false,16,Sacramento State Hornets,39,457,302,UC Davis Aggies,42,540
+401634189,2024,13,2024-11-23,false,2623,Missouri State Bears,9,220,2571,South Dakota State Jackrabbits,45,447
+401634211,2024,13,2024-11-23,false,233,South Dakota Coyotes,29,391,2449,North Dakota State Bison,28,340
+401635518,2024,13,2024-11-23,false,183,Syracuse Orange,31,538,41,UConn Huskies,24,352
+401635612,2024,13,2024-11-23,false,103,Boston College Eagles,41,420,153,North Carolina Tar Heels,21,212
+401635613,2024,13,2024-11-23,false,25,California Golden Bears,24,371,24,Stanford Cardinal,21,259
+401635614,2024,13,2024-11-23,false,228,Clemson Tigers,51,562,2643,The Citadel Bulldogs,14,387
+401635616,2024,13,2024-11-23,false,52,Florida State Seminoles,41,415,2127,Charleston Southern Buccaneers,7,275
+401635617,2024,13,2024-11-23,false,97,Louisville Cardinals,37,507,221,Pittsburgh Panthers,9,265
+401635618,2024,13,2024-11-23,false,2390,Miami Hurricanes,42,508,154,Wake Forest Demon Deacons,14,193
+401635619,2024,13,2024-11-23,false,258,Virginia Cavaliers,7,173,2567,SMU Mustangs,33,434
+401636930,2024,13,2024-11-23,false,9,Arizona State Sun Devils,28,401,252,BYU Cougars,23,440
+401636932,2024,13,2024-11-23,false,2305,Kansas Jayhawks,37,520,38,Colorado Buffaloes,21,308
+401636934,2024,13,2024-11-23,false,197,Oklahoma State Cowboys,48,508,2641,Texas Tech Red Raiders,56,540
+401636935,2024,13,2024-11-23,false,2628,TCU Horned Frogs,49,450,12,Arizona Wildcats,28,325
+401636937,2024,13,2024-11-23,false,277,West Virginia Mountaineers,31,318,2116,UCF Knights,21,348
+401640987,2024,13,2024-11-23,false,338,Kennesaw State Owls,27,358,2229,Florida International Panthers,26,400
+401640996,2024,13,2024-11-23,false,2335,Liberty Flames,38,556,98,Western Kentucky Hilltoppers,21,368
+401641005,2024,13,2024-11-23,false,55,Jacksonville State Gamecocks,21,332,2534,Sam Houston Bearkats,11,259
+401641027,2024,13,2024-11-23,false,2393,Middle Tennessee Blue Raiders,21,447,166,New Mexico State Aggies,36,382
+401643766,2024,13,2024-11-23,false,328,Utah State Aggies,41,488,21,San Diego State Aztecs,20,412
+401643767,2024,13,2024-11-23,false,23,San José State Spartans,16,112,2439,UNLV Rebels,27,338
+401643836,2024,13,2024-11-23,false,2026,App State Mountaineers,34,362,256,James Madison Dukes,20,401
+401643837,2024,13,2024-11-23,false,324,Coastal Carolina Chanticleers,6,290,290,Georgia Southern Eagles,26,384
+401643839,2024,13,2024-11-23,false,2032,Arkansas State Red Wolves,28,357,2433,UL Monroe Warhawks,21,393
+401643840,2024,13,2024-11-23,false,309,Louisiana Ragin' Cajuns,51,418,2653,Troy Trojans,30,394
+401643841,2024,13,2024-11-23,false,2572,Southern Miss Golden Eagles,14,306,6,South Alabama Jaguars,35,380
+401644774,2024,13,2024-11-23,false,2050,Ball State Cardinals,13,254,189,Bowling Green Falcons,38,362
+401645371,2024,13,2024-11-23,false,2226,Florida Atlantic Owls,27,458,2429,Charlotte 49ers,39,442
+401645372,2024,13,2024-11-23,false,249,North Texas Mean Green,28,447,151,East Carolina Pirates,40,553
+401645373,2024,13,2024-11-23,false,5,UAB Blazers,40,364,242,Rice Owls,14,337
+401645374,2024,13,2024-11-23,false,2636,UTSA Roadrunners,51,529,218,Temple Owls,27,289
+401645375,2024,13,2024-11-23,false,58,South Florida Bulls,63,715,202,Tulsa Golden Hurricane,30,478
+401628428,2024,13,2024-11-24,false,2,Auburn Tigers,43,469,245,Texas A&M Aggies,41,464
+401628431,2024,13,2024-11-24,false,99,LSU Tigers,24,471,238,Vanderbilt Commodores,17,308
+401628433,2024,13,2024-11-24,false,201,Oklahoma Sooners,24,325,333,Alabama Crimson Tide,3,234
+401628561,2024,13,2024-11-24,false,26,UCLA Bruins,13,376,30,USC Trojans,19,346
+401628572,2024,13,2024-11-24,false,204,Oregon State Beavers,41,484,265,Washington State Cougars,38,384
+401635615,2024,13,2024-11-24,false,150,Duke Blue Devils,31,396,259,Virginia Tech Hokies,28,403
+401636931,2024,13,2024-11-24,false,248,Houston Cougars,10,239,239,Baylor Bears,20,325
+401636933,2024,13,2024-11-24,false,2306,Kansas State Wildcats,41,428,2132,Cincinnati Bearcats,15,374
+401636936,2024,13,2024-11-24,false,254,Utah Utes,28,224,66,Iowa State Cyclones,31,405
+401640959,2024,13,2024-11-24,true,87,Notre Dame Fighting Irish,49,464,349,Army Black Knights,14,233
+401643763,2024,13,2024-11-24,false,2440,Nevada Wolf Pack,19,362,2005,Air Force Falcons,22,318
+401643764,2024,13,2024-11-24,false,2751,Wyoming Cowboys,13,319,68,Boise State Broncos,17,352
+401643765,2024,13,2024-11-24,false,278,Fresno State Bulldogs,28,331,36,Colorado State Rams,22,402
+401643838,2024,13,2024-11-24,false,295,Old Dominion Monarchs,35,517,276,Marshall Thundering Herd,42,469
+401643842,2024,13,2024-11-24,false,326,Texas State Bobcats,44,459,2247,Georgia State Panthers,52,507
+401644775,2024,14,2024-11-27,false,2006,Akron Zips,21,328,2649,Toledo Rockets,14,465
+401644776,2024,14,2024-11-27,false,2084,Buffalo Bulls,43,446,2309,Kent State Golden Flashes,7,208
+401628442,2024,14,2024-11-29,false,145,Ole Miss Rebels,26,397,344,Mississippi State Bulldogs,14,330
+401628568,2024,14,2024-11-29,false,275,Wisconsin Badgers,7,166,135,Minnesota Golden Gophers,24,374
+401635625,2024,14,2024-11-29,false,23,San José State Spartans,34,443,24,Stanford Cardinal,31,379
+401636938,2024,14,2024-11-29,false,38,Colorado Buffaloes,52,471,197,Oklahoma State Cowboys,0,147
+401640997,2024,14,2024-11-29,false,2534,Sam Houston Bearkats,20,333,2335,Liberty Flames,18,262
+401643769,2024,14,2024-11-29,false,68,Boise State Broncos,34,465,204,Oregon State Beavers,18,342
+401643770,2024,14,2024-11-29,false,36,Colorado State Rams,42,454,328,Utah State Aggies,37,485
+401643843,2024,14,2024-11-29,false,6,South Alabama Jaguars,38,377,326,Texas State Bobcats,45,530
+401644691,2024,14,2024-11-29,false,189,Bowling Green Falcons,12,261,193,Miami (OH) RedHawks,28,372
+401644777,2024,14,2024-11-29,false,195,Ohio Bobcats,42,475,2050,Ball State Cardinals,21,375
+401645376,2024,14,2024-11-29,false,2655,Tulane Green Wave,24,374,235,Memphis Tigers,34,454
+401645379,2024,14,2024-11-29,false,151,East Carolina Pirates,20,350,2426,Navy Midshipmen,34,454
+401628437,2024,14,2024-11-30,false,333,Alabama Crimson Tide,28,457,2,Auburn Tigers,14,399
+401628439,2024,14,2024-11-30,false,61,Georgia Bulldogs,44,405,59,Georgia Tech Yellow Jackets,42,563
+401628440,2024,14,2024-11-30,false,96,Kentucky Wildcats,14,328,97,Louisville Cardinals,41,486
+401628443,2024,14,2024-11-30,false,142,Missouri Tigers,28,361,8,Arkansas Razorbacks,21,377
+401628444,2024,14,2024-11-30,false,228,Clemson Tigers,14,419,2579,South Carolina Gamecocks,17,431
+401628446,2024,14,2024-11-30,false,238,Vanderbilt Commodores,23,212,2633,Tennessee Volunteers,36,538
+401628562,2024,14,2024-11-30,false,2294,Iowa Hawkeyes,13,164,158,Nebraska Cornhuskers,10,334
+401628563,2024,14,2024-11-30,true,77,Northwestern Wildcats,28,442,356,Illinois Fighting Illini,38,382
+401628565,2024,14,2024-11-30,false,213,Penn State Nittany Lions,44,412,120,Maryland Terrapins,7,194
+401628566,2024,14,2024-11-30,false,194,Ohio State Buckeyes,10,252,130,Michigan Wolverines,13,234
+401628567,2024,14,2024-11-30,false,127,Michigan State Spartans,14,253,164,Rutgers Scarlet Knights,41,365
+401628570,2024,14,2024-11-30,false,26,UCLA Bruins,20,363,278,Fresno State Bulldogs,13,281
+401628571,2024,14,2024-11-30,false,30,USC Trojans,35,557,87,Notre Dame Fighting Irish,49,436
+401629038,2024,14,2024-11-30,false,113,Massachusetts Minutemen,42,390,41,UConn Huskies,47,434
+401635620,2024,14,2024-11-30,false,103,Boston College Eagles,34,381,221,Pittsburgh Panthers,23,322
+401635621,2024,14,2024-11-30,false,2567,SMU Mustangs,38,415,25,California Golden Bears,6,254
+401635622,2024,14,2024-11-30,false,154,Wake Forest Demon Deacons,17,318,150,Duke Blue Devils,23,333
+401635623,2024,14,2024-11-30,false,183,Syracuse Orange,42,479,2390,Miami Hurricanes,38,503
+401635624,2024,14,2024-11-30,false,153,North Carolina Tar Heels,30,468,152,NC State Wolfpack,35,462
+401636939,2024,14,2024-11-30,false,2116,UCF Knights,14,379,254,Utah Utes,28,196
+401636940,2024,14,2024-11-30,false,12,Arizona Wildcats,7,210,9,Arizona State Sun Devils,49,643
+401636941,2024,14,2024-11-30,false,239,Baylor Bears,45,603,2305,Kansas Jayhawks,17,491
+401636943,2024,14,2024-11-30,false,2132,Cincinnati Bearcats,13,373,2628,TCU Horned Frogs,20,336
+401636945,2024,14,2024-11-30,false,2641,Texas Tech Red Raiders,52,568,277,West Virginia Mountaineers,15,423
+401640988,2024,14,2024-11-30,false,2229,Florida International Panthers,35,463,2393,Middle Tennessee Blue Raiders,24,377
+401641006,2024,14,2024-11-30,false,98,Western Kentucky Hilltoppers,19,426,55,Jacksonville State Gamecocks,17,328
+401641014,2024,14,2024-11-30,false,2348,Louisiana Tech Bulldogs,33,440,338,Kennesaw State Owls,0,146
+401641031,2024,14,2024-11-30,false,166,New Mexico State Aggies,35,543,2638,UTEP Miners,42,298
+401643773,2024,14,2024-11-30,false,265,Washington State Cougars,14,285,2751,Wyoming Cowboys,15,340
+401643844,2024,14,2024-11-30,false,290,Georgia Southern Eagles,29,357,2026,App State Mountaineers,20,465
+401643845,2024,14,2024-11-30,false,2247,Georgia State Panthers,27,428,324,Coastal Carolina Chanticleers,48,475
+401643847,2024,14,2024-11-30,false,2032,Arkansas State Red Wolves,32,410,295,Old Dominion Monarchs,40,549
+401643848,2024,14,2024-11-30,false,2433,UL Monroe Warhawks,23,335,309,Louisiana Ragin' Cajuns,37,411
+401643849,2024,14,2024-11-30,false,2653,Troy Trojans,52,453,2572,Southern Miss Golden Eagles,20,290
+401644779,2024,14,2024-11-30,false,2459,Northern Illinois Huskies,24,332,2117,Central Michigan Chippewas,16,204
+401644780,2024,14,2024-11-30,false,2711,Western Michigan Broncos,26,356,2199,Eastern Michigan Eagles,18,294
+401645377,2024,14,2024-11-30,false,2429,Charlotte 49ers,29,355,5,UAB Blazers,27,437
+401645378,2024,14,2024-11-30,false,349,Army Black Knights,29,407,2636,UTSA Roadrunners,24,324
+401645380,2024,14,2024-11-30,false,202,Tulsa Golden Hurricane,16,351,2226,Florida Atlantic Owls,63,665
+401645381,2024,14,2024-11-30,false,218,Temple Owls,17,345,249,North Texas Mean Green,24,433
+401645382,2024,14,2024-11-30,false,242,Rice Owls,35,550,58,South Florida Bulls,28,431
+401628438,2024,14,2024-12-01,false,52,Florida State Seminoles,11,239,57,Florida Gators,31,368
+401628441,2024,14,2024-12-01,false,99,LSU Tigers,37,395,201,Oklahoma Sooners,17,277
+401628445,2024,14,2024-12-01,false,245,Texas A&M Aggies,7,248,251,Texas Longhorns,17,461
+401628564,2024,14,2024-12-01,false,84,Indiana Hoosiers,66,582,2509,Purdue Boilermakers,0,67
+401628569,2024,14,2024-12-01,false,2483,Oregon Ducks,49,458,264,Washington Huskies,21,244
+401635640,2024,14,2024-12-01,false,259,Virginia Tech Hokies,37,456,258,Virginia Cavaliers,17,274
+401636942,2024,14,2024-12-01,false,252,BYU Cougars,30,356,248,Houston Cougars,18,250
+401636944,2024,14,2024-12-01,false,66,Iowa State Cyclones,29,324,2306,Kansas State Wildcats,21,364
+401643768,2024,14,2024-12-01,false,21,San Diego State Aztecs,20,356,2005,Air Force Falcons,31,404
+401643771,2024,14,2024-12-01,false,62,Hawai'i Rainbow Warriors,38,586,167,New Mexico Lobos,30,481
+401643772,2024,14,2024-12-01,false,2439,UNLV Rebels,38,519,2440,Nevada Wolf Pack,14,359
+401643846,2024,14,2024-12-01,false,256,James Madison Dukes,33,382,276,Marshall Thundering Herd,35,261
+401673462,2024,15,2024-12-07,false,349,Army Black Knights,35,352,2655,Tulane Green Wave,14,324
+401673465,2024,15,2024-12-07,true,9,Arizona State Sun Devils,45,467,66,Iowa State Cyclones,19,341
+401673466,2024,15,2024-12-07,false,55,Jacksonville State Gamecocks,52,562,98,Western Kentucky Hilltoppers,12,229
+401673467,2024,15,2024-12-07,true,193,Miami (OH) RedHawks,3,189,195,Ohio Bobcats,38,467
+401673468,2024,15,2024-12-07,false,68,Boise State Broncos,21,373,2439,UNLV Rebels,7,327
+401673469,2024,15,2024-12-07,true,251,Texas Longhorns,19,389,61,Georgia Bulldogs,22,277
+401729745,2024,15,2024-12-07,false,2449,North Dakota State Bison,51,375,2000,Abilene Christian Wildcats,31,345
+401673463,2024,15,2024-12-08,true,2567,SMU Mustangs,31,458,228,Clemson Tigers,34,326
+401673464,2024,15,2024-12-08,true,2483,Oregon Ducks,45,469,213,Penn State Nittany Lions,37,523
+401673470,2024,15,2024-12-08,false,309,Louisiana Ragin' Cajuns,3,255,276,Marshall Thundering Herd,31,410
+401645383,2024,16,2024-12-14,true,349,Army Black Knights,13,179,2426,Navy Midshipmen,31,384
+401729785,2024,16,2024-12-14,false,2449,North Dakota State Bison,31,392,2382,Mercer Bears,7,195
+401677077,2024,16,2024-12-15,true,2711,Western Michigan Broncos,23,317,6,South Alabama Jaguars,30,537
+401677079,2024,16,2024-12-18,true,256,James Madison Dukes,27,394,98,Western Kentucky Hilltoppers,17,318
+401677080,2024,16,2024-12-18,true,277,West Virginia Mountaineers,37,534,235,Memphis Tigers,42,474
+401677081,2024,16,2024-12-19,true,2439,UNLV Rebels,24,291,25,California Golden Bears,13,348
+401677082,2024,16,2024-12-20,true,2534,Sam Houston Bearkats,31,267,290,Georgia Southern Eagles,26,393
+401677083,2024,16,2024-12-20,true,55,Jacksonville State Gamecocks,27,406,195,Ohio Bobcats,30,488
+401677084,2024,16,2024-12-20,true,57,Florida Gators,33,529,2655,Tulane Green Wave,8,194
+401677176,2024,16,2024-12-21,false,251,Texas Longhorns,38,494,228,Clemson Tigers,24,412
+401677178,2024,16,2024-12-21,false,213,Penn State Nittany Lions,38,325,2567,SMU Mustangs,10,253
+401677179,2024,16,2024-12-21,false,87,Notre Dame Fighting Irish,27,394,84,Indiana Hoosiers,17,278
+401729786,2024,16,2024-12-21,false,2449,North Dakota State Bison,28,329,2571,South Dakota State Jackrabbits,21,333
+401677177,2024,16,2024-12-22,false,194,Ohio State Buckeyes,42,473,2633,Tennessee Volunteers,17,256
+401677085,2024,16,2024-12-23,false,324,Coastal Carolina Chanticleers,15,271,2636,UTSA Roadrunners,44,513
+401677086,2024,16,2024-12-23,true,278,Fresno State Bulldogs,20,328,2459,Northern Illinois Huskies,28,368
+401677087,2024,16,2024-12-25,true,23,San José State Spartans,39,441,58,South Florida Bulls,41,291
+401677088,2024,16,2024-12-26,true,2306,Kansas State Wildcats,44,542,164,Rutgers Scarlet Knights,41,401
+401677180,2024,16,2024-12-26,true,2649,Toledo Rockets,48,416,221,Pittsburgh Panthers,46,438
+401677089,2024,16,2024-12-27,true,189,Bowling Green Falcons,31,479,2032,Arkansas State Red Wolves,38,360
+401677090,2024,16,2024-12-27,true,2426,Navy Midshipmen,21,318,201,Oklahoma Sooners,20,433
+401677091,2024,16,2024-12-27,true,238,Vanderbilt Commodores,35,306,59,Georgia Tech Yellow Jackets,27,394
+401677092,2024,16,2024-12-28,true,8,Arkansas Razorbacks,39,559,2641,Texas Tech Red Raiders,26,497
+401677093,2024,16,2024-12-28,true,245,Texas A&M Aggies,31,443,30,USC Trojans,35,400
+401677094,2024,16,2024-12-28,true,153,North Carolina Tar Heels,14,206,41,UConn Huskies,27,361
+401677095,2024,16,2024-12-28,true,158,Nebraska Cornhuskers,20,363,103,Boston College Eagles,15,348
+401677096,2024,16,2024-12-28,true,2628,TCU Horned Frogs,34,367,309,Louisiana Ragin' Cajuns,3,209
+401677097,2024,16,2024-12-28,true,2390,Miami Hurricanes,41,524,66,Iowa State Cyclones,42,415
+401677098,2024,16,2024-12-28,true,152,NC State Wolfpack,21,428,151,East Carolina Pirates,26,473
+401677188,2024,16,2024-12-28,true,36,Colorado State Rams,17,462,193,Miami (OH) RedHawks,43,401
+401729867,2024,16,2024-12-28,true,265,Washington State Cougars,35,472,183,Syracuse Orange,52,606
+401677099,2024,16,2024-12-29,true,38,Colorado Buffaloes,14,210,252,BYU Cougars,36,331
+401677100,2024,16,2024-12-29,true,349,Army Black Knights,27,386,2348,Louisiana Tech Bulldogs,6,218
+401677101,2024,16,2024-12-30,true,142,Missouri Tigers,27,376,2294,Iowa Hawkeyes,24,297
+401677102,2024,16,2024-12-31,true,130,Michigan Wolverines,19,190,333,Alabama Crimson Tide,13,260
+401677103,2024,16,2024-12-31,true,356,Illinois Fighting Illini,21,357,2579,South Carolina Gamecocks,17,390
+401677104,2024,16,2024-12-31,true,99,LSU Tigers,44,427,239,Baylor Bears,31,507
+401677190,2024,16,2024-12-31,true,264,Washington Huskies,34,472,97,Louisville Cardinals,35,371
+401677181,2024,16,2025-01-01,true,68,Boise State Broncos,14,412,213,Penn State Nittany Lions,31,387
+401677182,2024,16,2025-01-01,true,9,Arizona State Sun Devils,31,510,251,Texas Longhorns,39,375
+401677183,2024,16,2025-01-01,true,2483,Oregon Ducks,21,276,194,Ohio State Buckeyes,41,500
+401677184,2024,16,2025-01-02,true,61,Georgia Bulldogs,10,296,87,Notre Dame Fighting Irish,23,244
+401677105,2024,16,2025-01-03,true,145,Ole Miss Rebels,52,589,150,Duke Blue Devils,20,280
+401677106,2024,16,2025-01-03,true,326,Texas State Bobcats,30,508,249,North Texas Mean Green,28,491
+401677107,2024,16,2025-01-04,true,259,Virginia Tech Hokies,10,223,135,Minnesota Golden Gophers,24,403
+401677108,2024,16,2025-01-04,true,2335,Liberty Flames,7,242,2084,Buffalo Bulls,26,359
+401680057,2024,16,2025-01-07,true,147,Montana State Bobcats,32,393,2449,North Dakota State Bison,35,401
+401677189,2024,16,2025-01-10,true,213,Penn State Nittany Lions,24,339,87,Notre Dame Fighting Irish,27,384
+401677191,2024,16,2025-01-11,true,251,Texas Longhorns,14,341,194,Ohio State Buckeyes,28,370
+401677192,2024,16,2025-01-21,true,87,Notre Dame Fighting Irish,23,308,194,Ohio State Buckeyes,34,445

@@ -87,6 +87,7 @@ def main() -> int:
             "Weekly Overall from previous_years.json is computed through that week's games; "
             "same-week games share the in-week snapshot. Ties count as home losses."
         ),
+        "ridge_hfa": 1.0,
         "production_reference": {
             "beta_margin": 0.175,
             "beta_hfa_diff": 0.475,

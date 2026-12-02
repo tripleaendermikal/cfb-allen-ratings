@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from 'macros.html' import chart_assets %}
+{% block title %}Weekly logistic win model — CFB Allen Ratings{% endblock %}
+{% block head %}{{ chart_assets() }}{% endblock %}
+{% block content %}
+<div class="viz-hub">
+  <header class="viz-hero">
+    <h1>Weekly logistic win coefficients</h1>
+    <p class="subtitle">
+      Separate pooled fits for weeks 1–{{ payload.max_week }} ({{ payload.seasons | join(', ') }}) ·
+      n={{ payload.n_observations }} FBS vs FBS games
+    </p>
+  </header>
+
+  <div class="card prose">
+    <p>
+      Each week has its own β’s from a logistic model: home win vs that week’s Overall margin differential,
+      with different-state and same-state home indicators (neutrals: both HFA = 0).
+      Shaded bands are approximate 95% intervals. Dashed lines show production sim constants (margin 0.175, HFA diff 0.475).
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>β margin (Overall differential)</h2>
+    <div class="chart-wrap" style="height: 260px; position: relative;">
+      <canvas id="wl-chart-margin" aria-label="Beta margin by week"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <h2>β HFA — different state</h2>
+    <div class="chart-wrap" style="height: 260px; position: relative;">
+      <canvas id="wl-chart-hfa-diff" aria-label="Beta HFA different state by week"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <h2>β HFA — same state</h2>
+    <div class="chart-wrap" style="height: 260px; position: relative;">
+      <canvas id="wl-chart-hfa-same" aria-label="Beta HFA same state by week"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Coefficients by week</h2>
+    <div class="schedule-table-wrapper">
+      <table class="schedule-table rankings-table">
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>n</th>
+            <th>β margin</th>
+            <th>β HFA diff</th>
+            <th>β HFA same</th>
+            <th>Intercept</th>
+            <th>Pseudo R²</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in payload.by_week %}
+          <tr{% if row.unstable %} class="text-muted"{% endif %}>
+            <td>W{{ row.week }}</td>
+            <td>{{ row.n_games }}</td>
+            <td>{{ '%.4f'|format(row.beta_margin) }}</td>
+            <td>{{ '%.4f'|format(row.beta_hfa_diff) }}</td>
+            <td>{{ '%.4f'|format(row.beta_hfa_same) }}</td>
+            <td>{{ '%.4f'|format(row.intercept) }}</td>
+            <td>{{ '%.3f'|format(row.pseudo_r2) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  window.__WEEKLY_LOGISTIC__ = {{ payload | tojson }};
+  window.__WEEKLY_LOGISTIC_PAGE__ = true;
+</script>
+<script src="{{ url_for('static', filename='weekly_logistic_chart.js') }}"></script>
+{% endblock %}

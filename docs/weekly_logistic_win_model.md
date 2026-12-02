@@ -24,7 +24,9 @@ Outputs:
 | `data/weekly_logistic_win_model.csv` | One row per fitted week |
 | `data/weekly_logistic_win_model.json` | Coefficients + Chart.js series (`chart` key) |
 
-The **How it works** page plots `β₁`, `β₂`, `β₃` by week when the JSON is present.
+The **How it works** page includes a combined chart; **[`/weekly-logistic`](/weekly-logistic)** has separate charts (with 95% bands) and a full coefficient table per week.
+
+Fits use mild ridge (λ=1) on intercept and HFA terms to limit early-season separation artifacts; margin is unpenalized.
 
 ## Comparison to in-season sim
 

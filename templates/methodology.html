@@ -96,6 +96,7 @@
     same-state HFA={{ '%.3f'|format(weekly_logistic.pooled_all_weeks.beta_hfa_same) }}
     · production ref: 0.175 / 0.475 margin scale
   </p>
+  <p><a href="{{ url_for('weekly_logistic') }}">Per-week coefficients, separate charts &amp; table →</a></p>
 </div>
 <script>
   window.__WEEKLY_LOGISTIC__ = {{ weekly_logistic | tojson }};

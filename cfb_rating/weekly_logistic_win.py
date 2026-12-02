@@ -206,13 +206,25 @@ def _logistic_prob(z: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-z))
 
 
-def _nll_and_grad(beta: np.ndarray, X: np.ndarray, y: np.ndarray) -> tuple[float, np.ndarray]:
+def _nll_and_grad(
+    beta: np.ndarray,
+    X: np.ndarray,
+    y: np.ndarray,
+    *,
+    ridge_hfa: float = 0.0,
+) -> tuple[float, np.ndarray]:
     z = X @ beta
     p = _logistic_prob(z)
     eps = 1e-12
     p = np.clip(p, eps, 1.0 - eps)
     nll = float(-np.sum(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
     grad = X.T @ (p - y)
+    if ridge_hfa > 0:
+        # Stabilize intercept + HFA when early-season home wins quasi-separate.
+        pen_idx = (0, 2, 3)
+        for i in pen_idx:
+            nll += 0.5 * ridge_hfa * beta[i] ** 2
+            grad[i] += ridge_hfa * beta[i]
     return nll, grad
 
 
@@ -222,15 +234,23 @@ def fit_logistic_irls(
     *,
     max_iter: int = 100,
     tol: float = 1e-8,
+    ridge_hfa: float = 1.0,
 ) -> tuple[np.ndarray, np.ndarray, bool]:
-    """Fit unpenalized logistic regression (L-BFGS). Returns beta, stderr, converged."""
+    """Logistic regression (L-BFGS), optional ridge on intercept + HFA terms."""
     from scipy.optimize import minimize
 
     beta0 = np.zeros(X.shape[1], dtype=float)
+
+    def obj(b: np.ndarray) -> float:
+        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa)[0]
+
+    def jac(b: np.ndarray) -> np.ndarray:
+        return _nll_and_grad(b, X, y, ridge_hfa=ridge_hfa)[1]
+
     res = minimize(
-        lambda b: _nll_and_grad(b, X, y)[0],
+        obj,
         beta0,
-        jac=lambda b: _nll_and_grad(b, X, y)[1],
+        jac=jac,
         method="L-BFGS-B",
         options={"maxiter": max_iter * 20, "ftol": tol},
     )
@@ -242,6 +262,9 @@ def fit_logistic_irls(
     w = np.maximum(p * (1.0 - p), 1e-9)
     xtw = X.T * w
     hess = xtw @ X
+    if ridge_hfa > 0:
+        for i in (0, 2, 3):
+            hess[i, i] += ridge_hfa
     try:
         cov = np.linalg.inv(hess)
         stderr = np.sqrt(np.maximum(np.diag(cov), 0.0))
@@ -335,7 +358,12 @@ def fit_pooled(obs: Sequence[GameObservation]) -> FitResult | None:
     )
 
 
+def _fit_unstable(stderr: dict[str, float], *, se_cap: float = 25.0) -> bool:
+    return any((not math.isnan(v)) and v > se_cap for v in stderr.values())
+
+
 def fit_result_to_dict(fit: FitResult) -> dict:
+    unstable = _fit_unstable(fit.stderr)
     return {
         "week": fit.week,
         "n_games": fit.n_games,
@@ -343,6 +371,7 @@ def fit_result_to_dict(fit: FitResult) -> dict:
         "n_same_state": fit.n_same_state,
         "n_diff_state": fit.n_diff_state,
         "converged": fit.converged,
+        "unstable": unstable,
         "log_loss": round(fit.log_loss, 6),
         "pseudo_r2": round(fit.pseudo_r2, 6),
         **{k: round(v, 6) for k, v in fit.params.items()},
