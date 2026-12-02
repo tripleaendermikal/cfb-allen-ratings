@@ -42,9 +42,12 @@ DEFAULT_OUTPUT = DATA_DIR / "previous_years.json"
 
 def default_paths_for_season(season_year: int) -> dict[str, Path]:
     root = data_root()
+    committed_pre = DATA_DIR / "preseason_blended" / f"Preseason_{season_year}_blended.csv"
+    data_pre = root / f"Preseason_{season_year}_blended.csv"
+    preseason = committed_pre if committed_pre.is_file() else data_pre
     return {
         "games": root / f"cfb_{season_year}_espn_games.csv",
-        "preseason": root / f"Preseason_{season_year}_blended.csv",
+        "preseason": preseason,
         "margin_ratings": root / f"cfb_{season_year}_fbs_margin_ratings.csv",
         "teams": root / "espn_cfb_teams_conferences.csv",
     }

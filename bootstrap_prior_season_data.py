@@ -322,6 +322,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", type=int, default=2025)
     parser.add_argument("--skip-yards", action="store_true", help="Skip per-game yard fetches")
+    parser.add_argument(
+        "--skip-preseason",
+        action="store_true",
+        help="Only fetch games/margin_ratings; skip ESPN FPI preseason CSV",
+    )
     parser.add_argument("--data-root", type=Path, default=None)
     args = parser.parse_args()
 
@@ -336,9 +341,12 @@ def main() -> int:
     margin_path = root / f"cfb_{args.season}_fbs_margin_ratings.csv"
     games_path = root / f"cfb_{args.season}_espn_games.csv"
 
-    n_pre = write_preseason_blended(pre_path, fpi_map)
+    if args.skip_preseason:
+        print("Skipping Preseason_*_blended.csv (--skip-preseason)")
+    else:
+        n_pre = write_preseason_blended(pre_path, fpi_map)
+        print(f"Wrote {n_pre} teams to {pre_path}")
     n_margin = write_margin_ratings(margin_path, fpi_map, conf_by_id, args.season)
-    print(f"Wrote {n_pre} teams to {pre_path}")
     print(f"Wrote {n_margin} FBS rows to {margin_path}")
 
     print(f"Collecting scoreboard for {args.season} season…")

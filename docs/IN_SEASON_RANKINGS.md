@@ -195,13 +195,18 @@ python update_previous_years_archive.py --seasons 2007 2008 2009 2010 2011 2012 
 python bootstrap_prior_season_data.py --season 2024
 python export_previous_years.py --season 2024
 
-# Prefer your own Preseason_YYYY_blended.csv (Allen combined_FPI) over the ESPN FPI bootstrap.
+# Model B preseason (2021–2025 archive; 2020 lag = ESPN FPI in data/espn_fpi_2020_by_team_id.json):
+python scripts/write_preseason_model_blended.py --seasons 2021 2022 2023 2024 2025
+python update_previous_years_archive.py --seasons 2021 2022 2023 2024 2025 --model-preseason
+
+# Or place Allen combined_FPI in CFB_DATA_ROOT/Preseason_YYYY_blended.csv instead of bootstrap ESPN FPI.
 ```
 
-| File under `CFB_DATA_ROOT` | Role |
-|--------------------------|------|
-| `cfb_2025_espn_games.csv` | Completed FBS games with yards |
-| `Preseason_2025_blended.csv` | `combined_FPI` anchor |
+| File | Role |
+|------|------|
+| `data/preseason_blended/Preseason_YYYY_blended.csv` | Committed Model B anchor (`combined_FPI` = projected overall margin) |
+| `cfb_2025_espn_games.csv` (under `CFB_DATA_ROOT`) | Completed FBS games with yards |
+| `Preseason_2025_blended.csv` (data root) | Same anchor when mirroring locally |
 | `cfb_2025_fbs_margin_ratings.csv` | Optional: 2025 team names / conferences |
 
 Commit `data/previous_years.json` after export so Render picks up the tab without private CSVs.
