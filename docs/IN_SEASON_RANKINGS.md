@@ -199,6 +199,8 @@ python export_previous_years.py --season 2024
 python scripts/write_preseason_model_blended.py --seasons 2021 2022 2023 2024 2025
 python update_previous_years_archive.py --seasons 2021 2022 2023 2024 2025 --model-preseason
 
+Use `--refetch-games` to replace existing ESPN game CSVs (e.g. after a bad bootstrap). Do **not** pass `--skip-yards` for archive export — yard totals drive the in-season algorithm.
+
 # Or place Allen combined_FPI in CFB_DATA_ROOT/Preseason_YYYY_blended.csv instead of bootstrap ESPN FPI.
 ```
 

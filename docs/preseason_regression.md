@@ -100,6 +100,8 @@ To backfill **Previous Years** preseason anchors (2021–2025) from Model B with
 ```bash
 python3 scripts/write_preseason_model_blended.py
 python3 update_previous_years_archive.py --seasons 2021 2022 2023 2024 2025 --model-preseason
+
+Do not use `--skip-yards` when bootstrapping archive seasons. Use `--refetch-games` to replace bad game CSVs.
 ```
 
 CSV copies live under `data/preseason_blended/`; `export_previous_years.py` prefers those files over gitignored `CFB_DATA_ROOT` preseason files.

@@ -60,6 +60,11 @@ def main() -> int:
         help="Use Model B preseason CSV (2020 ESPN FPI lag) instead of bootstrap ESPN FPI",
     )
     parser.add_argument(
+        "--refetch-games",
+        action="store_true",
+        help="Re-download ESPN games (and yards) even when game CSVs already exist",
+    )
+    parser.add_argument(
         "--skip-yards",
         action="store_true",
         help="Passed to bootstrap (faster but weaker algorithm inputs)",
@@ -81,7 +86,8 @@ def main() -> int:
 
     for season in args.seasons:
         ready = season_inputs_ready(season, root, model_preseason=args.model_preseason)
-        if not args.skip_bootstrap and not ready:
+        need_bootstrap = not ready or args.refetch_games
+        if not args.skip_bootstrap and need_bootstrap:
             cmd = [PYTHON, str(REPO_ROOT / "bootstrap_prior_season_data.py"), "--season", str(season)]
             if args.skip_yards:
                 cmd.append("--skip-yards")
