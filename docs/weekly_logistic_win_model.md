@@ -1,0 +1,47 @@
+# Weekly logistic win model
+
+Pooled **by regular-season week** across archive seasons (default **2021–2025**), one logistic regression per week:
+
+```
+P(home win) = σ(β₀ + β₁·(home_overall_w − away_overall_w) + β₂·𝟙_diff_state_home + β₃·𝟙_same_state_home)
+```
+
+- **Overall** for week `w` comes from `data/previous_years.json` (`by_week[str(w)]`). That snapshot includes games through week `w` (mild in-week lookahead when multiple games share a week).
+- **FBS vs FBS** only (`historical_team_conferences.json` membership).
+- **Neutral** games: both HFA indicators are 0.
+- **Ties**: counted as home losses (`home_points > away_points` only).
+
+Implementation: [`cfb_rating/weekly_logistic_win.py`](../cfb_rating/weekly_logistic_win.py). Fit with:
+
+```bash
+python3 scripts/fit_weekly_logistic_win_model.py
+```
+
+Outputs:
+
+| File | Role |
+|------|------|
+| `data/weekly_logistic_win_model.csv` | One row per fitted week |
+| `data/weekly_logistic_win_model.json` | Coefficients + Chart.js series (`chart` key) |
+
+The **How it works** page includes a combined chart; **[`/weekly-logistic`](/weekly-logistic)** has separate charts (with 95% bands) and a full coefficient table per week.
+
+Fits use mild ridge (λ=1) on intercept and HFA terms to limit early-season separation artifacts; margin is unpenalized.
+
+## Comparison to in-season sim
+
+Production sims use fixed values in [`cfb_rating/win_prob.py`](../cfb_rating/win_prob.py) and [`cfb_rating/site_hfa.py`](../cfb_rating/site_hfa.py):
+
+| Term | Production | Typical pooled fit |
+|------|------------|-------------------|
+| Margin scale | 0.175 | ~0.15 (varies by week) |
+| Different-state HFA (log-odds) | 0.475 | ~0.52 |
+| Same-state | margin bump +1.56 | separate β₃ (not identical parameterization) |
+
+Implied different-state HFA in margin units: `β_hfa_diff / β_margin` (reference **2.71** from 0.475/0.175).
+
+## Options
+
+- `--ratings-week-offset -1` — use prior week’s Overall (pre-week ratings).
+- `--refetch-games` on archive refresh — see [`docs/IN_SEASON_RANKINGS.md`](IN_SEASON_RANKINGS.md) for game/yards inputs.
+- `--min-n` — skip weeks with fewer games (default 80).

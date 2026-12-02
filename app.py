@@ -1130,9 +1130,31 @@ def create_app() -> Flask:
             return "—"
         return f"{float(val):.1f}%"
 
+    def _weekly_logistic_payload() -> dict | None:
+        wl_path = Path(__file__).resolve().parent / "data" / "weekly_logistic_win_model.json"
+        if not wl_path.is_file():
+            return None
+        return json.loads(wl_path.read_text(encoding="utf-8"))
+
     @app.route("/methodology")
     def methodology():
-        return render_template("methodology.html", active="methodology")
+        weekly_logistic = _weekly_logistic_payload()
+        return render_template(
+            "methodology.html",
+            active="methodology",
+            weekly_logistic=weekly_logistic,
+        )
+
+    @app.route("/weekly-logistic")
+    def weekly_logistic():
+        payload = _weekly_logistic_payload()
+        if not payload:
+            abort(404)
+        return render_template(
+            "weekly_logistic.html",
+            active="methodology",
+            payload=payload,
+        )
 
     @app.route("/game/<game_key>")
     def game_detail(game_key: str):
