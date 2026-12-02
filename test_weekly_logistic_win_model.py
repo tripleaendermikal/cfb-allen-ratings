@@ -56,6 +56,7 @@ class WeeklyLogisticWinTests(unittest.TestCase):
                 GameObservation(
                     season=2025,
                     week=5,
+                    rating_week=4,
                     game_id="",
                     home_team_id="1",
                     away_team_id="2",
@@ -69,6 +70,18 @@ class WeeklyLogisticWinTests(unittest.TestCase):
         self.assertIsNotNone(fit)
         assert fit is not None
         self.assertGreater(fit.params["beta_margin"], 0.02)
+
+    def test_pregame_uses_prior_week_overall(self) -> None:
+        from cfb_rating.weekly_logistic_win import load_weekly_overall
+
+        overall = load_weekly_overall()
+        obs, _ = build_observations([2024], max_week=14, pregame=True)
+        w5 = next(x for x in obs if x.season == 2024 and x.week == 5)
+        prior = overall.get((2024, 4))
+        self.assertIsNotNone(prior)
+        expected = prior[w5.home_team_id] - prior[w5.away_team_id]
+        self.assertAlmostEqual(w5.margin_home, expected, places=4)
+        self.assertEqual(w5.rating_week, 4)
 
     def test_committed_json_present(self) -> None:
         from pathlib import Path

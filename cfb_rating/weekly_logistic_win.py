@@ -14,6 +14,7 @@ import numpy as np
 from cfb_historical_conferences import fbs_team_ids_for_season
 from cfb_paths import REPO_ROOT, data_root
 from cfb_rating.fbs_team_us_states import state_for_team
+from cfb_rating.in_season import load_preseason_margins
 from cfb_rating.site_hfa import same_state_home_game
 
 DEFAULT_SEASONS = tuple(range(2021, 2026))
@@ -28,6 +29,7 @@ PARAM_NAMES = ("intercept", "beta_margin", "beta_hfa_diff", "beta_hfa_same")
 class GameObservation:
     season: int
     week: int
+    rating_week: int
     game_id: str
     home_team_id: str
     away_team_id: str
@@ -69,8 +71,19 @@ def _parse_score(raw: object) -> float | None:
         return None
 
 
+def preseason_overall_for_season(season: int) -> dict[str, float]:
+    """Preseason anchor (Model B blended or local CSV) keyed by team_id."""
+    for path in (
+        REPO_ROOT / "data" / "preseason_blended" / f"Preseason_{season}_blended.csv",
+        data_root() / f"Preseason_{season}_blended.csv",
+    ):
+        if path.is_file():
+            return load_preseason_margins(path)
+    return {}
+
+
 def load_weekly_overall(path: Path = PREVIOUS_YEARS_JSON) -> dict[tuple[int, int], dict[str, float]]:
-    """(season, week) -> team_id -> overall_margin."""
+    """(season, week) -> team_id -> overall_margin (through that week)."""
     payload = json.loads(path.read_text(encoding="utf-8"))
     out: dict[tuple[int, int], dict[str, float]] = {}
     for season_str, season_obj in (payload.get("seasons") or {}).items():
@@ -113,17 +126,48 @@ def hfa_indicators(
     return (1.0, 0.0)
 
 
+def resolve_rating_table(
+    season: int,
+    game_week: int,
+    overall: dict[tuple[int, int], dict[str, float]],
+    preseason_by_season: dict[int, dict[str, float]],
+    *,
+    pregame: bool,
+    ratings_week_offset: int,
+) -> tuple[dict[str, float] | None, int]:
+    """Map a game week to the Overall snapshot used (never season final week)."""
+    if pregame:
+        rating_week = game_week - 1
+        if rating_week < 1:
+            return preseason_by_season.get(season), 0
+        return overall.get((season, rating_week)), rating_week
+    rating_week = game_week + ratings_week_offset
+    if rating_week < 1:
+        return None, rating_week
+    return overall.get((season, rating_week)), rating_week
+
+
 def build_observations(
     seasons: Sequence[int],
     *,
     max_week: int = DEFAULT_MAX_WEEK,
+    pregame: bool = True,
     ratings_week_offset: int = 0,
     weekly_overall: dict[tuple[int, int], dict[str, float]] | None = None,
     games_root: Path | None = None,
 ) -> tuple[list[GameObservation], dict[str, int]]:
-    """Join ESPN games with weekly Overall from previous_years.json."""
+    """Join ESPN games with per-game Overall (pre-game by default).
+
+    Default ``pregame=True``: week W games use Overall through week W−1; week 1
+    uses ``Preseason_*_blended.csv``. This avoids same-week leakage from
+    ``previous_years.json`` snapshots that already include that week's scores.
+    """
     root = games_root or data_root()
     overall = weekly_overall if weekly_overall is not None else load_weekly_overall()
+    preseason_by_season: dict[int, dict[str, float]] = {}
+    if pregame:
+        for season in seasons:
+            preseason_by_season[season] = preseason_overall_for_season(season)
     rows: list[GameObservation] = []
     stats = {
         "games_skipped_week": 0,
@@ -150,11 +194,14 @@ def build_observations(
             if fbs_ids and (home_id not in fbs_ids or away_id not in fbs_ids):
                 stats["games_skipped_fbs"] += 1
                 continue
-            rating_week = week + ratings_week_offset
-            if rating_week < 1:
-                stats["games_skipped_rating"] += 1
-                continue
-            ratings = overall.get((season, rating_week))
+            ratings, rating_week = resolve_rating_table(
+                season,
+                week,
+                overall,
+                preseason_by_season,
+                pregame=pregame,
+                ratings_week_offset=ratings_week_offset,
+            )
             if not ratings or home_id not in ratings or away_id not in ratings:
                 stats["games_skipped_rating"] += 1
                 continue
@@ -177,6 +224,7 @@ def build_observations(
                 GameObservation(
                     season=season,
                     week=week,
+                    rating_week=rating_week,
                     game_id=str(g.get("game_id") or ""),
                     home_team_id=home_id,
                     away_team_id=away_id,

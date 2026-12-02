@@ -6,7 +6,7 @@ Pooled **by regular-season week** across archive seasons (default **2021–2025*
 P(home win) = σ(β₀ + β₁·(home_overall_w − away_overall_w) + β₂·𝟙_diff_state_home + β₃·𝟙_same_state_home)
 ```
 
-- **Overall** for week `w` comes from `data/previous_years.json` (`by_week[str(w)]`). That snapshot includes games through week `w` (mild in-week lookahead when multiple games share a week).
+- **Pre-game Overall (default):** a game in week `W` uses Overall through week **`W−1`** from `previous_years.json` (`by_week`), not the season’s final week and not the same-week snapshot (which already embeds that week’s scores). Week **1** uses `data/preseason_blended/Preseason_{Y}_blended.csv`.
 - **FBS vs FBS** only (`historical_team_conferences.json` membership).
 - **Neutral** games: both HFA indicators are 0.
 - **Ties**: counted as home losses (`home_points > away_points` only).
