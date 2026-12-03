@@ -30,10 +30,10 @@
       "r2": 0.6508,
       "rmse": 8.2501,
       "median_fbs_games_played": 1,
-      "production_pct_preseason": 85.0,
-      "production_pct_some_preseason": 5.0,
-      "production_pct_no_preseason": 10.0,
-      "production_rmse": 8.3558,
+      "production_pct_preseason": 42.36,
+      "production_pct_some_preseason": 40.78,
+      "production_pct_no_preseason": 16.86,
+      "production_rmse": 8.2501,
       "week": 1
     },
     {
@@ -49,10 +49,10 @@
       "r2": 0.6741,
       "rmse": 7.9702,
       "median_fbs_games_played": 2,
-      "production_pct_preseason": 77.5,
-      "production_pct_some_preseason": 7.5,
-      "production_pct_no_preseason": 15.0,
-      "production_rmse": 8.1347,
+      "production_pct_preseason": 32.8,
+      "production_pct_some_preseason": 42.83,
+      "production_pct_no_preseason": 24.37,
+      "production_rmse": 7.9702,
       "week": 2
     },
     {
@@ -68,10 +68,10 @@
       "r2": 0.6792,
       "rmse": 7.9071,
       "median_fbs_games_played": 3,
-      "production_pct_preseason": 66.25,
-      "production_pct_some_preseason": 11.25,
-      "production_pct_no_preseason": 22.5,
-      "production_rmse": 8.1067,
+      "production_pct_preseason": 15.88,
+      "production_pct_some_preseason": 63.22,
+      "production_pct_no_preseason": 20.89,
+      "production_rmse": 7.9071,
       "week": 3
     },
     {
@@ -87,10 +87,10 @@
       "r2": 0.7608,
       "rmse": 6.8271,
       "median_fbs_games_played": 4,
-      "production_pct_preseason": 49.38,
-      "production_pct_some_preseason": 16.88,
-      "production_pct_no_preseason": 33.75,
-      "production_rmse": 7.0431,
+      "production_pct_preseason": 5.29,
+      "production_pct_some_preseason": 53.77,
+      "production_pct_no_preseason": 40.94,
+      "production_rmse": 6.8271,
       "week": 4
     },
     {
@@ -106,10 +106,10 @@
       "r2": 0.8232,
       "rmse": 5.8701,
       "median_fbs_games_played": 5,
-      "production_pct_preseason": 24.06,
-      "production_pct_some_preseason": 25.31,
-      "production_pct_no_preseason": 50.62,
-      "production_rmse": 5.9323,
+      "production_pct_preseason": 4.87,
+      "production_pct_some_preseason": 42.71,
+      "production_pct_no_preseason": 52.42,
+      "production_rmse": 5.8701,
       "week": 5
     },
     {
@@ -125,10 +125,10 @@
       "r2": 0.855,
       "rmse": 5.3167,
       "median_fbs_games_played": 6,
-      "production_pct_preseason": 0.0,
-      "production_pct_some_preseason": 31.02,
-      "production_pct_no_preseason": 68.98,
-      "production_rmse": 5.404,
+      "production_pct_preseason": 10.73,
+      "production_pct_some_preseason": 24.76,
+      "production_pct_no_preseason": 64.51,
+      "production_rmse": 5.3428,
       "week": 6
     },
     {
@@ -144,10 +144,10 @@
       "r2": 0.8854,
       "rmse": 4.7252,
       "median_fbs_games_played": 6,
-      "production_pct_preseason": 0.0,
-      "production_pct_some_preseason": 31.02,
-      "production_pct_no_preseason": 68.98,
-      "production_rmse": 4.7871,
+      "production_pct_preseason": 10.73,
+      "production_pct_some_preseason": 24.76,
+      "production_pct_no_preseason": 64.51,
+      "production_rmse": 4.7252,
       "week": 7
     },
     {
@@ -163,10 +163,10 @@
       "r2": 0.9141,
       "rmse": 4.0909,
       "median_fbs_games_played": 7,
-      "production_pct_preseason": 0.0,
-      "production_pct_some_preseason": 21.52,
-      "production_pct_no_preseason": 78.48,
-      "production_rmse": 4.2165,
+      "production_pct_preseason": 12.56,
+      "production_pct_some_preseason": 11.07,
+      "production_pct_no_preseason": 76.37,
+      "production_rmse": 4.0909,
       "week": 8
     },
     {
@@ -182,10 +182,10 @@
       "r2": 0.934,
       "rmse": 3.586,
       "median_fbs_games_played": 8,
-      "production_pct_preseason": 0.0,
-      "production_pct_some_preseason": 7.29,
-      "production_pct_no_preseason": 92.71,
-      "production_rmse": 3.7224,
+      "production_pct_preseason": 11.34,
+      "production_pct_some_preseason": 5.22,
+      "production_pct_no_preseason": 83.44,
+      "production_rmse": 3.586,
       "week": 9
     },
     {
@@ -201,10 +201,10 @@
       "r2": 0.951,
       "rmse": 3.0909,
       "median_fbs_games_played": 9,
-      "production_pct_preseason": 0.0,
-      "production_pct_some_preseason": 0.0,
-      "production_pct_no_preseason": 100.0,
-      "production_rmse": 3.169,
+      "production_pct_preseason": 7.65,
+      "production_pct_some_preseason": 2.75,
+      "production_pct_no_preseason": 89.61,
+      "production_rmse": 3.0909,
       "week": 10
     },
     {

@@ -30,6 +30,8 @@ PREVIOUS_YEARS = REPO_ROOT / "data" / "previous_years.json"
 DEFAULT_SEASONS = tuple(range(2021, 2026))
 DEFAULT_JSON = REPO_ROOT / "data" / "end_season_algo_blend_by_week.json"
 DEFAULT_CSV = REPO_ROOT / "data" / "end_season_algo_blend_by_week.csv"
+DEFAULT_OVERALL_JSON = REPO_ROOT / "data" / "overall_blend_by_fbs_games.json"
+DEFAULT_FULL_ALGO_GAMES = 10
 
 
 def _season_target_week(season_obj: dict) -> int:
@@ -179,6 +181,34 @@ def main() -> int:
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
+    by_games: dict[str, list[float]] = {"0": [1.0, 0.0, 0.0]}
+    for row in results:
+        if row.get("skipped"):
+            continue
+        g = int(row["week"])
+        if g >= DEFAULT_FULL_ALGO_GAMES:
+            continue
+        if g < 1:
+            continue
+        by_games[str(g)] = [
+            row["w_preseason"],
+            row["w_some_preseason"],
+            row["w_no_preseason"],
+        ]
+    overall_payload = {
+        "source": "end_season_algo_blend_by_week",
+        "full_algorithm_at_games": DEFAULT_FULL_ALGO_GAMES,
+        "notes": (
+            "Overall margin weights by FBS games played; "
+            f">= {DEFAULT_FULL_ALGO_GAMES} games is 100% no preseason (algorithm)."
+        ),
+        "by_fbs_games": by_games,
+    }
+    DEFAULT_OVERALL_JSON.write_text(
+        json.dumps(overall_payload, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     fieldnames = [
         "week",
         "n",
@@ -202,6 +232,7 @@ def main() -> int:
 
     print(f"Wrote {args.json_out}")
     print(f"Wrote {args.csv_out}")
+    print(f"Wrote {DEFAULT_OVERALL_JSON}")
     print(f"Target weeks by season: {meta.get('target_week_by_season')}")
     for row in results:
         if row.get("skipped"):

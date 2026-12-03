@@ -27,4 +27,9 @@ This is **not** the same as production **Overall** weights (`overall_blend_weigh
 python3 scripts/analyze_end_season_algo_blend_by_week.py
 ```
 
-Outputs: `data/end_season_algo_blend_by_week.{json,csv}` (`production_*` columns are the current Overall rule at median FBS games played that week, for comparison).
+Outputs:
+
+| File | Role |
+|------|------|
+| `data/end_season_algo_blend_by_week.{json,csv}` | Full weekly fit + `production_*` comparison |
+| `data/overall_blend_by_fbs_games.json` | **Production Overall weights** keyed by FBS games (week 1→1 game … 9; 10+ = 100% algorithm) |

@@ -29,7 +29,7 @@ DEFAULT_PRESEASON_BLENDED_CSV = _data_root() / "Preseason_2026_blended.csv"
 DEFAULT_FADE_GAMES = 10
 DEFAULT_OVERALL_ALGO_START_WEIGHT = 0.05
 DEFAULT_OVERALL_ALGO_GROWTH = 1.5
-DEFAULT_OVERALL_ALGO_FULL_GAMES = 9
+DEFAULT_OVERALL_ALGO_FULL_GAMES = 10
 DEFAULT_OVERALL_SOME_PRESEASON_DOUBLE_THROUGH_GAMES = 6
 DEFAULT_MAX_WEEK = 14
 DEFAULT_ALGORITHM_MARGIN_MIN = -40.0
@@ -233,11 +233,10 @@ def overall_component_weights(games_played: int) -> tuple[float, float, float]:
 
 
 def overall_blend_weights(games_played: int) -> tuple[float, float, float]:
-    """Overall margin weights; half of Opp Adj share redistributed to No Preseason."""
-    w_pre, w_some, w_algo = overall_component_weights(games_played)
-    w_algo = w_algo + 0.5 * w_some
-    w_some = 0.5 * w_some
-    return (w_pre, w_some, w_algo)
+    """Overall margin weights by FBS games (end-of-season blend fit; 10+ = No Preseason)."""
+    from cfb_rating.overall_blend_by_games import overall_blend_weights_from_fit
+
+    return overall_blend_weights_from_fit(games_played)
 
 
 def compute_overall_margin(
