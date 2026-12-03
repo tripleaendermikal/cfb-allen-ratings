@@ -59,9 +59,10 @@ Primary sort and sim FPI base. Let `n` = FBS games played:
 | Games | Overall blend |
 |-------|----------------|
 | 0 | 100% preseason |
-| 1–4 | Preseason + Opp Adj + No Preseason (No Pre gets half of Opp Adj's share redistributed from it) |
-| 5–9 | Preseason fades; Opp Adj drops out; No Preseason ramps to 100% |
+| 1–9 | Fitted mix of preseason + Opp Adj (Some Preseason) + No Preseason by **FBS games played** — see `data/overall_blend_by_fbs_games.json` (from 2021–2025 end-of-season algo blend study) |
 | 10+ | 100% No Preseason (algorithm margin) |
+
+Weights are **not** the old exponential ramp; they come from constrained fits predicting final No Preseason strength. Regenerate with `scripts/analyze_end_season_algo_blend_by_week.py`.
 
 ### Opp Adj (middle component)
 
