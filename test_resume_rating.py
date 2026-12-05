@@ -111,6 +111,25 @@ class TestResumeRating(unittest.TestCase):
         expected = expected_win_pct("1", resume, overall, games)
         self.assertLessEqual(abs(expected - target), 0.011)
 
+    def test_undefeated_tough_slate_calibrates_above_iteration_cap(self):
+        """Old +0.01×1000 cap from Overall could not reach undefeated CP targets."""
+        overall = {
+            "u": 23.0,
+            "e1": 30.0,
+            "e2": 28.0,
+            "e3": 22.0,
+            "e4": 18.0,
+        }
+        games = [_game("u", f"o{i}", 35, 7, neutral=True) for i in range(12)]
+        overall.update({f"o{i}": 5.0 for i in range(12)})
+        wins, gp = team_record_from_games(games, "u")
+        self.assertEqual((wins, gp), (12, 12))
+        resume = calibrate_resume_rating("u", 23.0, wins, gp, overall, games)
+        self.assertGreater(resume, 33.0)
+        target = bayesian_win_pct(wins, gp)
+        expected = expected_win_pct("u", resume, overall, games)
+        self.assertLessEqual(abs(expected - target), 0.011)
+
 
 if __name__ == "__main__":
     unittest.main()

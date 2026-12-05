@@ -11,7 +11,12 @@ from cfb_rating.playoff_worthiness import (
     synthetic_quality_wins,
 )
 from cfb_rating.rating_algorithm import GameRecord
-from cfb_rating.resume import _sides_for_team, bayesian_win_pct, team_record_from_games
+from cfb_rating.resume import (
+    _sides_for_team,
+    bayesian_win_pct,
+    calibrate_resume_rating,
+    team_record_from_games,
+)
 
 
 class PlayoffWorthinessTests(unittest.TestCase):
@@ -72,6 +77,36 @@ class PlayoffWorthinessTests(unittest.TestCase):
         hypo, rank = pw["12"]
         self.assertGreater(hypo, actual_resume["12"])
         self.assertLess(rank, 12)
+
+    def test_hypothetical_exceeds_actual_for_elite_undefeated(self) -> None:
+        """Undefeated teams need headroom above resume for four anchor wins to matter."""
+        team_ids = [str(i) for i in range(1, 13)]
+        names = {tid: f"T{tid}" for tid in team_ids}
+        overall = {tid: 30.0 - float(int(tid)) for tid in team_ids}
+        overall["5"] = 23.0
+        games = [
+            GameRecord("5", f"o{i}", 1.0, 0.0, 0.0, 0.0, neutral_site=True)
+            for i in range(12)
+        ]
+        actual_resume = {
+            tid: calibrate_resume_rating(
+                tid,
+                overall[tid],
+                *team_record_from_games(
+                    [g for g in games if tid in (g.home_team_id, g.away_team_id)], tid
+                ),
+                overall,
+                [g for g in games if tid in (g.home_team_id, g.away_team_id)],
+            )
+            if tid == "5"
+            else overall[tid] - 5.0
+            for tid in team_ids
+        }
+        pw = compute_playoff_worthiness(
+            team_ids, games, overall, actual_resume, names
+        )
+        hypo, _rank = pw["5"]
+        self.assertGreater(hypo, actual_resume["5"] + 0.5)
 
 
 if __name__ == "__main__":
