@@ -12,9 +12,13 @@ from cfb_rating.clopper_pearson import (
 from cfb_rating.rating_algorithm import GameRecord
 from cfb_rating.site_hfa import win_probability_home
 
-RESUME_STEP = 0.01
-MAX_RESUME_ITERATIONS = 1000
 WIN_PCT_TOLERANCE = 0.01
+# Resume search span below/above Overall when calibrating to CP target win rate.
+RESUME_SEARCH_BELOW = 40.0
+RESUME_SEARCH_ABOVE = 80.0
+RESUME_SEARCH_EXPAND = 5.0
+RESUME_SEARCH_MAX_ABOVE = 120.0
+RESUME_BINARY_SEARCH_STEPS = 64
 
 
 def smoothed_win_pct(wins: float, games: float) -> float:
@@ -139,6 +143,38 @@ def _expected_from_sides(
     return total / len(sides)
 
 
+def _bracket_resume_for_target(
+    overall_margin: float,
+    target_win_pct: float,
+    sides: Sequence[tuple[bool, float, GameRecord]],
+) -> tuple[float, float]:
+    """``low``, ``high`` resume margins bracketing ``target_win_pct`` (expected win rate rises in resume)."""
+    low = overall_margin - RESUME_SEARCH_BELOW
+    high = overall_margin + RESUME_SEARCH_ABOVE
+    high_cap = overall_margin + RESUME_SEARCH_MAX_ABOVE
+
+    exp_low = _expected_from_sides(low, sides)
+    if target_win_pct <= exp_low:
+        return low, low
+    while high < high_cap:
+        exp_high = _expected_from_sides(high, sides)
+        if exp_high >= target_win_pct:
+            break
+        high += RESUME_SEARCH_EXPAND
+    else:
+        exp_high = _expected_from_sides(high, sides)
+        if target_win_pct >= exp_high:
+            return high, high
+
+    if _expected_from_sides(low, sides) >= target_win_pct:
+        while low > overall_margin - RESUME_SEARCH_MAX_ABOVE:
+            low -= RESUME_SEARCH_EXPAND
+            if _expected_from_sides(low, sides) < target_win_pct:
+                break
+
+    return low, high
+
+
 def calibrate_resume_to_target(
     team_id: str,
     overall_margin: float,
@@ -153,17 +189,20 @@ def calibrate_resume_to_target(
         return overall_margin
 
     sides = _sides_for_team(team_id, team_games, overall_by_team)
-    resume = overall_margin
-    for _ in range(MAX_RESUME_ITERATIONS):
-        expected = _expected_from_sides(resume, sides)
-        if abs(expected - target_win_pct) <= WIN_PCT_TOLERANCE:
-            break
-        if expected > target_win_pct:
-            resume -= RESUME_STEP
-        else:
-            resume += RESUME_STEP
+    low, high = _bracket_resume_for_target(overall_margin, target_win_pct, sides)
+    if low == high:
+        return low
 
-    return resume
+    for _ in range(RESUME_BINARY_SEARCH_STEPS):
+        mid = (low + high) / 2.0
+        expected = _expected_from_sides(mid, sides)
+        if abs(expected - target_win_pct) <= WIN_PCT_TOLERANCE:
+            return mid
+        if expected < target_win_pct:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2.0
 
 
 def _sides_for_team(
@@ -217,16 +256,12 @@ def compute_resume_margins(
         if gp <= 0:
             out[team_id] = overall
             continue
-        target = bayesian_win_pct(wins, gp)
-        sides = _sides_for_team(team_id, team_games, overall_by_team)
-        resume = overall
-        for _ in range(MAX_RESUME_ITERATIONS):
-            expected = _expected_from_sides(resume, sides)
-            if abs(expected - target) <= WIN_PCT_TOLERANCE:
-                break
-            if expected > target:
-                resume -= RESUME_STEP
-            else:
-                resume += RESUME_STEP
-        out[team_id] = resume
+        out[team_id] = calibrate_resume_rating(
+            team_id,
+            overall,
+            wins,
+            gp,
+            overall_by_team,
+            team_games,
+        )
     return out
