@@ -32,7 +32,7 @@ def synthetic_quality_wins(
     team_id: str,
     anchor_ids: Sequence[str],
 ) -> list[GameRecord]:
-    """Neutral synthetic wins vs each of the four overall anchors (including self)."""
+    """Neutral synthetic wins vs each Overall #1, #4, #8, #12 team (same four for everyone, including self)."""
     synthetic: list[GameRecord] = []
     for opp_id in anchor_ids:
         synthetic.append(
@@ -54,6 +54,7 @@ def hypothetical_resume_margin(
     week_games: Sequence[GameRecord],
     overall_by_team: Mapping[str, float],
     anchor_ids: Sequence[str],
+    actual_resume: float,
 ) -> float:
     """Resume margin if the team adds neutral wins vs the quality anchors."""
     team_games = [
@@ -64,7 +65,7 @@ def hypothetical_resume_margin(
     wins, games_played = team_record_from_games(augmented, team_id)
     overall = overall_by_team[team_id]
     if games_played <= 0:
-        return overall
+        return actual_resume
     return calibrate_resume_rating(
         team_id,
         overall,
@@ -72,6 +73,7 @@ def hypothetical_resume_margin(
         games_played,
         overall_by_team,
         augmented,
+        min_resume=actual_resume,
     )
 
 
@@ -96,6 +98,7 @@ def compute_playoff_worthiness(
             week_games,
             overall_by_team,
             anchor_ids,
+            actual_resume_by_team[team_id],
         )
 
     out: dict[str, tuple[float, int]] = {}

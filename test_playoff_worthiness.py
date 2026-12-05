@@ -27,14 +27,21 @@ class PlayoffWorthinessTests(unittest.TestCase):
         self.assertEqual(anchors, ["1", "4", "8", "12"])
 
     def test_synthetic_includes_all_anchors_including_self(self) -> None:
-        games = synthetic_quality_wins("4", ["1", "4", "8", "12"])
+        anchors = ["1", "4", "8", "12"]
+        games = synthetic_quality_wins("4", anchors)
         self.assertEqual(len(games), 4)
         self.assertTrue(all(g.neutral_site for g in games))
         self.assertTrue(all(g.home_team_id == "4" and g.home_score > g.away_score for g in games))
-        self.assertCountEqual(
-            [g.away_team_id for g in games],
-            ["1", "4", "8", "12"],
-        )
+        self.assertCountEqual([g.away_team_id for g in games], anchors)
+
+    def test_same_four_anchor_opponents_for_anchor_teams(self) -> None:
+        """Georgia and Miami both get four synthetics vs the same anchor team IDs."""
+        anchors = ["61", "251", "2390", "252"]
+        geo = [g.away_team_id for g in synthetic_quality_wins("61", anchors)]
+        mia = [g.away_team_id for g in synthetic_quality_wins("2390", anchors)]
+        self.assertEqual(geo, anchors)
+        self.assertEqual(mia, anchors)
+        self.assertEqual(geo, mia)
 
     def test_repeat_opponent_real_and_synthetic_both_count(self) -> None:
         """A real game vs an anchor plus the synthetic rematch are separate games."""
@@ -46,7 +53,11 @@ class PlayoffWorthinessTests(unittest.TestCase):
         self.assertEqual(gp, 5)
         self.assertEqual(wins, 4)
         sides = _sides_for_team("12", augmented, overall)
-        vs_four = sum(1 for _is_home, opp, _a in sides if opp == overall["4"])
+        vs_four = sum(
+            1
+            for _is_home, _opp, game in sides
+            if "4" in (game.home_team_id, game.away_team_id)
+        )
         self.assertEqual(vs_four, 2)
 
         w_no_real, gp_no_real = team_record_from_games(
@@ -107,7 +118,6 @@ class PlayoffWorthinessTests(unittest.TestCase):
         )
         hypo, _rank = pw["5"]
         self.assertGreater(hypo, actual_resume["5"] + 0.5)
-
 
 if __name__ == "__main__":
     unittest.main()

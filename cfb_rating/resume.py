@@ -147,10 +147,14 @@ def _bracket_resume_for_target(
     overall_margin: float,
     target_win_pct: float,
     sides: Sequence[tuple[bool, float, GameRecord]],
+    *,
+    min_resume: float | None = None,
 ) -> tuple[float, float]:
     """``low``, ``high`` resume margins bracketing ``target_win_pct`` (expected win rate rises in resume)."""
     low = overall_margin - RESUME_SEARCH_BELOW
-    high = overall_margin + RESUME_SEARCH_ABOVE
+    if min_resume is not None:
+        low = max(low, min_resume)
+    high = max(overall_margin + RESUME_SEARCH_ABOVE, low)
     high_cap = overall_margin + RESUME_SEARCH_MAX_ABOVE
 
     exp_low = _expected_from_sides(low, sides)
@@ -181,6 +185,8 @@ def calibrate_resume_to_target(
     target_win_pct: float,
     overall_by_team: Mapping[str, float],
     week_games: Sequence[GameRecord],
+    *,
+    min_resume: float | None = None,
 ) -> float:
     team_games = [
         g for g in week_games if team_id in (g.home_team_id, g.away_team_id)
@@ -189,20 +195,26 @@ def calibrate_resume_to_target(
         return overall_margin
 
     sides = _sides_for_team(team_id, team_games, overall_by_team)
-    low, high = _bracket_resume_for_target(overall_margin, target_win_pct, sides)
+    low, high = _bracket_resume_for_target(
+        overall_margin, target_win_pct, sides, min_resume=min_resume
+    )
     if low == high:
         return low
 
+    best_mid = (low + high) / 2.0
+    best_err = float("inf")
     for _ in range(RESUME_BINARY_SEARCH_STEPS):
         mid = (low + high) / 2.0
         expected = _expected_from_sides(mid, sides)
-        if abs(expected - target_win_pct) <= WIN_PCT_TOLERANCE:
-            return mid
+        err = abs(expected - target_win_pct)
+        if err < best_err:
+            best_err = err
+            best_mid = mid
         if expected < target_win_pct:
             low = mid
         else:
             high = mid
-    return (low + high) / 2.0
+    return best_mid
 
 
 def _sides_for_team(
@@ -228,6 +240,8 @@ def calibrate_resume_rating(
     games_played: int,
     overall_by_team: Mapping[str, float],
     week_games: Sequence[GameRecord],
+    *,
+    min_resume: float | None = None,
 ) -> float:
     if games_played <= 0:
         return overall_margin
@@ -239,6 +253,7 @@ def calibrate_resume_rating(
         target,
         overall_by_team,
         week_games,
+        min_resume=min_resume,
     )
 
 
