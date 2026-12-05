@@ -541,6 +541,8 @@ class DataStore:
                 key=lambda r: (
                     r.get("playoff_worthiness_resume_margin") is None,
                     -(r.get("playoff_worthiness_resume_margin") or -999),
+                    -(r.get("resume_margin") or -999),
+                    -(r.get("overall_margin") or -999),
                     r.get("team_name", "").lower(),
                 )
             )
