@@ -28,6 +28,7 @@ from cfb_rating.forecast_resume_enrich import (  # noqa: E402
 )
 from cfb_rating.in_season import compute_overall_margin  # noqa: E402
 from cfb_rating.playoff_worthiness_enrich import enrich_rankings_from_viewer_games  # noqa: E402
+from cfb_in_season_postseason_weeks import load_postseason_week_meta  # noqa: E402
 from cfb_rating.season_data import load_games_for_in_season_rankings  # noqa: E402
 
 IN_SEASON_PREFIX = "cfb_2026_in_season"
@@ -105,6 +106,8 @@ def infer_current_week_from_games(game_rows: list[dict[str, str]]) -> int:
     """Latest regular-season week with at least one completed game."""
     weeks: list[int] = []
     for row in game_rows:
+        if (row.get("season_type") or "").strip() == "post-season":
+            continue
         if not is_completed(row):
             continue
         week_raw = (row.get("week") or "").strip()
@@ -542,6 +545,20 @@ def main() -> int:
         "fpi_ci_method": "analytical_90",
         "app_title": "CFB Allen Ratings",
     }
+    post_meta = load_postseason_week_meta(base_game_rows, season_year)
+    if post_meta:
+        meta.update(
+            {
+                k: post_meta[k]
+                for k in (
+                    "regular_season_final_week",
+                    "playoff_week",
+                    "bowls_week",
+                    "week_labels",
+                )
+                if k in post_meta
+            }
+        )
 
     sizes = {}
     payloads = [

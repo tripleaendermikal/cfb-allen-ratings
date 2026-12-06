@@ -74,6 +74,10 @@ def main() -> int:
             "Patch announced CFP first-round games",
             [PYTHON, str(REPO_ROOT / "patch_cfp_first_round.py")],
         )
+        run_step(
+            "Label postseason weeks (Playoff / Bowls)",
+            [PYTHON, str(REPO_ROOT / "apply_in_season_postseason_weeks.py")],
+        )
 
     run_step(
         "Compute weekly rankings (Overall margins for sim seed)",
