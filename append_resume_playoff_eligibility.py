@@ -22,7 +22,7 @@ from cfb_playoff_elig import (
 )
 from cfb_playoff_revealed_field import (
     load_revealed_field_config,
-    revealed_schools_for_source_rows,
+    resolve_playoff_field_lock,
 )
 from cfb_playoff_resume_elig import (
     compute_column_eligibility_resume,
@@ -111,7 +111,7 @@ def append_resume_columns(
         for row in elig_rows:
             row.setdefault(resume_col, "0")
 
-    revealed_schools = revealed_schools_for_source_rows(
+    playoff_field_lock = resolve_playoff_field_lock(
         source_rows, load_revealed_field_config()
     )
 
@@ -136,7 +136,7 @@ def append_resume_columns(
             sos_by_team_id,
             game_col,
             losses_by_team_id,
-            revealed_schools=revealed_schools,
+            playoff_field_lock=playoff_field_lock,
         )
         count = sum(int(row.get(resume_col) or 0) for row in elig_rows)
         if count == 12:

@@ -116,7 +116,7 @@
       {% for g in team_schedule %}
       <tr class="schedule-row" onclick="window.location='{{ game_url(g.game_id) }}'">
         <td data-value="{{ g.game_date }}">{{ g.game_date }}</td>
-        <td class="num" data-value="{{ g.week }}">{{ g.week }}</td>
+        <td class="num" data-value="{{ g.week }}">{{ week_labels.get(g.week|string, g.week) }}</td>
         <td data-value="{{ g.opponent_name }}">
           {% if g.opponent_rank %}<span class="schedule-opponent-rank">#{{ g.opponent_rank }}</span>{% endif %}
           <a class="schedule-opponent" href="{{ url_for('team_detail', team_id=g.opponent_id) }}" onclick="event.stopPropagation()">{{ g.opponent_name }}</a>

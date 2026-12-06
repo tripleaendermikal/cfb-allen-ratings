@@ -7,7 +7,10 @@ import unittest
 from cfb_playoff_elig import elig_by_team_id_for_col, eligibility_count
 from cfb_playoff_revealed_field import (
     announced_row_indices,
+    compute_column_eligibility_final_bracket,
     compute_column_eligibility_revealed,
+    final_bracket_schools_for_source_rows,
+    seed_playoff_indices_final_bracket,
 )
 
 ANNOUNCED = [
@@ -72,6 +75,56 @@ class PlayoffRevealedFieldTests(unittest.TestCase):
         self.assertEqual(elig["235"], 1)
         for tid in ("61", "254", "251", "87", "2633", "154", "2641", "252", "2294", "2390"):
             self.assertEqual(elig[tid], 1)
+
+
+FINAL_BRACKET = [
+    "Georgia",
+    "Utah",
+    "Notre Dame",
+    "Wake Forest",
+    "Texas",
+    "Tennessee",
+    "Miami",
+    "BYU",
+    "Indiana",
+    "Texas Tech",
+    "Iowa",
+    "Boise State",
+]
+
+
+class PlayoffFinalBracketTests(unittest.TestCase):
+    def test_final_bracket_resolves_twelve_teams(self):
+        source = _espn_rows() + [
+            {"team_id": "84", "team_name": "Indiana Hoosiers", "conference": "Big Ten"},
+            {"team_id": "68", "team_name": "Boise State Broncos", "conference": "Mountain West"},
+        ]
+        cfg = {"enabled": True, "final_bracket_schools": FINAL_BRACKET}
+        self.assertEqual(
+            final_bracket_schools_for_source_rows(source, cfg), FINAL_BRACKET
+        )
+
+    def test_final_bracket_eligibility_and_seeds(self):
+        source = _espn_rows() + [
+            {"team_id": "84", "team_name": "Indiana Hoosiers", "conference": "Big Ten"},
+            {"team_id": "68", "team_name": "Boise State Broncos", "conference": "Mountain West"},
+        ]
+        for row in source:
+            row["sim_0001"] = "10"
+        out = [{**row, "sim_0001": 0} for row in source]
+        compute_column_eligibility_final_bracket(out, source, "sim_0001", FINAL_BRACKET)
+        self.assertEqual(eligibility_count(out, "sim_0001"), 12)
+        elig = elig_by_team_id_for_col(out, "sim_0001")
+        self.assertEqual(elig["61"], 1)
+        self.assertEqual(elig["68"], 1)
+        self.assertEqual(elig["84"], 1)
+        self.assertEqual(elig["2483"], 0)
+        seeds = seed_playoff_indices_final_bracket(
+            source, elig, FINAL_BRACKET
+        )
+        self.assertEqual(len(seeds), 12)
+        self.assertEqual(source[seeds[0]]["team_id"], "61")
+        self.assertEqual(source[seeds[11]]["team_id"], "68")
 
 
 if __name__ == "__main__":

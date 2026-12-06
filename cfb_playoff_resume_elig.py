@@ -108,22 +108,31 @@ def compute_column_eligibility_resume(
     sos_by_team_id: dict,
     game_sim_col: str,
     losses_by_team_id: Mapping[str, int] | None = None,
-    revealed_schools: list[str] | None = None,
+    playoff_field_lock=None,
 ) -> None:
-    if revealed_schools:
-        from cfb_playoff_revealed_field import compute_column_eligibility_revealed
-
-        compute_column_eligibility_revealed(
-            output_rows,
-            source_rows,
-            col,
-            conf_champions_by_sim,
-            revealed_schools,
-            sos_by_team_id=sos_by_team_id,
-            resume_margins=resume_margins,
-            game_sim_col=game_sim_col,
-            losses_by_team_id=losses_by_team_id,
+    if playoff_field_lock:
+        from cfb_playoff_revealed_field import (
+            compute_column_eligibility_final_bracket,
+            compute_column_eligibility_revealed,
         )
+
+        kind, schools = playoff_field_lock
+        if kind == "final":
+            compute_column_eligibility_final_bracket(
+                output_rows, source_rows, col, schools
+            )
+        else:
+            compute_column_eligibility_revealed(
+                output_rows,
+                source_rows,
+                col,
+                conf_champions_by_sim,
+                schools,
+                sos_by_team_id=sos_by_team_id,
+                resume_margins=resume_margins,
+                game_sim_col=game_sim_col,
+                losses_by_team_id=losses_by_team_id,
+            )
         return
 
     losses_map = losses_by_team_id or {}
@@ -215,6 +224,20 @@ def seed_playoff_indices_resume_col(
     elig_by_team_id: dict[str, int],
     resume_margins: Mapping[str, float],
 ) -> list[int] | None:
+    try:
+        from cfb_playoff_revealed_field import (
+            fixed_seed_indices_from_config,
+            load_revealed_field_config,
+        )
+
+        fixed = fixed_seed_indices_from_config(
+            source_rows, elig_by_team_id, load_revealed_field_config()
+        )
+        if fixed is not None:
+            return fixed
+    except Exception:
+        pass
+
     eligible = [
         i
         for i, src in enumerate(source_rows)

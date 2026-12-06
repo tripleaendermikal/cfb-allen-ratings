@@ -1,17 +1,57 @@
 {
   "enabled": true,
   "season_year": 2026,
-  "announced_schools": [
+  "final_bracket_schools": [
     "Georgia",
     "Utah",
-    "Texas",
     "Notre Dame",
-    "Tennessee",
     "Wake Forest",
-    "Texas Tech",
+    "Texas",
+    "Tennessee",
+    "Miami",
     "BYU",
+    "Indiana",
+    "Texas Tech",
     "Iowa",
-    "Miami"
+    "Boise State"
   ],
-  "remaining_slots": ["big_ten_champion", "top_g6"]
+  "playoff_game_ids": [
+    "401874295",
+    "401874296",
+    "401874297",
+    "401874298",
+    "401874299",
+    "401874320",
+    "401874342",
+    "401874321",
+    "401874300",
+    "401874301",
+    "401874322"
+  ],
+  "first_round_games": [
+    {
+      "game_id": "401874295",
+      "game_date": "2026-12-19",
+      "home_school": "BYU",
+      "away_school": "Indiana"
+    },
+    {
+      "game_id": "401874296",
+      "game_date": "2026-12-19",
+      "home_school": "Tennessee",
+      "away_school": "Iowa"
+    },
+    {
+      "game_id": "401874297",
+      "game_date": "2026-12-19",
+      "home_school": "Texas",
+      "away_school": "Boise State"
+    },
+    {
+      "game_id": "401874298",
+      "game_date": "2026-12-20",
+      "home_school": "Miami",
+      "away_school": "Texas Tech"
+    }
+  ]
 }

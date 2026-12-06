@@ -32,7 +32,7 @@
     <select name="week">
       <option value="">All weeks</option>
       {% for w in weeks %}
-      <option value="{{ w }}" {% if week_filter|string == w|string %}selected{% endif %}>Week {{ w }}</option>
+      <option value="{{ w }}" {% if week_filter|string == w|string %}selected{% endif %}>{{ week_labels.get(w|string, 'Week ' ~ w) }}</option>
       {% endfor %}
     </select>
   </label>
@@ -62,7 +62,7 @@
     {% for g in games %}
     <tr class="schedule-row" onclick="window.location='{{ game_url(g.game_id) }}'">
       <td data-value="{{ g.game_date }}">{{ g.game_date }}</td>
-      <td class="num" data-value="{{ g.week }}">{{ g.week }}</td>
+      <td class="num" data-value="{{ g.week }}">{{ week_labels.get(g.week|string, g.week) }}</td>
       <td data-value="{{ g.team_name }}">
         <a href="{{ url_for('team_detail', team_id=g.team_id) }}" onclick="event.stopPropagation()">{{ g.team_name }}</a>
       </td>

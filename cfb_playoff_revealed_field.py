@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Literal, Mapping
 
 from cfb_paths import REPO_ROOT
 from cfb_playoff_elig import (
@@ -25,6 +25,9 @@ from cfb_rating.team_display import team_name_school_only
 BIG_TEN = "Big Ten"
 DEFAULT_CONFIG_PATH = REPO_ROOT / "data" / "playoff_revealed_field.json"
 
+PlayoffFieldLockKind = Literal["final", "revealed"]
+PlayoffFieldLock = tuple[PlayoffFieldLockKind, list[str]]
+
 
 def load_revealed_field_config(path: Path | None = None) -> dict[str, Any] | None:
     cfg_path = path or DEFAULT_CONFIG_PATH
@@ -33,10 +36,80 @@ def load_revealed_field_config(path: Path | None = None) -> dict[str, Any] | Non
     data = json.loads(cfg_path.read_text(encoding="utf-8"))
     if not data.get("enabled"):
         return None
-    schools = data.get("announced_schools") or []
-    if not schools:
+    final = data.get("final_bracket_schools") or []
+    announced = data.get("announced_schools") or []
+    if not final and not announced:
         return None
     return data
+
+
+def school_row_index(source_rows: list[dict], school: str) -> int | None:
+    want = school.strip()
+    for i, row in enumerate(source_rows):
+        if team_name_school_only((row.get("team_name") or "").strip()) == want:
+            return i
+    return None
+
+
+def final_bracket_schools_for_source_rows(
+    source_rows: list[dict],
+    cfg: dict[str, Any] | None,
+) -> list[str] | None:
+    if not cfg:
+        return None
+    schools = list(cfg.get("final_bracket_schools") or [])
+    if len(schools) != PLAYOFF_FIELD_SIZE:
+        return None
+    for school in schools:
+        if school_row_index(source_rows, school) is None:
+            return None
+    return schools
+
+
+def resolve_playoff_field_lock(
+    source_rows: list[dict],
+    cfg: dict[str, Any] | None,
+) -> PlayoffFieldLock | None:
+    """Final 12-team bracket in seed order, or partial revealed list."""
+    final = final_bracket_schools_for_source_rows(source_rows, cfg)
+    if final is not None:
+        return ("final", final)
+    revealed = revealed_schools_for_source_rows(source_rows, cfg)
+    if revealed is not None:
+        return ("revealed", revealed)
+    return None
+
+
+def seed_playoff_indices_final_bracket(
+    source_rows: list[dict],
+    elig_by_team_id: dict[str, int],
+    bracket_schools: list[str],
+) -> list[int] | None:
+    indices: list[int] = []
+    for school in bracket_schools:
+        i = school_row_index(source_rows, school)
+        if i is None:
+            return None
+        tid = (source_rows[i].get("team_id") or "").strip()
+        if elig_by_team_id.get(tid, 0) != 1:
+            return None
+        indices.append(i)
+    if len(indices) != PLAYOFF_FIELD_SIZE:
+        return None
+    return indices
+
+
+def fixed_seed_indices_from_config(
+    source_rows: list[dict],
+    elig_by_team_id: dict[str, int],
+    cfg: dict[str, Any] | None,
+) -> list[int] | None:
+    lock = resolve_playoff_field_lock(source_rows, cfg)
+    if lock is None or lock[0] != "final":
+        return None
+    return seed_playoff_indices_final_bracket(
+        source_rows, elig_by_team_id, lock[1]
+    )
 
 
 def revealed_schools_for_source_rows(
@@ -143,6 +216,20 @@ def _mark_eligible(
     if conf:
         counts[conf] = counts.get(conf, 0) + 1
     return True
+
+
+def compute_column_eligibility_final_bracket(
+    output_rows: list[dict],
+    source_rows: list[dict],
+    col: str,
+    bracket_schools: list[str],
+) -> None:
+    for i in range(len(output_rows)):
+        output_rows[i][col] = 0
+    for school in bracket_schools:
+        i = school_row_index(source_rows, school)
+        if i is not None:
+            output_rows[i][col] = 1
 
 
 def compute_column_eligibility_revealed(

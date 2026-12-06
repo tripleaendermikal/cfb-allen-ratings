@@ -698,6 +698,18 @@ class DataStore:
         labels = self.prior_season_week_labels(season_year)
         return labels.get(str(week), f"Week {week}")
 
+    def week_labels(self) -> dict[str, str]:
+        labels = self.meta.get("week_labels")
+        if isinstance(labels, dict):
+            return {str(k): str(v) for k, v in labels.items()}
+        return {}
+
+    def week_display(self, week: int | str | None) -> str:
+        if week is None:
+            return ""
+        key = str(week)
+        return self.week_labels().get(key, f"Week {key}")
+
     def prior_conference_names(self, season_year: int, week: int) -> list[str]:
         rows = (self.prior_season_payload(season_year).get("by_week") or {}).get(
             str(week), []
@@ -1404,6 +1416,7 @@ def create_app() -> Flask:
             team_schedule=team_schedule,
             hist_labels=hist_labels,
             hist_data=hist_data,
+            week_labels=store.week_labels(),
             active="team",
         )
 
@@ -1715,6 +1728,7 @@ def create_app() -> Flask:
 
         team_options = store.fbs_teams
         weeks = sorted({g["week"] for g in store.schedule if g.get("week") is not None})
+        week_labels = store.week_labels()
         return render_template(
             "schedule.html",
             games=rows,
@@ -1724,6 +1738,7 @@ def create_app() -> Flask:
             team_options=team_options,
             conferences=store.conference_names,
             weeks=weeks,
+            week_labels=week_labels,
             active="schedule",
         )
 
