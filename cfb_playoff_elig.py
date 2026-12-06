@@ -449,6 +449,20 @@ def seed_playoff_indices_col(
     h2h_games_by_col=None,
 ) -> list[int] | None:
     """Return row indices in playoff seed order (1..12); G6 autobid is always seed 12."""
+    try:
+        from cfb_playoff_revealed_field import (
+            fixed_seed_indices_from_config,
+            load_revealed_field_config,
+        )
+
+        fixed = fixed_seed_indices_from_config(
+            source_rows, elig_by_team_id, load_revealed_field_config()
+        )
+        if fixed is not None:
+            return fixed
+    except Exception:
+        pass
+
     eligible = [
         i
         for i, src in enumerate(source_rows)
@@ -561,23 +575,32 @@ def compute_column_eligibility(
     g6_points_by_team_id,
     h2h_wins_by_col=None,
     h2h_games_by_col=None,
-    revealed_schools: list[str] | None = None,
+    playoff_field_lock=None,
 ):
     _ = sim_fpi_by_team_id  # retained for API compatibility
-    if revealed_schools:
-        from cfb_playoff_revealed_field import compute_column_eligibility_revealed
-
-        compute_column_eligibility_revealed(
-            output_rows,
-            source_rows,
-            col,
-            conf_champions_by_sim,
-            revealed_schools,
-            sos_by_team_id=sos_by_team_id,
-            g6_points_by_team_id=g6_points_by_team_id,
-            h2h_wins_by_col=h2h_wins_by_col,
-            h2h_games_by_col=h2h_games_by_col,
+    if playoff_field_lock:
+        from cfb_playoff_revealed_field import (
+            compute_column_eligibility_final_bracket,
+            compute_column_eligibility_revealed,
         )
+
+        kind, schools = playoff_field_lock
+        if kind == "final":
+            compute_column_eligibility_final_bracket(
+                output_rows, source_rows, col, schools
+            )
+        else:
+            compute_column_eligibility_revealed(
+                output_rows,
+                source_rows,
+                col,
+                conf_champions_by_sim,
+                schools,
+                sos_by_team_id=sos_by_team_id,
+                g6_points_by_team_id=g6_points_by_team_id,
+                h2h_wins_by_col=h2h_wins_by_col,
+                h2h_games_by_col=h2h_games_by_col,
+            )
         return
 
     g6_pts = g6_points_by_team_id or {}
@@ -641,7 +664,7 @@ def compute_playoff_eligibility(
     g6_points_by_team_id=None,
     h2h_wins_by_col=None,
     h2h_games_by_col=None,
-    revealed_schools: list[str] | None = None,
+    playoff_field_lock=None,
 ):
     sim_cols = sim_columns(fieldnames)
     if conf_champions_by_sim is None:
@@ -669,7 +692,7 @@ def compute_playoff_eligibility(
             g6_points_by_team_id,
             h2h_wins_by_col,
             h2h_games_by_col,
-            revealed_schools=revealed_schools,
+            playoff_field_lock=playoff_field_lock,
         )
 
     return output_rows
@@ -717,18 +740,18 @@ def write_playoff_eligibility(
         )
         conf_champions_by_sim = results["champions"]
 
-    revealed_schools = None
+    playoff_field_lock = None
     try:
         from cfb_playoff_revealed_field import (
             load_revealed_field_config,
-            revealed_schools_for_source_rows,
+            resolve_playoff_field_lock,
         )
 
-        revealed_schools = revealed_schools_for_source_rows(
+        playoff_field_lock = resolve_playoff_field_lock(
             rows, load_revealed_field_config()
         )
     except Exception:
-        revealed_schools = None
+        playoff_field_lock = None
 
     if g6_points_by_team_id is None:
         if g6_points_path and Path(g6_points_path).is_file():
@@ -758,7 +781,7 @@ def write_playoff_eligibility(
         g6_points_by_team_id,
         h2h_wins_by_col,
         h2h_games_by_col,
-        revealed_schools=revealed_schools,
+        playoff_field_lock=playoff_field_lock,
     )
 
     with output_path.open("w", newline="", encoding="utf-8-sig") as outfile:
