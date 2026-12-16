@@ -113,7 +113,11 @@ def infer_current_week_from_games(game_rows: list[dict[str, str]]) -> int:
         week_raw = (row.get("week") or "").strip()
         if week_raw.isdigit():
             weeks.append(int(week_raw))
-    return max(weeks) if weeks else 0
+    if not weeks:
+        return 0
+    from cfb_rating.in_season import DEFAULT_MAX_WEEK
+
+    return min(max(weeks), DEFAULT_MAX_WEEK)
 
 
 def _resolve_overall_margin(entry: dict) -> float | None:

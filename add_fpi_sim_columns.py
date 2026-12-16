@@ -110,9 +110,13 @@ def build_base_fpi(rows: list[dict[str, str]]) -> dict[str, float]:
 
 
 def infer_through_week(rows: list[dict[str, str]], fbs_ids: set[str]) -> int:
-    """Latest week with a completed FBS-vs-FBS game (0 if none)."""
+    """Latest regular-season week with a completed FBS-vs-FBS game (0 if none)."""
+    from cfb_rating.in_season import DEFAULT_MAX_WEEK
+
     weeks: list[int] = []
     for row in rows:
+        if (row.get("season_type") or "").strip() == "post-season":
+            continue
         if not is_completed(row) or not is_fbs_vs_fbs_row(row, fbs_ids):
             continue
         try:
@@ -121,7 +125,9 @@ def infer_through_week(rows: list[dict[str, str]], fbs_ids: set[str]) -> int:
             continue
         if week > 0:
             weeks.append(week)
-    return max(weeks) if weeks else 0
+    if not weeks:
+        return 0
+    return min(max(weeks), DEFAULT_MAX_WEEK)
 
 
 def load_overall_from_rankings_csv(
