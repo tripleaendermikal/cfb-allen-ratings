@@ -67,16 +67,16 @@ def main() -> int:
             [PYTHON, str(REPO_ROOT / "apply_preseason_fpi.py")],
         )
         run_step(
-            "Refresh ESPN scores",
-            [PYTHON, str(REPO_ROOT / "refresh_2026_schedule_scores.py")],
-        )
-        run_step(
             "Patch announced CFP first-round games",
             [PYTHON, str(REPO_ROOT / "patch_cfp_first_round.py")],
         )
         run_step(
             "Label postseason weeks (Playoff / Bowls)",
             [PYTHON, str(REPO_ROOT / "apply_in_season_postseason_weeks.py")],
+        )
+        run_step(
+            "Refresh ESPN scores",
+            [PYTHON, str(REPO_ROOT / "refresh_2026_schedule_scores.py")],
         )
 
     run_step(
