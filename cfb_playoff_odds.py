@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import math
 from itertools import product
-from typing import Iterable, Sequence
+from typing import Iterable, Mapping, Sequence
 
 # 0-based seed indices: 5v12, 6v11, 7v10, 8v9
 FIRST_ROUND_PAIRINGS = ((4, 11), (5, 10), (6, 9), (7, 8))
@@ -28,7 +28,23 @@ def _matchup_outcomes(
     return (idx_a, prob_a), (idx_b, 1.0 - prob_a)
 
 
-def championship_odds_exact(ratings: Sequence[float]) -> list[float]:
+def _matchup_outcome_options(
+    idx_a: int,
+    idx_b: int,
+    ratings: Sequence[float],
+    forced_winners: Mapping[frozenset[int], int] | None = None,
+) -> tuple[tuple[int, float], tuple[int, float]]:
+    key = frozenset({idx_a, idx_b})
+    if forced_winners and key in forced_winners:
+        winner = forced_winners[key]
+        return (winner, 1.0), (idx_a if winner == idx_b else idx_b, 0.0)
+    return _matchup_outcomes(idx_a, idx_b, ratings)
+
+
+def championship_odds_exact(
+    ratings: Sequence[float],
+    forced_winners: Mapping[frozenset[int], int] | None = None,
+) -> list[float]:
     """
     Exact title odds for a 12-team bracket.
 
@@ -41,7 +57,8 @@ def championship_odds_exact(ratings: Sequence[float]) -> list[float]:
 
     champ = [0.0] * 12
     r1_options = [
-        _matchup_outcomes(a, b, ratings) for a, b in FIRST_ROUND_PAIRINGS
+        _matchup_outcome_options(a, b, ratings, forced_winners)
+        for a, b in FIRST_ROUND_PAIRINGS
     ]
 
     for r1 in product(*r1_options):
@@ -52,7 +69,8 @@ def championship_odds_exact(ratings: Sequence[float]) -> list[float]:
 
         qf_pairings = ((0, w_8_9), (1, w_7_10), (2, w_6_11), (3, w_5_12))
         qf_options = [
-            _matchup_outcomes(a, b, ratings) for a, b in qf_pairings
+            _matchup_outcome_options(a, b, ratings, forced_winners)
+            for a, b in qf_pairings
         ]
 
         for qf in product(*qf_options):
@@ -63,7 +81,8 @@ def championship_odds_exact(ratings: Sequence[float]) -> list[float]:
 
             sf_pairings = ((w_1, w_2), (w_3, w_4))
             sf_options = [
-                _matchup_outcomes(a, b, ratings) for a, b in sf_pairings
+                _matchup_outcome_options(a, b, ratings, forced_winners)
+                for a, b in sf_pairings
             ]
 
             for sf in product(*sf_options):
@@ -72,7 +91,9 @@ def championship_odds_exact(ratings: Sequence[float]) -> list[float]:
                 for outcome in sf:
                     p_sf *= outcome[1]
 
-                for winner, p_fin in _matchup_outcomes(w_a, w_b, ratings):
+                for winner, p_fin in _matchup_outcome_options(
+                    w_a, w_b, ratings, forced_winners
+                ):
                     champ[winner] += p_r1 * p_qf * p_sf * p_fin
 
     total = sum(champ)
@@ -115,7 +136,7 @@ def odds_table(
     if len(team_names) != 12 or len(ratings) != 12:
         raise ValueError("team_names and ratings must each have 12 entries")
 
-    title_probs = championship_odds_exact(ratings)
+    title_probs = championship_odds_exact(ratings, forced_winners=None)
     rows = []
     for seed, (name, rating, prob) in enumerate(
         zip(team_names, ratings, title_probs), start=1
