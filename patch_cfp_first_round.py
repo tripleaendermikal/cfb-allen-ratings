@@ -16,6 +16,25 @@ DEFAULT_GAMES = data_root() / "cfb_2026_fbs_games_with_fpi.csv"
 DEFAULT_CONFIG = REPO_ROOT / "data" / "playoff_revealed_field.json"
 WEEK = "1"
 SEASON_TYPE = "post-season"
+RESULT_FIELDS = (
+    "team_score",
+    "opponent_score",
+    "game_completed",
+    "team_yards",
+    "opponent_yards",
+)
+
+
+def row_is_completed(row: dict[str, str]) -> bool:
+    return (row.get("game_completed") or "").strip().lower() in {"true", "1", "yes"}
+
+
+def copy_result_from_prior(row: dict[str, str], prior: dict[str, str] | None) -> None:
+    if not prior or not row_is_completed(prior):
+        return
+    for key in RESULT_FIELDS:
+        if prior.get(key) not in (None, ""):
+            row[key] = prior[key]
 
 
 def load_first_round_games(cfg_path: Path) -> list[dict[str, str]]:
@@ -54,6 +73,7 @@ def build_perspective_row(
     game_date: str,
     home_away: str,
     neutral_site: str,
+    prior: dict[str, str] | None = None,
 ) -> dict[str, str]:
     row = {k: template.get(k, "") for k in template}
     row.update(
@@ -61,7 +81,7 @@ def build_perspective_row(
             "game_id": game_id,
             "season_year": "2026",
             "game_date": game_date,
-            "week": WEEK,
+            "week": template.get("week") or WEEK,
             "season_type": SEASON_TYPE,
             "team_id": team_row["team_id"],
             "team_name": team_row["team_name"],
@@ -77,6 +97,7 @@ def build_perspective_row(
             "game_completed": "False",
         }
     )
+    copy_result_from_prior(row, prior)
     return row
 
 
@@ -100,6 +121,9 @@ def patch_game(
         raise RuntimeError(f"expected 2 rows for game_id {game_id}, found {len(indices)}")
 
     template = rows[indices[0]]
+    priors = {
+        (rows[i].get("home_away") or "").strip().lower(): rows[i] for i in indices
+    }
     new_rows = [
         build_perspective_row(
             template,
@@ -109,6 +133,7 @@ def patch_game(
             game_date=game_date,
             home_away="home",
             neutral_site="False",
+            prior=priors.get("home"),
         ),
         build_perspective_row(
             template,
@@ -118,6 +143,7 @@ def patch_game(
             game_date=game_date,
             home_away="away",
             neutral_site="False",
+            prior=priors.get("away"),
         ),
     ]
     for i, new_row in zip(sorted(indices, reverse=True), new_rows):
