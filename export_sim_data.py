@@ -1658,6 +1658,13 @@ def build_brackets(
     """Per-sim playoff seeds/brackets and team-centric summary."""
     sim_fpi_by_col = load_sim_fpi_by_team(SOURCES["games_fpi"])
     title_odds = {r["team_id"]: r.get("title_odds_pct", 0) for r in leaderboard if r.get("team_id")}
+    forced_winners: dict[frozenset[int], int] | None = None
+    if game_rows:
+        from cfb_playoff_forced_results import load_forced_playoff_winners_for_season
+
+        forced_winners = load_forced_playoff_winners_for_season(
+            records_rows, game_rows
+        ) or None
     fields = eligibility.get("fields", [])
     by_sim: list[dict] = []
     seed_hist: dict[str, Counter] = {}
@@ -1793,7 +1800,7 @@ def build_brackets(
             ratings = [0.0] * 12
             for s in seeds:
                 ratings[s["seed"] - 1] = s["fpi"]
-            odds = championship_odds_exact(ratings)
+            odds = championship_odds_exact(ratings, forced_winners=forced_winners)
             for s in seeds:
                 title_by_team[s["team_id"]] = round(odds[s["seed"] - 1] * 100, 2)
 

@@ -108,12 +108,13 @@ def infer_games_sim_path(games_fpi_path: Path) -> Path:
 
 def bracket_title_odds(
     seeded: list[tuple[str, str, float]],
+    forced_winners: dict[frozenset[int], int] | None = None,
 ) -> dict[str, float]:
     from cfb_playoff_odds import championship_odds_exact
 
     names = [item[0] for item in seeded]
     ratings = [item[2] for item in seeded]
-    probs = championship_odds_exact(ratings)
+    probs = championship_odds_exact(ratings, forced_winners=forced_winners)
     return dict(zip(names, probs))
 
 
@@ -131,6 +132,7 @@ def _aggregate_title_odds(
     team_ids: list[str],
     fbs_ids: frozenset[str],
     resume_by_col: dict[str, dict[str, float]] | None = None,
+    forced_winners: dict[frozenset[int], int] | None = None,
 ) -> tuple[dict[str, dict], int]:
     totals: dict[str, float] = {}
     appearances: dict[str, int] = {}
@@ -189,7 +191,7 @@ def _aggregate_title_odds(
             continue
 
         used_sims += 1
-        result = bracket_title_odds(seeded)
+        result = bracket_title_odds(seeded, forced_winners)
         for seed_idx, (name, conf, _) in enumerate(seeded, start=1):
             conferences[name] = conf
             appearances[name] = appearances.get(name, 0) + 1
@@ -262,6 +264,14 @@ def run_from_data(
     if not trad_cols:
         raise RuntimeError("No traditional eligibility sim columns found")
 
+    with games_fpi_path.open(encoding="utf-8-sig", newline="") as infile:
+        base_game_rows = list(csv.DictReader(infile))
+    from cfb_playoff_forced_results import load_forced_playoff_winners_for_season
+
+    forced_winners = load_forced_playoff_winners_for_season(
+        records_rows, base_game_rows
+    )
+
     resume_by_col: dict[str, dict[str, float]] | None = None
     if resume_cols and game_rows:
         game_cols = sorted(
@@ -294,6 +304,7 @@ def run_from_data(
         team_ids,
         fbs_ids,
         resume_by_col,
+        forced_winners,
     )
     resume_stats, used_resume = _aggregate_title_odds(
         resume_cols,
@@ -309,6 +320,7 @@ def run_from_data(
         team_ids,
         fbs_ids,
         resume_by_col,
+        forced_winners,
     )
 
     if used_trad == 0:
