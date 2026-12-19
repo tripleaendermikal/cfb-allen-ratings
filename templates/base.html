@@ -40,14 +40,17 @@
       </form>
       <nav class="nav-primary" aria-label="Primary">
         <a href="{{ url_for('leaderboard') }}" class="{% if active == 'leaderboard' %}active{% endif %}">Rankings</a>
-        <a href="{{ url_for('schedule') }}" class="{% if active == 'schedule' %}active{% endif %}">Schedule</a>
-        <a href="{{ url_for('bracket') }}" class="{% if active == 'bracket' %}active{% endif %}">Bracket</a>
         <a href="{{ url_for('conferences') }}" class="{% if active == 'conferences' %}active{% endif %}">Conferences</a>
-        <a href="{{ url_for('methodology') }}" class="{% if active == 'methodology' %}active{% endif %}">How it works</a>
+        <a href="{{ url_for('schedule') }}" class="nav-show-desktop {% if active == 'schedule' %}active{% endif %}">Schedule</a>
+        <a href="{{ url_for('bracket') }}" class="nav-show-desktop {% if active == 'bracket' %}active{% endif %}">Bracket</a>
+        <a href="{{ url_for('methodology') }}" class="nav-show-desktop {% if active == 'methodology' %}active{% endif %}">How it works</a>
       </nav>
       <details class="nav-more">
         <summary>More</summary>
         <div class="nav-more-panel" role="navigation" aria-label="More pages">
+          <a href="{{ url_for('schedule') }}" class="nav-show-mobile {% if active == 'schedule' %}active{% endif %}">Schedule</a>
+          <a href="{{ url_for('bracket') }}" class="nav-show-mobile {% if active == 'bracket' %}active{% endif %}">Bracket</a>
+          <a href="{{ url_for('methodology') }}" class="nav-show-mobile {% if active == 'methodology' %}active{% endif %}">How it works</a>
           <a href="{{ url_for('previous_years') }}" class="{% if active == 'previous_years' %}active{% endif %}">Previous Years</a>
           <a href="{{ url_for('compare') }}" class="{% if active == 'compare' %}active{% endif %}">Compare</a>
           <a href="{{ url_for('matchup') }}" class="{% if active == 'matchup' %}active{% endif %}">Matchup</a>
