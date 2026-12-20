@@ -67,7 +67,7 @@ def main() -> int:
             [PYTHON, str(REPO_ROOT / "apply_preseason_fpi.py")],
         )
         run_step(
-            "Patch announced CFP first-round games",
+            "Patch CFP bracket games (R1 + ESPN later rounds)",
             [PYTHON, str(REPO_ROOT / "patch_cfp_first_round.py")],
         )
         run_step(

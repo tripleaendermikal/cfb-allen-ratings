@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Patch ESPN TBD placeholders with the announced CFP first-round matchups."""
+"""Patch CFP bracket games: first round from config, later rounds from config + ESPN."""
 
 from __future__ import annotations
 
@@ -13,7 +13,14 @@ from cfb_paths import REPO_ROOT, data_root
 from cfb_rating.team_display import team_name_school_only
 
 DEFAULT_GAMES = data_root() / "cfb_2026_fbs_games_with_fpi.csv"
+DEFAULT_IN_SEASON_GAMES = (
+    data_root() / "cfb_2026_in_season_fbs_games_with_fpi.csv"
+)
+DEFAULT_IN_SEASON_SIM = (
+    data_root() / "cfb_2026_in_season_fbs_games_with_fpi_simulated.csv"
+)
 DEFAULT_CONFIG = REPO_ROOT / "data" / "playoff_revealed_field.json"
+PLACEHOLDER_TEAM_IDS = frozenset({"-1", "-2"})
 WEEK = "1"
 SEASON_TYPE = "post-season"
 RESULT_FIELDS = (
@@ -37,12 +44,97 @@ def copy_result_from_prior(row: dict[str, str], prior: dict[str, str] | None) ->
             row[key] = prior[key]
 
 
-def load_first_round_games(cfg_path: Path) -> list[dict[str, str]]:
+def load_patch_specs(cfg_path: Path) -> tuple[list[dict], frozenset[str]]:
     data = json.loads(cfg_path.read_text(encoding="utf-8"))
-    games = data.get("first_round_games") or []
-    if not games:
-        raise SystemExit(f"No first_round_games in {cfg_path}")
-    return games
+    specs: list[dict] = []
+    for key in ("first_round_games", "bracket_games"):
+        specs.extend(data.get(key) or [])
+    if not specs:
+        raise SystemExit(
+            f"No first_round_games or bracket_games in {cfg_path}"
+        )
+    playoff_ids = frozenset(
+        str(gid).strip() for gid in (data.get("playoff_game_ids") or []) if gid
+    )
+    return specs, playoff_ids
+
+
+def load_first_round_games(cfg_path: Path) -> list[dict[str, str]]:
+    specs, _ = load_patch_specs(cfg_path)
+    return specs
+
+
+def game_needs_team_patch(rows: list[dict[str, str]], game_id: str) -> bool:
+    gid = game_id.strip()
+    for row in rows:
+        if (row.get("game_id") or "").strip() != gid:
+            continue
+        for tid in (
+            (row.get("team_id") or "").strip(),
+            (row.get("opponent_id") or "").strip(),
+        ):
+            if tid in PLACEHOLDER_TEAM_IDS:
+                return True
+        if (row.get("team_name") or "").strip().upper() == "TBD":
+            return True
+        if (row.get("opponent_name") or "").strip().upper() == "TBD":
+            return True
+    return False
+
+
+def espn_bracket_spec(game_id: str) -> dict | None:
+    from cfb_espn_summary import SUMMARY_URL, fetch_json
+
+    payload = fetch_json(f"{SUMMARY_URL}?event={game_id}")
+    comp = payload.get("header", {}).get("competitions", [{}])[0]
+    home_school: str | None = None
+    away_school: str | None = None
+    for competitor in comp.get("competitors", []):
+        tid = str(competitor.get("team", {}).get("id", "")).strip()
+        if tid in PLACEHOLDER_TEAM_IDS or not tid:
+            return None
+        name = competitor.get("team", {}).get("displayName") or ""
+        school = team_name_school_only(name)
+        if (competitor.get("homeAway") or "").strip().lower() == "home":
+            home_school = school
+        else:
+            away_school = school
+    if not home_school or not away_school:
+        return None
+    date_raw = comp.get("date") or ""
+    game_date = date_raw[:10] if len(date_raw) >= 10 else ""
+    return {
+        "game_id": game_id,
+        "game_date": game_date,
+        "home_school": home_school,
+        "away_school": away_school,
+        "neutral_site": bool(comp.get("neutralSite")),
+    }
+
+
+def neutral_site_flag(spec: dict) -> str:
+    neutral = spec.get("neutral_site")
+    if neutral is True or str(neutral).strip().lower() in {"true", "1", "yes"}:
+        return "True"
+    return "False"
+
+
+def collect_patch_specs(
+    rows: list[dict[str, str]],
+    manual_specs: list[dict],
+    playoff_ids: frozenset[str],
+) -> list[dict]:
+    specs = list(manual_specs)
+    manual_ids = {str(s["game_id"]).strip() for s in manual_specs}
+    for gid in sorted(playoff_ids):
+        if gid in manual_ids:
+            continue
+        if not game_needs_team_patch(rows, gid):
+            continue
+        auto = espn_bracket_spec(gid)
+        if auto:
+            specs.append(auto)
+    return specs
 
 
 def team_rows_by_id(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
@@ -115,6 +207,7 @@ def patch_game(
     away_id = resolve_team_id(by_school, away_school, rows_by_id)
     home_row = rows_by_id[home_id]
     away_row = rows_by_id[away_id]
+    neutral_site = neutral_site_flag(spec)
 
     indices = [i for i, r in enumerate(rows) if (r.get("game_id") or "").strip() == game_id]
     if len(indices) != 2:
@@ -132,7 +225,7 @@ def patch_game(
             game_id=game_id,
             game_date=game_date,
             home_away="home",
-            neutral_site="False",
+            neutral_site=neutral_site,
             prior=priors.get("home"),
         ),
         build_perspective_row(
@@ -142,7 +235,7 @@ def patch_game(
             game_id=game_id,
             game_date=game_date,
             home_away="away",
-            neutral_site="False",
+            neutral_site=neutral_site,
             prior=priors.get("away"),
         ),
     ]
@@ -152,32 +245,28 @@ def patch_game(
     return 1
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("games_csv", nargs="?", type=Path, default=DEFAULT_GAMES)
-    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
-    parser.add_argument("-o", "--output", type=Path, default=None)
-    args = parser.parse_args()
+def patch_games_csv(path: Path, config: Path, *, output: Path | None = None) -> int:
+    if not path.is_file():
+        print(f"Input not found: {path}", file=sys.stderr)
+        return 0
+    manual_specs, playoff_ids = load_patch_specs(config)
+    out_path = output or path
 
-    if not args.games_csv.is_file():
-        print(f"Input not found: {args.games_csv}", file=sys.stderr)
-        return 1
-    if not args.config.is_file():
-        print(f"Config not found: {args.config}", file=sys.stderr)
-        return 1
-
-    games = load_first_round_games(args.config)
-    out_path = args.output or args.games_csv
-
-    with args.games_csv.open(newline="", encoding="utf-8-sig") as f:
+    with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames or [])
         rows = list(reader)
 
+    specs = collect_patch_specs(rows, manual_specs, playoff_ids)
     rows_by_id = team_rows_by_id(rows)
     by_school: dict[str, str] = {}
     patched = 0
-    for spec in games:
+    seen_ids: set[str] = set()
+    for spec in specs:
+        gid = str(spec["game_id"]).strip()
+        if gid in seen_ids:
+            continue
+        seen_ids.add(gid)
         patched += patch_game(rows, rows_by_id, by_school, spec)
 
     with out_path.open("w", newline="", encoding="utf-8-sig") as f:
@@ -185,8 +274,41 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
 
-    print(f"Patched {patched} CFP first-round game(s) -> {out_path}")
-    return 0
+    label = "CFP bracket game(s)" if patched != 1 else "CFP bracket game"
+    print(f"Patched {patched} {label} -> {out_path}")
+    return patched
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games_csv", nargs="?", type=Path, default=DEFAULT_GAMES)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("-o", "--output", type=Path, default=None)
+    parser.add_argument(
+        "--also-in-season",
+        action="store_true",
+        help="When patching the base schedule, also patch the in-season games CSV",
+    )
+    args = parser.parse_args()
+
+    if not args.config.is_file():
+        print(f"Config not found: {args.config}", file=sys.stderr)
+        return 1
+
+    if not args.games_csv.is_file():
+        print(f"Input not found: {args.games_csv}", file=sys.stderr)
+        return 1
+
+    total = patch_games_csv(args.games_csv, args.config, output=args.output)
+    if args.also_in_season or (
+        args.games_csv.resolve() == DEFAULT_GAMES.resolve() and args.output is None
+    ):
+        if DEFAULT_IN_SEASON_GAMES.is_file():
+            total += patch_games_csv(DEFAULT_IN_SEASON_GAMES, args.config)
+        if DEFAULT_IN_SEASON_SIM.is_file():
+            total += patch_games_csv(DEFAULT_IN_SEASON_SIM, args.config)
+
+    return 0 if total >= 0 else 1
 
 
 if __name__ == "__main__":
