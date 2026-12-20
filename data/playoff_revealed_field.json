@@ -53,5 +53,14 @@
       "home_school": "Miami",
       "away_school": "Texas Tech"
     }
+  ],
+  "bracket_games": [
+    {
+      "game_id": "401874299",
+      "game_date": "2026-12-31",
+      "home_school": "Utah",
+      "away_school": "Miami",
+      "neutral_site": true
+    }
   ]
 }
