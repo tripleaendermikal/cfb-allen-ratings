@@ -1,0 +1,30 @@
+{
+  "description": "Prior-year surprise = actual overall_margin in T-1 minus Model B prediction for T-1 (lags T-5..T-2). Next-year prediction adds gamma * surprise to Model B (or Model B + coaching).",
+  "train_seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "holdout_season": 2025,
+  "metrics": {
+    "train_n": 381,
+    "holdout_n": 130,
+    "gamma_on_residual_model_b": 0.0627,
+    "intercept_model_b": 1.2096,
+    "gamma_on_residual_model_b_coaching": 0.0804,
+    "intercept_model_b_coaching": 1.4096,
+    "mae_train": {
+      "model_b": 7.2211,
+      "model_b_reversion": 7.1157,
+      "model_b_coaching": 7.2034,
+      "model_b_coaching_reversion": 7.0474
+    },
+    "mae_holdout_2025": {
+      "model_b": 6.4754,
+      "model_b_reversion": 6.5848,
+      "model_b_coaching": 6.5152,
+      "model_b_coaching_reversion": 6.6589
+    }
+  },
+  "updated_at": "2026-12-01T21:38:00.708482+00:00"
+}
